@@ -40,11 +40,11 @@
           <div class="d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center gap-2">
               <i data-lucide="siren" style="width:22px;height:22px;"></i>
-              <span class="fw-bold tracking-tight">COMMAND CENTER 112 • DPKP SURABAYA</span>
+              <span class="fw-bold tracking-tight">SIMULASI COMMAND CENTER 112 • SURABAYA</span>
             </div>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
-          <div class="small mt-1" style="opacity: 0.92;">Panggilan Darurat Pemadam Kebakaran & Tim Penyelamat Banjir</div>
+          <div class="small mt-1" style="opacity: 0.92;">Simulasi pencatatan eskalasi bantuan. Formulir ini tidak menghubungi layanan 112.</div>
         </div>
         <div class="modal-body p-4">
           <div class="p-3 rounded-4 mb-3" style="background: #FDE5E5; color: #9E2626;">
@@ -57,19 +57,19 @@
             <div class="mb-3">
               <label class="form-label small fw-bold">Pos Rayon DPKP Surabaya Terdekat</label>
               <select id="damkarRayonSelect" class="form-select">
-                <option value="Pos DPKP Rayon IV Wonokromo (ETA 5 Menit)">Pos DPKP Rayon IV Wonokromo (ETA 5 Menit)</option>
-                <option value="Pos DPKP Rayon I Pasar Turi (ETA 7 Menit)">Pos DPKP Rayon I Pasar Turi (ETA 7 Menit)</option>
-                <option value="Pos DPKP Rayon III Rungkut (ETA 6 Menit)">Pos DPKP Rayon III Rungkut (ETA 6 Menit)</option>
-                <option value="Pos DPKP Rayon V Wiyung / Karangpilang (ETA 8 Menit)">Pos DPKP Rayon V Wiyung / Karangpilang (ETA 8 Menit)</option>
+                <option value="Pos DPKP Rayon IV Wonokromo (ETA simulasi 5 Menit)">Pos DPKP Rayon IV Wonokromo (ETA simulasi 5 Menit)</option>
+                <option value="Pos DPKP Rayon I Pasar Turi (ETA simulasi 7 Menit)">Pos DPKP Rayon I Pasar Turi (ETA simulasi 7 Menit)</option>
+                <option value="Pos DPKP Rayon III Rungkut (ETA simulasi 6 Menit)">Pos DPKP Rayon III Rungkut (ETA simulasi 6 Menit)</option>
+                <option value="Pos DPKP Rayon V Wiyung / Karangpilang (ETA simulasi 8 Menit)">Pos DPKP Rayon V Wiyung / Karangpilang (ETA simulasi 8 Menit)</option>
               </select>
             </div>
 
             <div class="mb-3">
               <label class="form-label small fw-bold">Kebutuhan Armada & Tim</label>
               <select id="damkarUnitType" class="form-select">
-                <option value="1 Unit Rescue + 1 Perahu Karet Evakuasi">1 Unit Rescue + 1 Perahu Karet Evakuasi</option>
-                <option value="1 Unit Pompa Portable + Tim Pengurai Kemacetan">1 Unit Pompa Portable + Tim Pengurai Kemacetan</option>
-                <option value="Tim Evakuasi Warga & Ambulans 112">Tim Evakuasi Warga & Ambulans 112</option>
+                <option value="Simulasi: 1 Unit Rescue + 1 Perahu Karet Evakuasi">Simulasi: 1 Unit Rescue + 1 Perahu Karet Evakuasi</option>
+                <option value="Simulasi: 1 Unit Pompa Portable + Tim Pengurai Kemacetan">Simulasi: 1 Unit Pompa Portable + Tim Pengurai Kemacetan</option>
+                <option value="Simulasi: Tim Evakuasi Warga & Ambulans 112">Simulasi: Tim Evakuasi Warga & Ambulans 112</option>
               </select>
             </div>
 
@@ -81,7 +81,7 @@
             <div class="d-flex gap-2">
               <button type="button" class="btn-alv-ghost flex-grow-1 justify-content-center" data-bs-dismiss="modal">Batal</button>
               <button type="submit" class="btn-alv-damkar flex-grow-1 justify-content-center">
-                <i data-lucide="phone-call" style="width:16px;height:16px;"></i> Kirim Sinyal Darurat 112
+                <i data-lucide="clipboard-check" style="width:16px;height:16px;"></i> Catat Simulasi Eskalasi 112
               </button>
             </div>
           </form>
@@ -114,8 +114,8 @@
           <nav class="d-flex align-items-center gap-1 gap-md-2">
             <a href="#" id="navPubLanding" class="public-nav-link active" onclick="showPublicPage('landing'); return false;">Beranda</a>
             <a href="#" id="navPubAbout" class="public-nav-link" onclick="showPublicPage('about'); return false;">Tentang Alirvance</a>
-            <button class="btn-alv-damkar btn-sm d-none d-md-inline-flex" onclick="openDamkarModal('Pos Pantau Sungai Surabaya', 'Panggilan darurat langsung ke Command Center 112 Surabaya.')">
-              <i data-lucide="siren" style="width:15px;height:15px;"></i> Darurat 112
+            <button class="btn-alv-damkar btn-sm d-none d-md-inline-flex" onclick="openDamkarModal('Pos Pantau Sungai Surabaya', 'Simulasi eskalasi bantuan ke Command Center 112.')">
+              <i data-lucide="siren" style="width:15px;height:15px;"></i> Eskalasi 112 (simulasi)
             </button>
             <button class="btn-alv-primary ms-1" onclick="openLoginPage()">
               <i data-lucide="log-in" style="width:16px;height:16px;"></i> Masuk
@@ -138,7 +138,7 @@
                   Monitor the Flow, Prevent the Flood.
                 </h1>
                 <p class="mb-4" style="font-size: 0.98rem; line-height: 1.7; color: var(--text-muted);">
-                  Pantau tinggi muka air (TMA) sungai utama Surabaya secara real-time, kenali daerah rawan banjir, lihat prediksi luapan 1–6 jam ke depan, laporkan titik genangan, dan panggil cepat Damkar 112 di kawasan padat.
+                  Jelajahi simulasi tinggi muka air sungai Surabaya, kawasan rawan banjir, proyeksi luapan 1–6 jam, pelaporan genangan, serta pencatatan eskalasi bantuan 112.
                 </p>
 
                 <div class="d-flex flex-wrap gap-2.5 mb-5">
@@ -157,7 +157,7 @@
                   </div>
                   <div>
                     <div class="mono fw-bold" style="color: var(--status-waspada); font-size: 1.15rem;">1–6 Jam</div>
-                    <div class="small" style="color: var(--text-muted);">Prediksi Dini Banjir</div>
+                    <div class="small" style="color: var(--text-muted);">Proyeksi Banjir (Simulasi)</div>
                   </div>
                   <div>
                     <div class="mono fw-bold" style="color: #D94343; font-size: 1.15rem;">112 DPKP</div>
@@ -213,10 +213,10 @@
               </div>
               <div class="col-md-4">
                 <div class="surface-flat p-4 h-100">
-                  <div class="small fw-bold text-uppercase mb-2" style="color: #D94343;">03 • LAPOR & PANGGIL DAMKAR 112</div>
+                  <div class="small fw-bold text-uppercase mb-2" style="color: #D94343;">03 • LAPOR & SIMULASI ESKALASI</div>
                   <h5 class="fw-bold mb-2">Prioritas Kawasan Padat Penduduk</h5>
                   <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
-                    Warga dapat melapor titik banjir disertai foto. Jika terjadi di jalan protokol atau daerah ramai, tombol Panggil Damkar 112 langsung aktif.
+                    Warga dapat melaporkan titik banjir. Jika terjadi di jalan protokol atau daerah ramai, tersedia simulasi pencatatan eskalasi bantuan 112.
                   </p>
                 </div>
               </div>
@@ -232,14 +232,21 @@
             <div class="small fw-bold text-uppercase mb-2" style="color: var(--teal-primary); letter-spacing: 0.06em;">TENTANG SISTEM</div>
             <h1 class="fw-bold mb-3" style="letter-spacing: -0.02em;">Pemantauan Aliran Sungai & Mitigasi Banjir Kota Surabaya</h1>
             <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.75;">
-              Kota Surabaya merupakan wilayah hilir Daerah Aliran Sungai (DAS) Brantas yang dialiri Kali Surabaya, Kali Wonokromo, dan Kali Mas. Kenaikan debit dari hulu maupun hujan lokal berintensitas tinggi dapat memicu genangan di kawasan padat aktivitas. ALIRVANCE menyajikan informasi TMA sungai, zona historis rawan banjir, prediksi dini, serta eskalasi cepat ke Damkar / Command Center 112.
+              Kota Surabaya merupakan wilayah hilir Daerah Aliran Sungai (DAS) Brantas yang dialiri Kali Surabaya, Kali Wonokromo, dan Kali Mas. Kenaikan debit dari hulu maupun hujan lokal berintensitas tinggi dapat memicu genangan di kawasan padat aktivitas. ALIRVANCE mendemonstrasikan pemantauan TMA, zona historis rawan banjir, proyeksi, dan pencatatan eskalasi bantuan.
             </p>
           </div>
 
           <div class="ice-promo-card p-4 mb-4">
             <div class="fw-bold small mb-1" style="color: var(--teal-deep);">TRANSPARANSI PROTOTIPE & SIMULASI</div>
             <p class="small mb-0" style="color: var(--text-primary); line-height: 1.6;">
-              Model 3D sungai, pintu air, pembacaan sensor TMA, dan pengiriman armada Damkar 112 pada aplikasi ini beroperasi menggunakan <strong>data simulasi interaktif</strong> untuk mendemonstrasikan alur peringatan dini dan koordinasi lapangan.
+              Model 3D sungai, pintu air, pembacaan sensor TMA, dan pencatatan simulasi eskalasi bantuan 112 pada aplikasi ini beroperasi menggunakan <strong>data simulasi interaktif</strong> untuk mendemonstrasikan alur peringatan dini dan koordinasi lapangan.
+            </p>
+          </div>
+
+          <div class="surface-flat p-4 mb-4">
+            <div class="fw-bold small mb-1" style="color: var(--teal-deep);">KONTRIBUSI TERHADAP SDGs</div>
+            <p class="small mb-0" style="color: var(--text-primary); line-height: 1.6;">
+              Proyek ini berkaitan dengan <strong>SDG 11 (Kota dan Permukiman yang Berkelanjutan)</strong> dan <strong>SDG 13 (Penanganan Perubahan Iklim)</strong>. Prototipe mendukung kesiapsiagaan banjir melalui pemantauan simulasi, pelaporan warga, dan koordinasi tugas; kontribusi ini masih berupa demonstrasi, bukan layanan peringatan resmi.
             </p>
           </div>
 
@@ -285,7 +292,7 @@
         <span class="badge rounded-pill mb-2 px-3 py-1.5" style="background: rgba(255,255,255,0.18); color: #FFFFFF;">SURABAYA RIVER DIGITAL TWIN</span>
         <h2 class="fw-bold mb-2" style="letter-spacing: -0.02em;">Monitor the Flow, Prevent the Flood.</h2>
         <p class="small mb-0" style="color: rgba(255,255,255,0.88); max-width: 440px; line-height: 1.6;">
-          Pantau ketinggian sungai Surabaya, prediksi banjir 1–6 jam ke depan, laporan warga, serta pengiriman cepat unit Damkar 112 di kawasan padat.
+              Simulasikan pemantauan sungai Surabaya, proyeksi banjir 1–6 jam, laporan warga, dan pencatatan eskalasi bantuan 112.
         </p>
       </div>
     </div>
@@ -294,13 +301,13 @@
       <div class="login-form-box">
         <div class="d-flex align-items-center justify-content-between mb-3">
           <span class="badge rounded-pill px-3 py-1.5" style="background: var(--ice-card); color: var(--teal-deep); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;">
-            DEMO AUTHENTICATION
+            AUTENTIKASI DATABASE SQLITE
           </span>
           <a href="#" class="small text-decoration-none fw-semibold" style="color: var(--teal-primary);" onclick="exitLoginToPublic(); return false;">Kembali ke Publik</a>
         </div>
 
         <h3 class="fw-bold mb-1">Masuk ke Alirvance</h3>
-        <p class="small mb-4" style="color: var(--text-muted);">Pilih akun demo sesuai peran untuk mengakses sistem.</p>
+        <p class="small mb-4" style="color: var(--text-muted);">Masuk melalui server ALIRVANCE. Pengguna baru dapat membuat akun warga; akun admin dan petugas disediakan untuk demonstrasi.</p>
 
         <div id="loginErrorBox" class="alert alert-danger py-2.5 px-3 small d-none mb-3" style="border-radius: 12px;">
           <strong class="d-block">Autentikasi Gagal</strong>
@@ -328,7 +335,28 @@
           </button>
         </form>
 
-        <div class="mt-4 pt-3 border-top" style="border-color: var(--line-hairline) !important;">
+        <div id="registrationEntry" class="small text-center mt-3">
+          Belum punya akun warga? <button type="button" class="btn btn-link p-0 align-baseline" onclick="toggleRegistration(true)">Daftar di sini</button>
+        </div>
+
+        <form id="registerForm" class="d-none" onsubmit="handleRegisterSubmit(event)" novalidate>
+          <div class="mb-3">
+            <label class="form-label small fw-bold" for="registerName">Nama lengkap</label>
+            <input type="text" id="registerName" class="form-control" minlength="2" maxlength="80" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold" for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" class="form-control" maxlength="254" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold" for="registerPassword">Kata sandi (minimal 8 karakter)</label>
+            <input type="password" id="registerPassword" class="form-control" minlength="8" maxlength="128" required />
+          </div>
+          <button type="submit" class="btn-alv-primary w-100 justify-content-center py-2.5">Buat Akun Warga</button>
+          <button type="button" class="btn btn-link w-100 mt-2" onclick="toggleRegistration(false)">Kembali ke masuk</button>
+        </form>
+
+        <div id="demoAccountsSection" class="mt-4 pt-3 border-top" style="border-color: var(--line-hairline) !important;">
           <div class="small fw-bold mb-2" style="color: var(--text-muted); font-size: 0.74rem;">AKUN DEMO CEPAT (KLIK UNTUK MENGISI):</div>
           <div class="d-flex flex-column gap-2">
             <button type="button" class="demo-account-chip d-flex justify-content-between align-items-center" onclick="fillDemoCredentials('warga')">
@@ -415,9 +443,9 @@
             </svg>
             <div class="fw-bold small text-white mb-1">Banjir di Area Ramai?</div>
             <div style="font-size: 0.72rem; color: rgba(255,255,255,0.85); line-height: 1.4;" class="mb-2.5">
-              Laporkan titik banjir atau panggil unit Damkar 112 Surabaya.
+              Laporkan titik banjir dan catat skenario eskalasi bantuan (simulasi).
             </div>
-            <button class="btn-alv-yellow w-100 py-1.5" onclick="switchWargaTab('lapor')">Lapor / Panggil 112</button>
+            <button class="btn-alv-yellow w-100 py-1.5" onclick="switchWargaTab('lapor')">Lapor / Simulasi 112</button>
           </div>
         </div>
       </aside>
@@ -445,6 +473,8 @@
           </div>
         </header>
 
+        <div class="alert alert-warning mx-3 mt-3 mb-0 py-2 small" role="status"><strong>Mode simulasi.</strong> Data sensor dan peta bukan data langsung; tombol eskalasi hanya mencatat skenario dan tidak menghubungi layanan 112.</div>
+
         <main class="p-4 p-lg-5 flex-grow-1">
           <!-- WARGA TAB 1: BERANDA -->
           <section id="warga-tab-beranda" class="warga-pane">
@@ -454,7 +484,7 @@
               </div>
               <div class="d-flex flex-wrap gap-2">
                 <button class="btn-alv-damkar" onclick="openDamkarModal('Kawasan Ramai Wonokromo / Jagir', 'Laporan warga: genangan tinggi di area padat kendaraan.')">
-                  <i data-lucide="siren" style="width:16px;height:16px;"></i> Panggil Damkar 112
+                  <i data-lucide="siren" style="width:16px;height:16px;"></i> Simulasi Eskalasi 112
                 </button>
                 <button class="btn-alv-primary" onclick="switchWargaTab('lapor')">
                   <i data-lucide="megaphone" style="width:16px;height:16px;"></i> Lapor Titik Banjir
@@ -560,7 +590,7 @@
                   </div>
 
                   <button class="btn-alv-damkar w-100 justify-content-center" onclick="triggerDamkarForSelectedStation()">
-                    <i data-lucide="siren" style="width:16px;height:16px;"></i> Panggil Damkar 112 di Titik Ini
+                    <i data-lucide="siren" style="width:16px;height:16px;"></i> Simulasi Eskalasi 112 di Titik Ini
                   </button>
                 </div>
               </div>
@@ -572,7 +602,7 @@
             <div class="mx-auto" style="max-width: 660px;">
               <div class="mb-4">
                 <h3 class="fw-bold mb-1">Laporkan Titik Banjir / Luapan Sungai</h3>
-                <p class="small text-muted mb-3">Jika banjir terjadi di <strong>Daerah Ramai / Padat Penduduk</strong>, sistem otomatis mengaktifkan eskalasi Damkar 112.</p>
+                <p class="small text-muted mb-3">Jika banjir terjadi di <strong>Daerah Ramai / Padat Penduduk</strong>, sistem otomatis menampilkan opsi simulasi eskalasi bantuan 112.</p>
 
                 <div class="d-flex align-items-center gap-3 pb-3 border-bottom" style="border-color: var(--line-hairline) !important;">
                   <div class="step-pill active" id="wStepPill1"><span class="step-num">1</span> Lokasi & Kepadatan</div>
@@ -607,7 +637,7 @@
                         <option value="Permukiman Biasa">Permukiman / Gang Perumahan</option>
                       </select>
                       <div id="crowdedAreaAlertNote" class="small mt-2 p-2.5 rounded-3" style="background: #FEF5D8; color: #8A6208;">
-                        <strong>Prioritas Tinggi:</strong> Karena berada di daerah ramai, setelah laporan terkirim Anda dapat langsung memanggil armada <strong>Damkar 112 Surabaya</strong>.
+                        <strong>Prioritas Tinggi:</strong> Karena berada di daerah ramai, setelah laporan terkirim Anda dapat mencatat simulasi eskalasi bantuan 112.
                       </div>
                     </div>
 
@@ -636,7 +666,8 @@
 
                     <div class="mb-4">
                       <label class="form-label small fw-bold">Unggah Foto Kondisi Banjir (Opsional)</label>
-                      <input type="file" id="wRepPhoto" class="form-control" accept="image/*" onchange="handleWargaPhotoPreview(event)" />
+                      <input type="file" id="wRepPhoto" class="form-control firebase-photo-input" accept="image/jpeg,image/png,image/webp" onchange="handleWargaPhotoPreview(event)" disabled />
+                      <div id="wargaPhotoStorageNotice" class="form-text">Memeriksa ketersediaan penyimpanan foto…</div>
                       <div id="wRepPhotoBox" class="mt-2 d-none">
                         <img id="wRepPhotoImg" src="" alt="Preview Foto" class="img-fluid rounded-3 border" style="max-height: 170px; object-fit: cover;" />
                       </div>
@@ -656,7 +687,7 @@
                     <p class="small text-muted mb-4" id="wargaStep3Subtext">Data telah masuk ke Command Center Surabaya dan peta peringatan warga.</p>
                     <div class="d-flex flex-wrap justify-content-center gap-2">
                       <button type="button" id="btnStep3CallDamkar" class="btn-alv-damkar" onclick="openDamkarFromLastReport()">
-                        <i data-lucide="siren" style="width:16px;height:16px;"></i> Panggil Damkar 112 Sekarang
+                        <i data-lucide="siren" style="width:16px;height:16px;"></i> Simulasi Eskalasi 112 Sekarang
                       </button>
                       <button type="button" class="btn-alv-primary" onclick="switchWargaTab('riwayat')">Lihat Riwayat</button>
                       <button type="button" class="btn-alv-ghost" onclick="resetWargaReportWizard()">Lapor Titik Lain</button>
@@ -672,7 +703,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
                 <h3 class="fw-bold mb-0">Riwayat Laporan Banjir & Respon Damkar</h3>
-                <div class="small text-muted">Pantau tindak lanjut laporan warga serta pengiriman armada rescue 112.</div>
+                <div class="small text-muted">Pantau tindak lanjut laporan serta catatan simulasi eskalasi bantuan.</div>
               </div>
               <button class="btn-alv-primary btn-sm" onclick="switchWargaTab('lapor')">+ Lapor Titik Banjir</button>
             </div>
@@ -745,7 +776,7 @@
             <span class="d-flex align-items-center gap-2.5"><i data-lucide="cpu" style="width:17px;height:17px;"></i> Pos Sungai & Ambang</span>
           </button>
           <button class="rail-nav-btn" data-atab="laporan" onclick="switchAdminTab('laporan')">
-            <span class="d-flex align-items-center gap-2.5"><i data-lucide="siren" style="width:17px;height:17px;"></i> Laporan & Damkar 112</span>
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="siren" style="width:17px;height:17px;"></i> Laporan & Eskalasi (simulasi)</span>
             <span id="adminReportCountBadge" class="badge rounded-pill" style="background:rgba(255,255,255,0.22);font-size:0.68rem;">3</span>
           </button>
           <button class="rail-nav-btn" data-atab="petugas" onclick="switchAdminTab('petugas')">
@@ -772,7 +803,7 @@
             </svg>
             <div class="fw-bold small text-white mb-0.5">Simulasi Luapan Sungai</div>
             <div style="font-size: 0.7rem; color: rgba(255,255,255,0.85); line-height: 1.35;" class="mb-2">
-              Uji prediksi banjir 1–6 jam & peringatan Damkar 112.
+              Uji proyeksi banjir simulasi 1–6 jam dan skenario eskalasi.
             </div>
             <button class="btn-alv-yellow w-100 py-1.5" onclick="switchAdminTab('flood')">Buka Prediksi</button>
           </div>
@@ -794,12 +825,14 @@
 
           <div class="d-flex align-items-center gap-3">
             <button class="btn-alv-damkar btn-sm d-none md:inline-flex" onclick="triggerDamkarForSelectedStation()">
-              <i data-lucide="siren" style="width:15px;height:15px;"></i> Panggil Damkar 112
+              <i data-lucide="siren" style="width:15px;height:15px;"></i> Simulasi Eskalasi 112
             </button>
             <span class="fw-semibold small d-none sm:inline" id="adminSidebarUser">Command Center 112</span>
             <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; background: var(--ice-card); color: var(--teal-deep); font-size: 0.82rem;">SB</div>
           </div>
         </header>
+
+        <div class="alert alert-warning mx-3 mt-3 mb-0 py-2 small" role="status"><strong>Mode simulasi.</strong> Data sensor dan rute bukan data langsung; tombol eskalasi hanya mencatat skenario dan tidak menghubungi layanan 112.</div>
 
         <div class="p-4 p-lg-5 flex-grow-1">
 
@@ -881,7 +914,7 @@
                     </p>
                     <div class="d-flex flex-wrap gap-2">
                       <button class="btn-alv-yellow px-3" onclick="switchAdminTab('flood')">Cek Prediksi</button>
-                      <button class="btn-alv-damkar btn-sm" onclick="triggerDamkarForSelectedStation()">Damkar 112</button>
+                      <button class="btn-alv-damkar btn-sm" onclick="triggerDamkarForSelectedStation()">Simulasi Eskalasi</button>
                     </div>
                   </div>
 
@@ -895,6 +928,18 @@
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div class="surface-flat p-4 mt-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <h5 class="fw-bold mb-0">Aktivitas Terbaru</h5>
+                  <div class="small text-muted">Catatan kegiatan aplikasi, diperbarui saat laporan dan penanganan berubah.</div>
+                </div>
+                <span id="activityListCount" class="badge rounded-pill text-bg-light">0 aktivitas</span>
+              </div>
+              <input id="activitySearchInput" class="form-control form-control-sm mb-3" style="max-width:420px" placeholder="Cari ID, jenis, atau detail aktivitas..." oninput="renderActivityLinkedList()" />
+              <div id="activityLinkedListView" class="d-flex flex-column gap-2"></div>
             </div>
           </section>
 
@@ -923,7 +968,7 @@
               </div>
 
               <div class="map-hud-bar px-3 py-1.5 small d-none d-md-block" style="bottom: 14px; left: 14px; font-size: 0.75rem;">
-                <strong>SIMULASI DAS SURABAYA</strong> • Zona Merah/Oranye = Kawasan Sering Banjir • Klik marker sungai untuk detail & Damkar 112
+                <strong>SIMULASI DAS SURABAYA</strong> • Zona Merah/Oranye = Kawasan Sering Banjir • Klik marker sungai untuk detail & simulasi eskalasi
               </div>
 
               <div id="fullMapDetailDrawer" class="map-hud-bar p-3.5" style="top: 68px; right: 14px; width: 325px; max-width: calc(100% - 28px);">
@@ -954,7 +999,7 @@
 
                 <div class="d-flex flex-column gap-2">
                   <button class="btn-alv-damkar btn-sm w-100 justify-content-center" onclick="triggerDamkarForSelectedStation()">
-                    <i data-lucide="siren" style="width:15px;height:15px;"></i> Panggil Damkar 112 ke Lokasi Ini
+                    <i data-lucide="siren" style="width:15px;height:15px;"></i> Simulasi Eskalasi 112 ke Lokasi Ini
                   </button>
                   <div class="d-flex gap-2">
                     <button class="btn-alv-primary btn-sm flex-grow-1 justify-content-center" onclick="switchAdminTab('drainage')">3D Pintu Air</button>
@@ -978,7 +1023,7 @@
               <div class="d-flex align-items-center gap-2">
                 <div id="floodBannerPill"><span class="badge-status st-normal">NORMAL</span></div>
                 <button class="btn-alv-damkar btn-sm" onclick="triggerDamkarForSelectedStation()">
-                  <i data-lucide="siren" style="width:15px;height:15px;"></i> Panggil Damkar 112
+                  <i data-lucide="siren" style="width:15px;height:15px;"></i> Simulasi Eskalasi 112
                 </button>
               </div>
             </div>
@@ -1158,7 +1203,7 @@
                   </div>
 
                   <button class="btn-alv-damkar w-100 justify-content-center mt-3" onclick="triggerDamkarForSelectedStation()">
-                    <i data-lucide="siren" style="width:16px;height:16px;"></i> Panggil Damkar 112
+                    <i data-lucide="siren" style="width:16px;height:16px;"></i> Simulasi Eskalasi 112
                   </button>
                 </div>
               </div>
@@ -1193,6 +1238,16 @@
                     </table>
                   </div>
                 </div>
+                <div class="surface-flat p-4 mt-3">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h5 class="fw-bold mb-0">Wilayah dan Pos Pantau</h5>
+                      <div class="small text-muted">Pilih pos dari hierarki wilayah untuk membuka pemantauan lokasinya.</div>
+                    </div>
+                    <span id="regionTreeCount" class="badge rounded-pill text-bg-light">0 pos</span>
+                  </div>
+                  <div id="regionTreeView" class="region-tree-view"></div>
+                </div>
               </div>
 
               <div class="col-lg-4">
@@ -1226,16 +1281,47 @@
           <!-- ADMIN TAB 6: LAPORAN BANJIR & LOG PANGGILAN DAMKAR 112          -->
           <!-- =============================================================== -->
           <section id="admin-tab-laporan" class="admin-pane d-none-view">
+            <div class="row g-3 mb-3">
+              <div class="col-lg-7">
+                <div class="surface-flat p-4 h-100">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div>
+                      <h5 class="fw-bold mb-0">Antrean Laporan Baru</h5>
+                      <div class="small text-muted">Laporan baru masuk otomatis. Ambil sesuai urutan masuk atau dahulukan prioritas risiko.</div>
+                    </div>
+                    <span id="reportQueueCount" class="badge rounded-pill text-bg-light">0 menunggu</span>
+                  </div>
+                  <div id="reportQueueList" class="small mb-3"></div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button id="reportQueueFifoButton" class="btn-alv-ghost btn-sm" onclick="processNextFloodReport()">Ambil laporan berikutnya (FIFO)</button>
+                    <button id="reportQueuePriorityButton" class="btn-alv-primary btn-sm" onclick="processPriorityFloodReport()">Ambil prioritas risiko</button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="surface-flat p-4 h-100">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div>
+                      <h5 class="fw-bold mb-0">Batalkan Perubahan Status</h5>
+                      <div class="small text-muted">Undo membatalkan perubahan status terakhir.</div>
+                    </div>
+                    <button id="undoStatusButton" class="btn-alv-primary btn-sm" onclick="undoLastReportStatus()">Undo terakhir</button>
+                  </div>
+                  <div id="undoStackList" class="small"></div>
+                </div>
+              </div>
+            </div>
             <div class="surface-flat p-4 mb-4">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
-                  <h4 class="fw-bold mb-0">Laporan Titik Banjir & Eskalasi Damkar 112</h4>
-                  <div class="small text-muted">Laporan di area ramai / padat penduduk dapat langsung dikirimkan armada DPKP Surabaya.</div>
+                  <h4 class="fw-bold mb-0">Laporan Titik Banjir & Eskalasi (Simulasi)</h4>
+                  <div class="small text-muted">Log ini hanya mencatat skenario eskalasi; tidak mengirim unit DPKP Surabaya.</div>
                 </div>
                 <select id="adminReportFilter" class="form-select form-select-sm" style="width: auto;" onchange="renderAdminReportsTable()">
                   <option value="all">Semua Laporan</option>
                   <option value="Baru">Baru</option>
-                  <option value="Damkar Meluncur">Damkar Meluncur</option>
+                  <option value="Dalam Penanganan">Dalam Penanganan</option>
+                  <option value="Damkar Meluncur">Eskalasi Dicatat (Simulasi)</option>
                   <option value="Selesai">Selesai</option>
                 </select>
               </div>
@@ -1258,7 +1344,7 @@
 
             <!-- Active Damkar 112 Dispatch Log -->
             <div class="surface-flat p-4">
-              <h5 class="fw-bold mb-3">Log Armada Damkar & Rescue 112 Aktif</h5>
+              <h5 class="fw-bold mb-3">Log Simulasi Eskalasi & Rescue 112</h5>
               <div id="adminDamkarDispatchLogList" class="d-flex flex-column gap-2"></div>
             </div>
           </section>
@@ -1395,7 +1481,7 @@
             <div style="font-size: 0.72rem; color: rgba(255,255,255,0.85);" class="mb-2.5">
               Minta dukungan unit pompa & perahu karet 112.
             </div>
-            <button class="btn-alv-yellow w-100 py-1.5" onclick="openDamkarModal('Pos Lapangan Petugas Surabaya', 'Permintaan bantuan armada DPKP dari petugas lapangan.')">Panggil 112</button>
+            <button class="btn-alv-yellow w-100 py-1.5" onclick="openDamkarModal('Pos Lapangan Petugas Surabaya', 'Permintaan bantuan armada DPKP dari petugas lapangan.')">Simulasi 112</button>
           </div>
         </div>
       </aside>
@@ -1415,6 +1501,8 @@
             <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; background: var(--ice-card); color: var(--teal-deep); font-size: 0.82rem;">HP</div>
           </div>
         </header>
+
+        <div class="alert alert-warning mx-3 mt-3 mb-0 py-2 small" role="status"><strong>Mode simulasi.</strong> Data tugas dan koordinasi bukan layanan operasional nyata; tombol bantuan hanya mencatat skenario.</div>
 
         <main class="p-4 p-lg-5 flex-grow-1">
           <!-- PETUGAS TAB 1: TUGAS SAYA -->
@@ -1481,15 +1569,16 @@
                   <div class="row g-3 mb-3">
                     <div class="col-sm-6">
                       <label class="form-label small fw-bold">3. Foto Sebelum Penanganan</label>
-                      <input type="file" class="form-control form-control-sm" accept="image/*" onchange="previewOfficerPhoto(event, 'inspBeforeImg')" />
+                      <input type="file" class="form-control form-control-sm firebase-photo-input" accept="image/jpeg,image/png,image/webp" onchange="previewOfficerPhoto(event, 'inspBeforeImg')" disabled />
                       <img id="inspBeforeImg" class="img-fluid rounded-3 mt-2 d-none border" style="height: 120px; width: 100%; object-fit: cover;" />
                     </div>
                     <div class="col-sm-6">
                       <label class="form-label small fw-bold">4. Foto Sesudah Penanganan</label>
-                      <input type="file" class="form-control form-control-sm" accept="image/*" onchange="previewOfficerPhoto(event, 'inspAfterImg')" />
+                      <input type="file" class="form-control form-control-sm firebase-photo-input" accept="image/jpeg,image/png,image/webp" onchange="previewOfficerPhoto(event, 'inspAfterImg')" disabled />
                       <img id="inspAfterImg" class="img-fluid rounded-3 mt-2 d-none border" style="height: 120px; width: 100%; object-fit: cover;" />
                     </div>
                   </div>
+                  <div id="officerPhotoStorageNotice" class="form-text mb-3">Memeriksa ketersediaan penyimpanan foto…</div>
 
                   <div class="mb-4">
                     <label class="form-label small fw-bold">Catatan Lapangan</label>
@@ -1520,6 +1609,7 @@
   <!-- ===================================================================== -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+  <script src="js/data-structures.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
