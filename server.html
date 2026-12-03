@@ -54,6 +54,17 @@
           </div>
 
           <form id="damkarDispatchForm" onsubmit="confirmDamkarDispatch(event)">
+            <div class="row g-2.5 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label small fw-bold">Nama Pelapor *</label>
+                <input type="text" id="damkarReporterNameInput" class="form-control" placeholder="Contoh: Budi Santoso" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label small fw-bold">No. HP / WhatsApp *</label>
+                <input type="tel" id="damkarReporterPhoneInput" class="form-control" placeholder="Contoh: 0812-3456-7890" required />
+              </div>
+            </div>
+
             <div class="mb-3">
               <label class="form-label small fw-bold">Pos Rayon DPKP Surabaya Terdekat</label>
               <select id="damkarRayonSelect" class="form-select">
@@ -74,8 +85,8 @@
             </div>
 
             <div class="mb-4">
-              <label class="form-label small fw-bold">Catatan Kondisi Kepadatan / Akses Jalan</label>
-              <input type="text" id="damkarNotesInput" class="form-control" value="Banyak kendaraan & warga melintas, butuh pengamanan segera." required />
+              <label class="form-label small fw-bold">Catatan Kondisi Kepadatan / Akses Jalan *</label>
+              <textarea id="damkarNotesInput" class="form-control" rows="2" placeholder="Contoh: Air meluap setinggi 45 cm di depan Stasiun Wonokromo, arus kendaraan macet total dan ada lansia perlu dievakuasi." required></textarea>
             </div>
 
             <div class="d-flex gap-2">
@@ -99,14 +110,26 @@
       <header class="public-nav px-3 px-md-4">
         <div class="container-fluid py-2.5 d-flex align-items-center justify-content-between">
           <a href="#" onclick="showPublicPage('landing'); return false;" class="d-flex align-items-center gap-2.5 text-decoration-none">
-            <div class="d-flex align-items-center justify-content-center rounded-circle" style="width: 38px; height: 38px; background: var(--teal-primary);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M4 5V15C4 17.2 5.8 19 8 19H16C18.2 19 20 17.2 20 15V5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M4 12C6.5 10.5 9.5 13.5 12 12C14.5 10.5 17.5 13.5 20 12" stroke="#F7D969" stroke-width="2.2" stroke-linecap="round"/>
+            <div class="d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+              <!-- Logo Pintu Air & Ombak Alirvance -->
+              <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="42" width="16" height="34" fill="#1E3A4C"/>
+                <rect x="90" y="42" width="16" height="34" fill="#1E3A4C"/>
+                <rect x="20" y="25" width="80" height="10" fill="#1E3A4C"/>
+                <rect x="38" y="32" width="6" height="44" fill="#1E3A4C"/>
+                <rect x="76" y="32" width="6" height="44" fill="#1E3A4C"/>
+                <rect x="27" y="22" width="11" height="58" fill="#187D80"/>
+                <rect x="82" y="22" width="11" height="58" fill="#187D80"/>
+                <rect x="27" y="22" width="66" height="9" fill="#187D80"/>
+                <rect x="57" y="31" width="6" height="22" fill="#187D80"/>
+                <rect x="51" y="47" width="18" height="9" fill="#187D80"/>
+                <rect x="38" y="55" width="44" height="9" fill="#187D80"/>
+                <path d="M18 82C34 72 48 84 62 94C74 102 86 101 94 94C83 107 65 110 51 101C39 93 29 79 18 82Z" fill="#187D80"/>
+                <path d="M12 83C31 61 52 74 68 85C82 94 97 86 93 74C91 69 85 69 82 72C88 61 104 62 108 75C112 89 96 105 74 101C58 98 46 82 32 78C23 76 16 79 12 83Z" fill="#29C5E6" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
               </svg>
             </div>
             <div>
-              <span class="fw-bold d-block lh-1" style="color: var(--teal-deep); font-size: 1.1rem; letter-spacing: -0.02em;">ALIRVANCE</span>
+              <span class="fw-bold d-block lh-1" style="color: var(--teal-deep); font-size: 1.15rem; letter-spacing: -0.02em;">ALIRVANCE</span>
               <span class="d-block" style="font-size: 0.68rem; color: var(--text-muted); font-weight: 600;">SURABAYA RIVER & FLOOD EARLY WARNING</span>
             </div>
           </a>
@@ -116,9 +139,6 @@
             <a href="#" id="navPubAbout" class="public-nav-link" onclick="showPublicPage('about'); return false;">Tentang Alirvance</a>
             <button class="btn-alv-damkar btn-sm d-none d-md-inline-flex" onclick="openDamkarModal('Pos Pantau Sungai Surabaya', 'Simulasi eskalasi bantuan ke Command Center 112.')">
               <i data-lucide="siren" style="width:15px;height:15px;"></i> Eskalasi 112 (simulasi)
-            </button>
-            <button class="btn-alv-primary ms-1" onclick="openLoginPage()">
-              <i data-lucide="log-in" style="width:16px;height:16px;"></i> Masuk
             </button>
           </nav>
         </div>
@@ -143,10 +163,10 @@
 
                 <div class="d-flex flex-wrap gap-2.5 mb-5">
                   <button class="btn-alv-primary px-4 py-2.5" onclick="openLoginPage()">
-                    Buka Monitoring Sungai <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                    Lapor & Pantau Banjir <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
                   </button>
                   <button class="btn-alv-yellow px-4 py-2.5" onclick="showPublicPage('about')">
-                    Cara Kerja & Prediksi
+                    Cara Kerja
                   </button>
                 </div>
 
@@ -170,7 +190,7 @@
                 <div class="hero-canvas-stage" id="heroCanvasContainer">
                   <div class="map-hud-bar px-3 py-2 d-flex align-items-center gap-2" style="top: 14px; left: 14px;">
                     <span class="badge-dot" style="background: var(--status-normal);"></span>
-                    <span class="small fw-bold" style="color: var(--teal-deep);">3D PENAMPANG PINTU AIR & SUNGAI SURABAYA</span>
+                    <span class="small fw-bold" style="color: var(--teal-deep);">3D SIMULASI PINTU AIR & SUNGAI SURABAYA</span>
                   </div>
                   <div class="map-hud-bar px-3 py-2 d-flex align-items-center justify-content-between" style="bottom: 14px; left: 14px; right: 14px;">
                     <span class="small" style="color: var(--text-muted);">Bendung Gunungsari • Kali Surabaya (Simulasi Interaktif)</span>
@@ -194,7 +214,7 @@
 
             <div class="row g-4">
               <div class="col-md-4">
-                <div class="surface-flat p-4 h-100">
+                <div class="surface-flat p-4 h-100" style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px; box-shadow: 0 4px 14px rgba(18, 59, 53, 0.04);">
                   <div class="small fw-bold text-uppercase mb-2" style="color: var(--teal-primary);">01 • TMA SUNGAI & DAERAH RAWAN</div>
                   <h5 class="fw-bold mb-2">6 Pos Pantau & Peta Zona Banjir</h5>
                   <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
@@ -203,7 +223,7 @@
                 </div>
               </div>
               <div class="col-md-4">
-                <div class="surface-flat p-4 h-100">
+                <div class="surface-flat p-4 h-100" style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px; box-shadow: 0 4px 14px rgba(18, 59, 53, 0.04);">
                   <div class="small fw-bold text-uppercase mb-2" style="color: var(--water-blue);">02 • PREDIKSI BANJIR 1–6 JAM</div>
                   <h5 class="fw-bold mb-2">Estimasi Kenaikan Debit Air</h5>
                   <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
@@ -212,7 +232,7 @@
                 </div>
               </div>
               <div class="col-md-4">
-                <div class="surface-flat p-4 h-100">
+                <div class="surface-flat p-4 h-100" style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px; box-shadow: 0 4px 14px rgba(18, 59, 53, 0.04);">
                   <div class="small fw-bold text-uppercase mb-2" style="color: #D94343;">03 • LAPOR & SIMULASI ESKALASI</div>
                   <h5 class="fw-bold mb-2">Prioritas Kawasan Padat Penduduk</h5>
                   <p class="small mb-0" style="color: var(--text-muted); line-height: 1.65;">
@@ -225,44 +245,112 @@
         </section>
       </main>
 
-      <!-- PUBLIC VIEW B: TENTANG ALIRVANCE -->
-      <main id="publicAboutView" class="d-none-view py-5 px-3">
-        <div class="container py-lg-3" style="max-width: 920px;">
-          <div class="mb-4">
-            <div class="small fw-bold text-uppercase mb-2" style="color: var(--teal-primary); letter-spacing: 0.06em;">TENTANG SISTEM</div>
+      <!-- PUBLIC VIEW B: TENTANG ALIRVANCE & CARA KERJA -->
+      <main id="publicAboutView" class="d-none-view py-5 px-3 px-md-4">
+        <div class="container py-lg-2" style="max-width: 980px;">
+          <!-- Header & Konteks Wilayah -->
+          <div class="mb-5">
+            <div class="small fw-bold text-uppercase mb-2" style="color: var(--teal-primary); letter-spacing: 0.06em;">TENTANG SISTEM & CARA KERJA</div>
             <h1 class="fw-bold mb-3" style="letter-spacing: -0.02em;">Pemantauan Aliran Sungai & Mitigasi Banjir Kota Surabaya</h1>
             <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.75;">
-              Kota Surabaya merupakan wilayah hilir Daerah Aliran Sungai (DAS) Brantas yang dialiri Kali Surabaya, Kali Wonokromo, dan Kali Mas. Kenaikan debit dari hulu maupun hujan lokal berintensitas tinggi dapat memicu genangan di kawasan padat aktivitas. ALIRVANCE mendemonstrasikan pemantauan TMA, zona historis rawan banjir, proyeksi, dan pencatatan eskalasi bantuan.
+              Kota Surabaya berada di hilir DAS Brantas yang dialiri Kali Surabaya, Kali Wonokromo, dan Kali Mas. Kenaikan debit hulu maupun hujan lokal deras dapat memicu genangan di kawasan padat aktivitas. ALIRVANCE mendemonstrasikan alur pemantauan tinggi muka air, pelaporan genangan, dan pencatatan eskalasi bantuan.
             </p>
           </div>
 
+          <!-- Bagian 1: 3 Langkah Cara Kerja Sistem -->
+          <div class="mb-5">
+            <h5 class="fw-bold mb-3" style="color: var(--teal-deep);">Alur Cara Kerja Sistem</h5>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="p-4 h-100" style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px;">
+                  <span class="badge rounded-pill mb-2.5 px-2.5 py-1" style="background: var(--teal-primary); color: #fff; font-size: 0.72rem;">LANGKAH 1</span>
+                  <h6 class="fw-bold mb-2">Pantau TMA & Proyeksi</h6>
+                  <p class="small mb-0" style="color: var(--text-muted); line-height: 1.6;">
+                    Sistem menampilkan ketinggian air pos sungai dan proyeksi 1–6 jam ke depan beserta area rawan banjir.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-4 h-100" style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px;">
+                  <span class="badge rounded-pill mb-2.5 px-2.5 py-1" style="background: var(--water-blue); color: #fff; font-size: 0.72rem;">LANGKAH 2</span>
+                  <h6 class="fw-bold mb-2">Lapor Cepat atau Detail</h6>
+                  <p class="small mb-0" style="color: var(--text-muted); line-height: 1.6;">
+                    Gunakan tombol <strong>Eskalasi 112</strong> untuk laporan darurat cepat, atau masuk ke portal untuk mengirim laporan banjir detail.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-4 h-100" style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px;">
+                  <span class="badge rounded-pill mb-2.5 px-2.5 py-1" style="background: #D94343; color: #fff; font-size: 0.72rem;">LANGKAH 3</span>
+                  <h6 class="fw-bold mb-2">Prioritas & Penanganan</h6>
+                  <p class="small mb-0" style="color: var(--text-muted); line-height: 1.6;">
+                    Command Center memprioritaskan laporan area ramai lalu meneruskan instruksi ke Petugas Pintu Air / rescue.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian 2: Panduan Indikator Status Tinggi Muka Air (TMA) -->
+          <div class="mb-5">
+            <h5 class="fw-bold mb-3" style="color: var(--teal-deep);">Panduan Status Tinggi Muka Air (TMA)</h5>
+            <div class="row g-2.5">
+              <div class="col-6 col-md-3">
+                <div class="p-3 rounded-4 h-100 bg-white border" style="border-color: var(--line-hairline) !important;">
+                  <div class="d-flex align-items-center justify-content-between mb-1.5">
+                    <span class="badge-status st-normal">Normal</span>
+                    <span class="mono small fw-bold">&lt; 180 cm</span>
+                  </div>
+                  <div class="small text-muted" style="font-size: 0.76rem; line-height: 1.45;">Aliran sungai aman di bawah batas tanggul.</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 rounded-4 h-100 bg-white border" style="border-color: var(--line-hairline) !important;">
+                  <div class="d-flex align-items-center justify-content-between mb-1.5">
+                    <span class="badge-status st-waspada">Waspada</span>
+                    <span class="mono small fw-bold">180–219 cm</span>
+                  </div>
+                  <div class="small text-muted" style="font-size: 0.76rem; line-height: 1.45;">Debit mulai naik; pemantauan pintu air diperketat.</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 rounded-4 h-100 bg-white border" style="border-color: var(--line-hairline) !important;">
+                  <div class="d-flex align-items-center justify-content-between mb-1.5">
+                    <span class="badge-status st-siaga">Siaga</span>
+                    <span class="mono small fw-bold">220–249 cm</span>
+                  </div>
+                  <div class="small text-muted" style="font-size: 0.76rem; line-height: 1.45;">Potensi genangan di titik cekungan & jalan padat.</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 rounded-4 h-100 bg-white border" style="border-color: var(--line-hairline) !important;">
+                  <div class="d-flex align-items-center justify-content-between mb-1.5">
+                    <span class="badge-status st-bahaya">Bahaya</span>
+                    <span class="mono small fw-bold">≥ 250 cm</span>
+                  </div>
+                  <div class="small text-muted" style="font-size: 0.76rem; line-height: 1.45;">Risiko luapan tinggi; prioritas eskalasi bantuan 112.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian 3: Fungsi & Cakupan Pemantauan Web -->
           <div class="ice-promo-card p-4 mb-4">
-            <div class="fw-bold small mb-1" style="color: var(--teal-deep);">TRANSPARANSI PROTOTIPE & SIMULASI</div>
-            <p class="small mb-0" style="color: var(--text-primary); line-height: 1.6;">
-              Model 3D sungai, pintu air, pembacaan sensor TMA, dan pencatatan simulasi eskalasi bantuan 112 pada aplikasi ini beroperasi menggunakan <strong>data simulasi interaktif</strong> untuk mendemonstrasikan alur peringatan dini dan koordinasi lapangan.
-            </p>
-          </div>
-
-          <div class="surface-flat p-4 mb-4">
-            <div class="fw-bold small mb-1" style="color: var(--teal-deep);">KONTRIBUSI TERHADAP SDGs</div>
-            <p class="small mb-0" style="color: var(--text-primary); line-height: 1.6;">
-              Proyek ini berkaitan dengan <strong>SDG 11 (Kota dan Permukiman yang Berkelanjutan)</strong> dan <strong>SDG 13 (Penanganan Perubahan Iklim)</strong>. Prototipe mendukung kesiapsiagaan banjir melalui pemantauan simulasi, pelaporan warga, dan koordinasi tugas; kontribusi ini masih berupa demonstrasi, bukan layanan peringatan resmi.
+            <div class="fw-bold small mb-1.5" style="color: var(--teal-deep);">FUNGSI & CAKUPAN PEMANTAUAN WEB</div>
+            <p class="small mb-0" style="color: var(--text-primary); line-height: 1.65;">
+              ALIRVANCE digunakan untuk memantau tinggi muka air pada enam pos utama Surabaya (Bendung Gunungsari, Pintu Air Jagir, Pintu Air Gubeng, Kali Kedurus, Petekan, dan Bozem Wonorejo), melihat proyeksi luapan 1–6 jam ke depan, mencatat laporan genangan warga, serta mengelola prioritas penanganan bersama petugas lapangan dan eskalasi 112.
             </p>
           </div>
 
           <div class="d-flex gap-3">
-            <button class="btn-alv-primary" onclick="openLoginPage()">Masuk ke Portal</button>
-            <button class="btn-alv-ghost" onclick="showPublicPage('landing')">Kembali ke Beranda</button>
+            <button class="btn-alv-ghost" onclick="showPublicPage('landing')">← Kembali ke Beranda</button>
           </div>
         </div>
       </main>
 
       <footer class="bg-white border-top py-3.5 px-4" style="border-color: var(--line-hairline) !important;">
-        <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-2">
-          <div class="small" style="color: var(--text-muted);">
-            <strong style="color: var(--teal-deep);">ALIRVANCE</strong> — Monitor the Flow, Prevent the Flood. • Surabaya River & Flood Early Warning.
-          </div>
-          <div class="small" style="color: var(--text-muted);">Prototipe Frontend Interaktif (Simulasi)</div>
+        <div class="container-fluid d-flex justify-content-center align-items-center text-center">
+          <div class="small" style="color: var(--text-muted);">© 2026 ALIRVANCE • Sistem Pemantauan Sungai & Mitigasi Banjir Surabaya</div>
         </div>
       </footer>
     </div>
@@ -275,8 +363,9 @@
   <div id="loginShell" class="login-split-wrapper d-none-view">
     <div class="login-visual-pane">
       <div id="login3dContainer" class="login-3d-canvas"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.12) 45%, rgba(15, 23, 42, 0.25) 100%);pointer-events:none;z-index:1;"></div>
 
-      <div class="login-visual-overlay d-flex justify-content-between align-items-center">
+      <div class="login-visual-overlay d-flex justify-content-between align-items-center" style="position:relative;z-index:2;">
         <div class="d-flex align-items-center gap-2">
           <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:34px;height:34px;background:var(--sun-yellow);color:var(--text-primary);">
             <i data-lucide="waves" style="width:18px;height:18px;"></i>
@@ -288,11 +377,11 @@
         </button>
       </div>
 
-      <div class="login-visual-overlay mt-auto pt-5">
-        <span class="badge rounded-pill mb-2 px-3 py-1.5" style="background: rgba(255,255,255,0.18); color: #FFFFFF;">SURABAYA RIVER DIGITAL TWIN</span>
+      <div class="login-visual-overlay mt-auto pt-5" style="position:relative;z-index:2;">
+        <span class="badge rounded-pill mb-2 px-3 py-1.5" style="background: rgba(255,255,255,0.2); color: #FFFFFF;">SURABAYA RIVER & FLOOD 3D</span>
         <h2 class="fw-bold mb-2" style="letter-spacing: -0.02em;">Monitor the Flow, Prevent the Flood.</h2>
-        <p class="small mb-0" style="color: rgba(255,255,255,0.88); max-width: 440px; line-height: 1.6;">
-              Simulasikan pemantauan sungai Surabaya, proyeksi banjir 1–6 jam, laporan warga, dan pencatatan eskalasi bantuan 112.
+        <p class="small mb-0" style="color: rgba(255,255,255,0.9); max-width: 440px; line-height: 1.6;">
+          Pantauan 3D jalan utama, sungai, rumah pompa, dan simulasi genangan hujan Kota Surabaya.
         </p>
       </div>
     </div>
@@ -307,7 +396,7 @@
         </div>
 
         <h3 class="fw-bold mb-1">Masuk ke Alirvance</h3>
-        <p class="small mb-4" style="color: var(--text-muted);">Masuk melalui server ALIRVANCE. Pengguna baru dapat membuat akun warga; akun admin dan petugas disediakan untuk demonstrasi.</p>
+        <p class="small mb-4" style="color: var(--text-muted);">Masuk menggunakan akun demo Warga, Admin Command Center, atau Petugas Lapangan untuk membuka dashboard monitoring.</p>
 
         <div id="loginErrorBox" class="alert alert-danger py-2.5 px-3 small d-none mb-3" style="border-radius: 12px;">
           <strong class="d-block">Autentikasi Gagal</strong>
@@ -333,27 +422,6 @@
           <button type="submit" class="btn-alv-primary w-100 justify-content-center py-2.5 mt-1">
             Masuk Dashboard <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
           </button>
-        </form>
-
-        <div id="registrationEntry" class="small text-center mt-3">
-          Belum punya akun warga? <button type="button" class="btn btn-link p-0 align-baseline" onclick="toggleRegistration(true)">Daftar di sini</button>
-        </div>
-
-        <form id="registerForm" class="d-none" onsubmit="handleRegisterSubmit(event)" novalidate>
-          <div class="mb-3">
-            <label class="form-label small fw-bold" for="registerName">Nama lengkap</label>
-            <input type="text" id="registerName" class="form-control" minlength="2" maxlength="80" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label small fw-bold" for="registerEmail">Email</label>
-            <input type="email" id="registerEmail" class="form-control" maxlength="254" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label small fw-bold" for="registerPassword">Kata sandi (minimal 8 karakter)</label>
-            <input type="password" id="registerPassword" class="form-control" minlength="8" maxlength="128" required />
-          </div>
-          <button type="submit" class="btn-alv-primary w-100 justify-content-center py-2.5">Buat Akun Warga</button>
-          <button type="button" class="btn btn-link w-100 mt-2" onclick="toggleRegistration(false)">Kembali ke masuk</button>
         </form>
 
         <div id="demoAccountsSection" class="mt-4 pt-3 border-top" style="border-color: var(--line-hairline) !important;">
@@ -770,7 +838,7 @@
             <span id="adminFloodDot" class="badge rounded-pill bg-danger d-none" style="font-size:0.65rem;">!</span>
           </button>
           <button class="rail-nav-btn" data-atab="drainage" onclick="switchAdminTab('drainage')">
-            <span class="d-flex align-items-center gap-2.5"><i data-lucide="box" style="width:17px;height:17px;"></i> 3D Pintu Air</span>
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="box" style="width:17px;height:17px;"></i> 3D Simulasi Pintu Air</span>
           </button>
           <button class="rail-nav-btn" data-atab="sensor" onclick="switchAdminTab('sensor')">
             <span class="d-flex align-items-center gap-2.5"><i data-lucide="cpu" style="width:17px;height:17px;"></i> Pos Sungai & Ambang</span>
@@ -793,7 +861,7 @@
           </div>
         </nav>
 
-        <!-- Bottom Botanical Quick-Action Card (Matching Reference Bottom-Left Promo Card) -->
+        <!-- Bottom Botanical Quick-Action Card -->
         <div class="pe-3 mt-2">
           <div class="p-3 text-center rounded-4" style="background: rgba(255,255,255,0.14);">
             <svg width="86" height="54" viewBox="0 0 100 66" fill="none" class="mb-1">
@@ -836,11 +904,8 @@
 
         <div class="p-4 p-lg-5 flex-grow-1">
 
-          <!-- =============================================================== -->
-          <!-- ADMIN TAB 1: OVERVIEW SUNGAI SURABAYA (REFERENCE RHYTHM)        -->
-          <!-- =============================================================== -->
+          <!-- ADMIN TAB 1: OVERVIEW SUNGAI SURABAYA -->
           <section id="admin-tab-overview" class="admin-pane">
-            <!-- Top Row: Large Title + Primary Teal Pill CTA -->
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-2">
               <h2 id="adminHeaderTitle" class="fw-bold mb-0" style="font-size: 1.75rem; letter-spacing: -0.02em;">Monitoring Sungai Surabaya</h2>
               <div class="d-flex gap-2">
@@ -850,7 +915,6 @@
               </div>
             </div>
 
-            <!-- Period Selector + Chart Legend Dots -->
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
               <div class="d-flex align-items-center gap-2 small">
                 <span class="text-muted">Periode:</span>
@@ -865,7 +929,6 @@
               </div>
             </div>
 
-            <!-- Upper Split: Clean Rounded Bar Chart (Left) + 3D Surabaya River Map (Right) -->
             <div class="row g-4 mb-4 align-items-center">
               <div class="col-lg-7">
                 <div class="d-flex justify-content-between align-items-center mb-2">
@@ -892,7 +955,6 @@
               </div>
             </div>
 
-            <!-- Bottom Split Matching Reference: Left Clean River Rows + Right Ice-Blue Card -->
             <div class="row g-4 align-items-stretch">
               <div class="col-lg-8">
                 <div class="d-flex justify-content-between align-items-center mb-2">
@@ -943,10 +1005,7 @@
             </div>
           </section>
 
-
-          <!-- =============================================================== -->
-          <!-- ADMIN TAB 2: PETA 3D SUNGAI & DAERAH SERING BANJIR              -->
-          <!-- =============================================================== -->
+          <!-- ADMIN TAB 2: PETA 3D SUNGAI & DAERAH SERING BANJIR -->
           <section id="admin-tab-map3d" class="admin-pane d-none-view">
             <div class="immersive-map-stage" id="adminFullMapViewport">
               <div class="map-hud-bar p-2 d-flex flex-wrap align-items-center gap-2" style="top: 14px; left: 14px;">
@@ -1002,7 +1061,7 @@
                     <i data-lucide="siren" style="width:15px;height:15px;"></i> Simulasi Eskalasi 112 ke Lokasi Ini
                   </button>
                   <div class="d-flex gap-2">
-                    <button class="btn-alv-primary btn-sm flex-grow-1 justify-content-center" onclick="switchAdminTab('drainage')">3D Pintu Air</button>
+                    <button class="btn-alv-primary btn-sm flex-grow-1 justify-content-center" onclick="switchAdminTab('drainage')">3D Simulasi Pintu Air</button>
                     <button class="btn-alv-yellow btn-sm flex-grow-1 justify-content-center" onclick="switchAdminTab('flood')">Simulasi Banjir</button>
                   </div>
                 </div>
@@ -1010,10 +1069,7 @@
             </div>
           </section>
 
-
-          <!-- =============================================================== -->
-          <!-- ADMIN TAB 3: PREDIKSI BANJIR & SIMULATOR DEBIT SUNGAI           -->
-          <!-- =============================================================== -->
+          <!-- ADMIN TAB 3: PREDIKSI BANJIR & SIMULATOR DEBIT SUNGAI -->
           <section id="admin-tab-flood" class="admin-pane d-none-view">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
@@ -1057,7 +1113,6 @@
                     </div>
                   </div>
 
-                  <!-- 1-6 Hour Prediction Strip -->
                   <div class="pt-3 border-top" style="border-color: var(--line-hairline) !important;">
                     <div class="small fw-bold mb-2" style="color: var(--teal-deep);">PROYEKSI KENAIKAN TMA 1 – 6 JAM KE DEPAN</div>
                     <div class="row g-2" id="floodHourlyPredictionGrid"></div>
@@ -1121,18 +1176,15 @@
             </div>
           </section>
 
-
-          <!-- =============================================================== -->
-          <!-- ADMIN TAB 4: 3D PINTU AIR & PENAMPANG SUNGAI (CUTAWAY)          -->
-          <!-- =============================================================== -->
+          <!-- ADMIN TAB 4: 3D SIMULASI PINTU AIR & SUNGAI SURABAYA -->
           <section id="admin-tab-drainage" class="admin-pane d-none-view">
             <div class="row g-4">
               <div class="col-lg-8">
                 <div class="surface-flat p-3">
                   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2.5">
                     <div>
-                      <h4 class="fw-bold mb-0">3D Penampang Sungai & Pintu Air Surabaya</h4>
-                      <div class="small text-muted">Visualisasi tanggul beton, daun pintu air, sensor ultrasonik, dan batas luapan.</div>
+                      <h4 class="fw-bold mb-0">3D Simulasi Pintu Air & Sungai Surabaya</h4>
+                      <div class="small text-muted">Visualisasi tanggul beton, daun pintu air, sensor ketinggian air, dan batas luapan.</div>
                     </div>
                     <select id="cutawayChannelSelect" class="form-select form-select-sm" style="width: auto;" onchange="selectGlobalSensor(this.value)"></select>
                   </div>
@@ -1172,7 +1224,7 @@
                         <span class="fw-semibold" id="specSegType">Kali Surabaya</span>
                       </div>
                       <div class="d-flex justify-content-between small mb-1.5">
-                        <span class="text-muted">Lebar Penampang:</span>
+                        <span class="text-muted">Dimensi Saluran:</span>
                         <span class="mono fw-semibold" id="specSegDim">18 × 2.8 m</span>
                       </div>
                       <div class="d-flex justify-content-between small">
@@ -1210,10 +1262,7 @@
             </div>
           </section>
 
-
-          <!-- =============================================================== -->
-          <!-- ADMIN TAB 5: DATA SUNGAI, ZONA BANJIR & AMBANG BATAS            -->
-          <!-- =============================================================== -->
+          <!-- ADMIN TAB 5: DATA SUNGAI, ZONA BANJIR & AMBANG BATAS -->
           <section id="admin-tab-sensor" class="admin-pane d-none-view">
             <div class="row g-4">
               <div class="col-lg-8">
@@ -1276,10 +1325,7 @@
             </div>
           </section>
 
-
-          <!-- =============================================================== -->
-          <!-- ADMIN TAB 6: LAPORAN BANJIR & LOG PANGGILAN DAMKAR 112          -->
-          <!-- =============================================================== -->
+          <!-- ADMIN TAB 6: LAPORAN BANJIR & LOG PANGGILAN DAMKAR 112 -->
           <section id="admin-tab-laporan" class="admin-pane d-none-view">
             <div class="row g-3 mb-3">
               <div class="col-lg-7">
@@ -1349,10 +1395,7 @@
             </div>
           </section>
 
-
-          <!-- =============================================================== -->
-          <!-- ADMIN TAB 7: TIM PETUGAS LAPANGAN                               -->
-          <!-- =============================================================== -->
+          <!-- ADMIN TAB 7: TIM PETUGAS LAPANGAN -->
           <section id="admin-tab-petugas" class="admin-pane d-none-view">
             <div class="row g-4">
               <div class="col-lg-7">
@@ -1414,18 +1457,22 @@
             </div>
           </section>
 
-
-          <!-- =============================================================== -->
-          <!-- ADMIN TAB 8: PENGATURAN                                         -->
-          <!-- =============================================================== -->
+          <!-- ADMIN TAB 8: PENGATURAN -->
           <section id="admin-tab-pengaturan" class="admin-pane d-none-view">
-            <div class="surface-flat p-4" style="max-width: 600px;">
+            <div class="surface-flat p-4 mb-4" style="max-width: 600px;">
               <h4 class="fw-bold mb-2">Pengaturan Sistem & Reset Simulasi</h4>
               <p class="small text-muted mb-4">Kembalikan tinggi muka air sungai Surabaya dan riwayat simulasi ke kondisi awal.</p>
               <div class="d-flex flex-wrap gap-2">
                 <button class="btn-alv-primary" onclick="resetSensorsNormal()">Reset TMA Sungai Normal</button>
                 <button class="btn btn-outline-danger rounded-pill px-3 fw-semibold" onclick="resetAllDemoStorage()">Reset Semua Data Demo</button>
               </div>
+            </div>
+
+            <div class="ice-promo-card p-4" style="max-width: 600px;">
+              <div class="fw-bold small mb-1.5" style="color: var(--teal-deep);">KONTRIBUSI & KONTEKS SDGs</div>
+              <p class="small mb-0" style="color: var(--text-primary); line-height: 1.65;">
+                Sistem ALIRVANCE mendukung <strong>SDG 11 (Kota dan Permukiman yang Berkelanjutan)</strong> dan <strong>SDG 13 (Penanganan Perubahan Iklim)</strong> melalui pemantauan TMA sungai, pelaporan genangan warga, dan koordinasi penanganan lapangan.
+              </p>
             </div>
           </section>
 
@@ -1608,8 +1655,6 @@
   <!-- APPLICATION ENGINE: SURABAYA RIVER TELEMETRY, PREDICTION & DAMKAR 112 -->
   <!-- ===================================================================== -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script src="js/data-structures.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
