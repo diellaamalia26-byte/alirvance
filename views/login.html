@@ -1,0 +1,111 @@
+  <!-- ===================================================================== -->
+  <!-- SPLIT-SCREEN LOGIN PAGE (ROLE-BASED ENTRY GATEWAY)                    -->
+  <!-- ===================================================================== -->
+  <div id="loginShell" class="login-split-wrapper d-none-view">
+    <div class="login-visual-pane">
+      <div id="login3dContainer" class="login-3d-canvas"></div>
+      <div
+        style="position:absolute;inset:0;background:linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.12) 45%, rgba(15, 23, 42, 0.25) 100%);pointer-events:none;z-index:1;">
+      </div>
+
+      <div class="login-visual-overlay d-flex justify-content-between align-items-center"
+        style="position:relative;z-index:2;">
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle d-flex align-items-center justify-content-center"
+            style="width:34px;height:34px;background:var(--sun-yellow);color:var(--text-primary);">
+            <i data-lucide="waves" style="width:18px;height:18px;"></i>
+          </div>
+          <span class="fw-bold tracking-tight">ALIRVANCE</span>
+        </div>
+        <button class="btn-alv-yellow btn-sm" style="pointer-events:auto;" onclick="exitLoginToPublic()">
+          ← Beranda
+        </button>
+      </div>
+
+      <div class="login-visual-overlay mt-auto pt-5" style="position:relative;z-index:2;">
+        <span class="badge rounded-pill mb-2 px-3 py-1.5"
+          style="background: rgba(255,255,255,0.2); color: #FFFFFF;">SURABAYA 3D</span>
+        <h2 class="fw-bold mb-2" style="letter-spacing: -0.02em;">Monitor the Flow, Prevent the Flood.</h2>
+        <p class="small mb-0" style="color: rgba(255,255,255,0.9);">Peta 3D sungai & genangan Surabaya.</p>
+      </div>
+    </div>
+
+    <div class="login-form-pane">
+      <div class="login-form-box">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <span class="badge rounded-pill px-3 py-1.5"
+            style="background: var(--ice-card); color: var(--teal-deep); font-size: 0.7rem; font-weight: 700;">
+            LOGIN ALIRVANCE
+          </span>
+          <a href="#" class="small text-decoration-none fw-semibold" style="color: var(--teal-primary);"
+            onclick="exitLoginToPublic(); return false;">Beranda</a>
+        </div>
+
+        <h3 class="fw-bold mb-1">Masuk</h3>
+        <p class="small mb-4" style="color: var(--text-muted);">Pilih akun peran untuk masuk.</p>
+
+        <div id="loginErrorBox" class="alert alert-danger py-2.5 px-3 small d-none mb-3" style="border-radius: 12px;">
+          <strong class="d-block">Gagal Masuk</strong>
+          <span id="loginErrorText">Email atau sandi salah.</span>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" novalidate>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Email</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="nama@alirvance.demo" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Kata Sandi</label>
+            <div class="input-group">
+              <input type="password" id="loginPassword" class="form-control" placeholder="Kata sandi" required />
+              <button type="button" class="btn btn-outline-secondary" style="border-color: var(--line-hairline);"
+                onclick="togglePasswordVisibility()">
+                <i data-lucide="eye" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-alv-primary w-100 justify-content-center py-2.5 mt-1">
+            Masuk <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </button>
+        </form>
+
+        <div id="demoAccountsSection" class="mt-4 pt-3 border-top"
+          style="border-color: var(--line-hairline) !important;">
+          <div class="small fw-bold mb-2" style="color: var(--text-muted); font-size: 0.74rem;">AKUN DEMO:</div>
+          <div class="d-flex flex-column gap-2">
+            <button type="button" class="demo-account-chip d-flex justify-content-between align-items-center"
+              onclick="fillDemoCredentials('warga')">
+              <div>
+                <div class="fw-bold small" style="color: var(--teal-deep);">Warga</div>
+                <div class="mono text-muted" style="font-size: 0.75rem;">warga@alirvance.demo</div>
+              </div>
+              <span class="badge rounded-pill"
+                style="background: var(--sun-yellow); color: var(--text-primary);">Isi</span>
+            </button>
+
+            <button type="button" class="demo-account-chip d-flex justify-content-between align-items-center"
+              onclick="fillDemoCredentials('admin')">
+              <div>
+                <div class="fw-bold small" style="color: var(--teal-deep);">Admin</div>
+                <div class="mono text-muted" style="font-size: 0.75rem;">admin@alirvance.demo</div>
+              </div>
+              <span class="badge rounded-pill"
+                style="background: var(--sun-yellow); color: var(--text-primary);">Isi</span>
+            </button>
+
+            <button type="button" class="demo-account-chip d-flex justify-content-between align-items-center"
+              onclick="fillDemoCredentials('petugas')">
+              <div>
+                <div class="fw-bold small" style="color: var(--teal-deep);">Petugas</div>
+                <div class="mono text-muted" style="font-size: 0.75rem;">petugas@alirvance.demo</div>
+              </div>
+              <span class="badge rounded-pill"
+                style="background: var(--sun-yellow); color: var(--text-primary);">Isi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

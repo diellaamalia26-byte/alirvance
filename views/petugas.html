@@ -1,0 +1,167 @@
+  <!-- ===================================================================== -->
+  <!-- ROLE 3: PETUGAS FIELD INTERFACE                                       -->
+  <!-- ===================================================================== -->
+  <div id="petugasShell" class="saas-outer-stage d-none-view">
+    <div class="saas-framed-window">
+      <aside id="petugasSidebar" class="saas-teal-rail">
+        <div class="d-flex align-items-center justify-content-between pe-3 mb-4">
+          <div class="d-flex align-items-center gap-2.5 ps-2">
+            <div class="rounded-circle d-flex align-items-center justify-content-center"
+              style="width: 34px; height: 34px; background: rgba(255,255,255,0.2);">
+              <i data-lucide="clipboard-check" style="width:18px;height:18px;color:#fff;"></i>
+            </div>
+            <span class="fw-bold fs-5 tracking-tight">ALIRVANCE</span>
+          </div>
+          <button class="btn btn-sm text-white d-lg-none" onclick="toggleRoleSidebar('petugasSidebar', false)">
+            <i data-lucide="x" style="width:18px;height:18px;"></i>
+          </button>
+        </div>
+
+        <nav class="flex-grow-1">
+          <button class="rail-nav-btn active" data-ptab="tugas" onclick="switchPetugasTab('tugas')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="list-checks"
+                style="width:17px;height:17px;"></i> Tugas</span>
+          </button>
+          <button class="rail-nav-btn" data-ptab="peta" onclick="switchPetugasTab('peta')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="map-pin"
+                style="width:17px;height:17px;"></i> Peta</span>
+          </button>
+          <button class="rail-nav-btn" data-ptab="pemeriksaan" onclick="switchPetugasTab('pemeriksaan')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="camera" style="width:17px;height:17px;"></i>
+              Penanganan</span>
+          </button>
+          <button class="rail-nav-btn" data-ptab="riwayat" onclick="switchPetugasTab('riwayat')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="check-circle"
+                style="width:17px;height:17px;"></i> Riwayat</span>
+          </button>
+
+          <div class="mt-3 pt-3 pe-3" style="border-top: 1px solid rgba(255,255,255,0.16);">
+            <button class="rail-nav-btn" onclick="logoutSession()">
+              <span class="d-flex align-items-center gap-2.5"><i data-lucide="log-out"
+                  style="width:17px;height:17px;"></i> LogOut</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="pe-3 mt-3">
+          <div class="p-3 text-center rounded-4" style="background: rgba(255,255,255,0.14);">
+            <div class="fw-bold small text-white mb-2">Butuh 112?</div>
+            <button class="btn-alv-yellow w-100 py-1.5"
+              onclick="openDamkarModal('Pos Petugas Surabaya', 'Bantuan 112.')">112</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="saas-white-canvas">
+        <header class="saas-canvas-topbar flex-nowrap">
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn-alv-ghost d-lg-none p-2" onclick="toggleRoleSidebar('petugasSidebar', true)">
+              <i data-lucide="menu" style="width:18px;height:18px;"></i>
+            </button>
+            <span class="fw-bold text-truncate" style="color: var(--teal-deep);">Lapangan Surabaya</span>
+          </div>
+
+          <div class="d-flex align-items-center gap-2.5 flex-shrink-0">
+            <span class="fw-semibold small d-none sm:inline text-nowrap">Pak Hendro</span>
+            <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+              style="width: 34px; height: 34px; background: var(--ice-card); color: var(--teal-deep); font-size: 0.8rem;">
+              HP</div>
+          </div>
+        </header>
+
+        <main class="p-4 p-lg-5 flex-grow-1">
+          <!-- PETUGAS TAB 1: TUGAS SAYA -->
+          <section id="petugas-tab-tugas" class="petugas-pane">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+              <h3 class="fw-bold mb-0">Tugas</h3>
+              <span class="badge rounded-pill px-3 py-2" style="background: var(--ice-card); color: var(--teal-deep);"
+                id="petugasPendingBadge">3</span>
+            </div>
+            <div id="petugasTaskQueueList" class="d-flex flex-column gap-3"></div>
+          </section>
+
+          <!-- PETUGAS TAB 2: PETA LOKASI -->
+          <section id="petugas-tab-peta" class="petugas-pane d-none-view">
+            <div class="surface-flat p-3">
+              <h4 class="fw-bold mb-2.5">Peta Sungai</h4>
+              <div class="warga-mini-map" style="height: 410px;" id="petugasMapViewport">
+                <div class="map-hud-bar px-2.5 py-1 small fw-semibold" style="top: 10px; left: 10px;">
+                  PETA SURABAYA
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PETUGAS TAB 3: FORM PEMERIKSAAN & PENANGANAN -->
+          <section id="petugas-tab-pemeriksaan" class="petugas-pane d-none-view">
+            <div class="mx-auto" style="max-width: 720px;">
+              <div class="surface-flat p-4">
+                <div class="d-flex justify-content-between align-items-start gap-2 pb-3 mb-3 border-bottom"
+                  style="border-color: var(--line-hairline) !important;">
+                  <div>
+                    <h4 class="fw-bold mb-0" id="activeInspectTaskTitle">Penanganan</h4>
+                    <div class="small text-muted" id="activeInspectTaskLoc">Surabaya</div>
+                  </div>
+                  <button class="btn-alv-ghost btn-sm" onclick="switchPetugasTab('tugas')">← Tugas</button>
+                </div>
+
+                <form id="petugasInspectionForm" onsubmit="completePetugasInspection(event)">
+                  <div class="mb-3">
+                    <label class="form-label small fw-bold">Tindakan</label>
+                    <select id="inspTrashCondition" class="form-select">
+                      <option value="Pintu Air Dibuka">Pintu Air Dibuka</option>
+                      <option value="Sampah Dibersihkan">Sampah Dibersihkan</option>
+                      <option value="Pompa Aktif">Pompa Aktif</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label small fw-bold">Koordinasi 112</label>
+                    <select id="inspLarvaeCondition" class="form-select">
+                      <option value="Aman">Aman</option>
+                      <option value="Bersama 112">Bersama 112</option>
+                    </select>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                      <label class="form-label small fw-bold">Foto Awal</label>
+                      <input type="file" class="form-control form-control-sm firebase-photo-input"
+                        accept="image/jpeg,image/png,image/webp" onchange="previewOfficerPhoto(event, 'inspBeforeImg')"
+                        disabled />
+                      <img id="inspBeforeImg" class="img-fluid rounded-3 mt-2 d-none border"
+                        style="height: 120px; width: 100%; object-fit: cover;" />
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label small fw-bold">Foto Akhir</label>
+                      <input type="file" class="form-control form-control-sm firebase-photo-input"
+                        accept="image/jpeg,image/png,image/webp" onchange="previewOfficerPhoto(event, 'inspAfterImg')"
+                        disabled />
+                      <img id="inspAfterImg" class="img-fluid rounded-3 mt-2 d-none border"
+                        style="height: 120px; width: 100%; object-fit: cover;" />
+                    </div>
+                  </div>
+                  <div id="officerPhotoStorageNotice" class="form-text mb-3">Cek foto…</div>
+
+                  <div class="mb-4">
+                    <label class="form-label small fw-bold">Catatan</label>
+                    <textarea id="inspNotes" class="form-control" rows="2" placeholder="Catatan..."></textarea>
+                  </div>
+
+                  <button type="submit" class="btn-alv-primary w-100 justify-content-center py-2.5">
+                    <i data-lucide="check-circle-2" style="width:18px;height:18px;"></i> Selesai
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- PETUGAS TAB 4: RIWAYAT -->
+          <section id="petugas-tab-riwayat" class="petugas-pane d-none-view">
+            <h3 class="fw-bold mb-3">Riwayat</h3>
+            <div id="petugasCompletedList" class="d-flex flex-column gap-3"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>

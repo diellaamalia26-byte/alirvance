@@ -1,0 +1,334 @@
+  <!-- ===================================================================== -->
+  <!-- ROLE 1: WARGA INTERFACE                                               -->
+  <!-- ===================================================================== -->
+  <div id="wargaShell" class="saas-outer-stage d-none-view">
+    <div class="saas-framed-window">
+      <aside id="wargaSidebar" class="saas-teal-rail">
+        <div class="d-flex align-items-center justify-content-between pe-3 mb-4">
+          <div class="d-flex align-items-center gap-2.5 ps-2">
+            <div class="rounded-circle d-flex align-items-center justify-content-center"
+              style="width: 34px; height: 34px; background: rgba(255,255,255,0.2);">
+              <i data-lucide="waves" style="width:18px;height:18px;color:#fff;"></i>
+            </div>
+            <span class="fw-bold fs-5 tracking-tight">ALIRVANCE</span>
+          </div>
+          <button class="btn btn-sm text-white d-lg-none" onclick="toggleRoleSidebar('wargaSidebar', false)">
+            <i data-lucide="x" style="width:18px;height:18px;"></i>
+          </button>
+        </div>
+
+        <nav class="flex-grow-1">
+          <button class="rail-nav-btn active" data-wtab="beranda" onclick="switchWargaTab('beranda')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="home" style="width:17px;height:17px;"></i>
+              Beranda</span>
+          </button>
+          <button class="rail-nav-btn" data-wtab="peta" onclick="switchWargaTab('peta')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="map-pin"
+                style="width:17px;height:17px;"></i> Peta & Rawan</span>
+          </button>
+          <button class="rail-nav-btn" data-wtab="lapor" onclick="switchWargaTab('lapor')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="megaphone"
+                style="width:17px;height:17px;"></i> Lapor Banjir</span>
+          </button>
+          <button class="rail-nav-btn" data-wtab="riwayat" onclick="switchWargaTab('riwayat')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="history"
+                style="width:17px;height:17px;"></i> Riwayat & 112</span>
+          </button>
+          <button class="rail-nav-btn" data-wtab="profil" onclick="switchWargaTab('profil')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="user" style="width:17px;height:17px;"></i>
+              Profil</span>
+          </button>
+
+          <div class="mt-3 pt-3 pe-3" style="border-top: 1px solid rgba(255,255,255,0.16);">
+            <button class="rail-nav-btn" onclick="logoutSession()">
+              <span class="d-flex align-items-center gap-2.5"><i data-lucide="log-out"
+                  style="width:17px;height:17px;"></i> LogOut</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="pe-3 mt-3">
+          <div class="p-3.5 text-center rounded-4" style="background: rgba(255,255,255,0.14);">
+            <div class="fw-bold small text-white tracking-tight">ALIRVANCE</div>
+            <div style="font-size: 0.68rem; color: rgba(255,255,255,0.82);">Surabaya Flood Warning</div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="saas-white-canvas">
+        <header class="saas-canvas-topbar flex-nowrap">
+          <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
+            <button class="btn-alv-ghost d-lg-none p-2 flex-shrink-0" onclick="toggleRoleSidebar('wargaSidebar', true)">
+              <i data-lucide="menu" style="width:18px;height:18px;"></i>
+            </button>
+            <div class="d-flex align-items-center gap-2 min-w-0">
+              <span id="wargaTopbarTitle" class="fw-bold text-truncate" style="color: var(--teal-deep);">Warga
+                Surabaya</span>
+              <span id="wargaTopbarBadge" class="d-none flex-shrink-0"></span>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <span id="liveSurabayaWeatherPill"
+              class="badge rounded-pill px-2.5 py-1.5 d-none d-md-inline-flex align-items-center gap-1.5 text-nowrap"
+              style="background: var(--ice-card); color: var(--teal-deep); font-size: 0.72rem;">
+              Surabaya Live...
+            </span>
+            <span id="liveWibClockWarga" class="mono small text-muted d-none d-xl-inline text-nowrap">--:--:--
+              WIB</span>
+            <span class="fw-semibold small d-none d-xxl-inline text-nowrap" id="wargaHeaderUser">Ibu Ratna Sari</span>
+            <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold flex-shrink-0"
+              style="width: 34px; height: 34px; background: var(--ice-card); color: var(--teal-deep); font-size: 0.8rem;">
+              RS</div>
+            <button class="btn btn-sm position-relative p-1.5 flex-shrink-0"
+              onclick="notifyToast('Info Sungai', '15 sungai Surabaya aktif.')">
+              <i data-lucide="bell" style="width:18px;height:18px;"></i>
+              <span class="position-absolute top-0 end-0 translate-middle p-1 rounded-circle"
+                style="background: var(--coral-accent);"></span>
+            </button>
+          </div>
+        </header>
+
+        <main class="p-4 p-lg-5 flex-grow-1">
+          <!-- WARGA TAB 1: BERANDA -->
+          <section id="warga-tab-beranda" class="warga-pane">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="fw-bold mb-0" style="font-size: 1.65rem; letter-spacing: -0.02em;" id="wargaGreetingName">Halo,
+                Ibu Ratna Sari</h2>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn-alv-damkar btn-sm px-3 py-2"
+                  onclick="openDamkarModal('Wonokromo / Jagir', 'Genangan di area padat.')">
+                  <i data-lucide="siren" style="width:15px;height:15px;"></i> Eskalasi 112
+                </button>
+                <button class="btn-alv-primary btn-sm px-3 py-2" onclick="switchWargaTab('lapor')">
+                  <i data-lucide="megaphone" style="width:15px;height:15px;"></i> Lapor Banjir
+                </button>
+              </div>
+            </div>
+            <div class="small text-muted mb-3">Wilayah: <strong>Surabaya (15 Sungai)</strong></div>
+
+            <div class="row g-4 align-items-stretch">
+              <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="fw-bold mb-0">TMA Sungai & Prediksi</h5>
+                  <a href="#" class="small fw-semibold text-decoration-none" style="color: var(--teal-primary);"
+                    onclick="switchWargaTab('peta'); return false;">Peta ></a>
+                </div>
+                <div id="wargaNearbyRowsList" class="mb-4"></div>
+
+                <div class="warga-mini-map" style="height: 230px;" id="wargaMiniMapContainer">
+                  <div class="map-hud-bar px-2.5 py-1 small fw-semibold"
+                    style="top: 10px; left: 10px; font-size: 0.72rem;">
+                    PETA 3D SUNGAI SURABAYA
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 d-flex flex-column gap-3">
+                <div class="ice-promo-card p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                  <div>
+                    <h5 class="fw-bold mb-2" style="color: var(--text-primary);">Daerah Sering Banjir</h5>
+                    <p class="small text-muted mb-3">Titik rawan saat hujan tinggi:</p>
+                    <div id="wargaFloodZoneList" class="d-flex flex-column gap-2 mb-3"></div>
+                  </div>
+                  <div class="text-end mt-2">
+                    <svg width="110" height="65" viewBox="0 0 120 70" fill="none">
+                      <circle cx="88" cy="22" r="14" fill="#F3A6A1" />
+                      <path d="M22 68C22 48 10 38 2 40C10 50 15 58 18 68H22Z" fill="#249EA0" />
+                      <path d="M26 68C28 44 44 32 56 36C44 46 35 56 30 68H26Z" fill="#123B35" />
+                      <path d="M62 68H116V44H98V52H80V60H62V68Z" fill="#F3A6A1" fill-opacity="0.7" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- WARGA TAB 2: PETA SUNGAI & ZONA RAWAN BANJIR -->
+          <section id="warga-tab-peta" class="warga-pane d-none-view">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h4 class="fw-bold mb-0">Peta Sungai & Rawan</h4>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <select id="wargaMapRiverSelect" class="form-select form-select-sm" style="width: 220px;"
+                  onchange="handleWargaMapSearch(this.value)"></select>
+                <button class="btn-alv-ghost btn-sm" onclick="toggleWargaMapViewMode('3d')">3D</button>
+                <button class="btn-alv-ghost btn-sm" onclick="toggleWargaMapViewMode('2d')">2D</button>
+              </div>
+            </div>
+
+            <div class="warga-mini-map mb-3" style="height: 430px; width: 100%;" id="wargaFullMapContainer">
+              <div class="map-hud-bar px-3 py-1.5 small fw-semibold" style="top: 12px; left: 12px;">
+                PETA SUNGAI SURABAYA
+              </div>
+            </div>
+
+            <div class="surface-flat p-3.5">
+              <div class="row align-items-center g-3">
+                <div class="col-md-4">
+                  <div class="d-flex align-items-baseline gap-2">
+                    <span class="mono fw-bold fs-4" style="color: var(--teal-deep);" id="wargaSelectedLocTma">145
+                      cm</span>
+                    <span class="small fw-semibold" style="color: var(--teal-primary);"
+                      id="wargaSelectedLocForecast">+3j: 152 cm</span>
+                  </div>
+                  <div class="small text-muted" id="wargaSelectedLocAddr">Gunungsari • Padat</div>
+                </div>
+
+                <div class="col-md-5">
+                  <div class="small text-muted" id="wargaSelectedLocNote">Rawan: Bantaran Gunungsari & Ketintang.</div>
+                </div>
+
+                <div class="col-md-3 d-flex justify-content-md-end">
+                  <button class="btn-alv-damkar btn-sm w-100 justify-content-center py-2"
+                    onclick="triggerDamkarForSelectedStation()">
+                    <i data-lucide="siren" style="width:15px;height:15px;"></i> Eskalasi 112
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- WARGA TAB 3: LAPOR TITIK BANJIR -->
+          <section id="warga-tab-lapor" class="warga-pane d-none-view">
+            <div class="mx-auto" style="max-width: 660px;">
+              <div class="mb-4">
+                <h3 class="fw-bold mb-1">Lapor Titik Banjir</h3>
+                <p class="small text-muted mb-3">Area ramai bisa langsung eskalasi 112.</p>
+
+                <div class="d-flex align-items-center gap-3 pb-3 border-bottom"
+                  style="border-color: var(--line-hairline) !important;">
+                  <div class="step-pill active" id="wStepPill1"><span class="step-num">1</span> Lokasi</div>
+                  <span class="text-muted">→</span>
+                  <div class="step-pill" id="wStepPill2"><span class="step-num">2</span> Detail & Foto</div>
+                  <span class="text-muted">→</span>
+                  <div class="step-pill" id="wStepPill3"><span class="step-num">3</span> Terkirim</div>
+                </div>
+              </div>
+
+              <div class="surface-flat p-4">
+                <form id="wargaGuidedReportForm" onsubmit="submitWargaReport(event)" novalidate>
+                  <div id="wargaReportStep1">
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Lokasi Surabaya *</label>
+                      <select id="wRepLocation" class="form-select" required>
+                        <option value="">-- Pilih Lokasi --</option>
+                        <option value="Jl. Raya Wonokromo / Pintu Air Jagir">Wonokromo / Jagir</option>
+                        <option value="Jl. Gunungsari / Bantaran Kali Surabaya">Gunungsari / Kali Surabaya</option>
+                        <option value="Jl. Kertajaya / Gubeng (Kalimas)">Kertajaya / Kalimas</option>
+                        <option value="Tambak Osowilangun / Bantaran Kali Lamong">Osowilangun / Kali Lamong</option>
+                        <option value="Kawasan Petekan / Kali Pegirian">Petekan / Kali Pegirian</option>
+                        <option value="Rungkut / Bozem Wonorejo">Rungkut / Wonorejo</option>
+                      </select>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Kepadatan Area *</label>
+                      <select id="wRepDensity" class="form-select" onchange="toggleCrowdedWarningHint(this.value)">
+                        <option value="Daerah Ramai / Jalan Protokol">Daerah Ramai / Protokol</option>
+                        <option value="Kawasan Padat Penduduk">Padat Penduduk</option>
+                        <option value="Permukiman Biasa">Permukiman</option>
+                      </select>
+                      <div id="crowdedAreaAlertNote" class="small mt-2 p-2.5 rounded-3"
+                        style="background: #FEF5D8; color: #8A6208;">
+                        <strong>Prioritas 112:</strong> Tersedia opsi eskalasi 112.
+                      </div>
+                    </div>
+
+                    <div class="mb-4">
+                      <label class="form-label small fw-bold">Tinggi Genangan *</label>
+                      <select id="wRepCategory" class="form-select" required>
+                        <option value="Banjir 30–50 cm (Selutut Orang Dewasa)">30–50 cm (Selutut)</option>
+                        <option value="Banjir > 60 cm (Sepaha / Masuk Rumah)">&gt; 60 cm (Sepaha)</option>
+                        <option value="Luapan Tanggul Sungai">Luapan Sungai</option>
+                        <option value="Genangan 15–25 cm">15–25 cm (Semata Kaki)</option>
+                      </select>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                      <button type="button" class="btn-alv-primary" onclick="goToWargaStep(2)">
+                        Lanjut →
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="wargaReportStep2" class="d-none-view">
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Keterangan *</label>
+                      <textarea id="wRepDesc" class="form-control" rows="3" placeholder="Kondisi banjir di lokasi..."
+                        required></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                      <label class="form-label small fw-bold">Foto (Opsional)</label>
+                      <input type="file" id="wRepPhoto" class="form-control firebase-photo-input"
+                        accept="image/jpeg,image/png,image/webp" onchange="handleWargaPhotoPreview(event)" disabled />
+                      <div id="wargaPhotoStorageNotice" class="form-text">Cek penyimpanan foto…</div>
+                      <div id="wRepPhotoBox" class="mt-2 d-none">
+                        <img id="wRepPhotoImg" src="" alt="Preview Foto" class="img-fluid rounded-3 border"
+                          style="max-height: 170px; object-fit: cover;" />
+                      </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                      <button type="button" class="btn-alv-ghost" onclick="goToWargaStep(1)">← Kembali</button>
+                      <button type="submit" class="btn-alv-primary">Kirim</button>
+                    </div>
+                  </div>
+
+                  <div id="wargaReportStep3" class="d-none-view text-center py-3">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                      style="width: 54px; height: 54px; background: var(--soft-mint); color: var(--status-normal);">
+                      <i data-lucide="check" style="width:28px;height:28px;"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Laporan Tercatat</h5>
+                    <p class="small text-muted mb-4" id="wargaStep3Subtext">Data masuk ke sistem.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                      <button type="button" id="btnStep3CallDamkar" class="btn-alv-damkar"
+                        onclick="openDamkarFromLastReport()">
+                        <i data-lucide="siren" style="width:16px;height:16px;"></i> Eskalasi 112
+                      </button>
+                      <button type="button" class="btn-alv-primary" onclick="switchWargaTab('riwayat')">Riwayat</button>
+                      <button type="button" class="btn-alv-ghost" onclick="resetWargaReportWizard()">Lapor Lagi</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- WARGA TAB 4: RIWAYAT & STATUS DAMKAR -->
+          <section id="warga-tab-riwayat" class="warga-pane d-none-view">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h3 class="fw-bold mb-0">Riwayat & 112</h3>
+              <button class="btn-alv-primary btn-sm" onclick="switchWargaTab('lapor')">+ Lapor</button>
+            </div>
+            <div id="wargaHistoryList" class="d-flex flex-column gap-2"></div>
+          </section>
+
+          <!-- WARGA TAB 5: PROFIL -->
+          <section id="warga-tab-profil" class="warga-pane d-none-view">
+            <div class="mx-auto" style="max-width: 560px;">
+              <div class="surface-flat p-4">
+                <h5 class="fw-bold mb-3">Profil Warga</h5>
+                <div class="mb-3 pb-3 border-bottom" style="border-color: var(--line-hairline) !important;">
+                  <div class="small text-muted">Nama</div>
+                  <div class="fw-bold" id="wargaProfileName">Ibu Ratna Sari</div>
+                </div>
+                <div class="mb-3 pb-3 border-bottom" style="border-color: var(--line-hairline) !important;">
+                  <div class="small text-muted">Email</div>
+                  <div class="mono small" id="wargaProfileEmail">warga@alirvance.demo</div>
+                </div>
+                <div class="mb-4">
+                  <div class="small text-muted">Zona</div>
+                  <div class="fw-semibold">Surabaya</div>
+                </div>
+                <button class="btn btn-outline-danger w-100 rounded-pill fw-semibold" onclick="logoutSession()">
+                  Keluar
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>

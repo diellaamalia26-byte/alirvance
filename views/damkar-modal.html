@@ -1,0 +1,74 @@
+  <!-- ===================================================================== -->
+  <!-- EMERGENCY DAMKAR 112 DISPATCH MODAL (SURABAYA COMMAND CENTER)         -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="damkarDispatchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 22px; overflow: hidden;">
+        <div class="p-4 text-white" style="background: #D94343;">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+              <i data-lucide="siren" style="width:22px;height:22px;"></i>
+              <span class="fw-bold tracking-tight">POSKO 112 • SURABAYA</span>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="small mt-1" style="opacity: 0.92;">Kirim eskalasi darurat Surabaya.</div>
+        </div>
+        <div class="modal-body p-4">
+          <div class="p-3 rounded-4 mb-3" style="background: #FDE5E5; color: #9E2626;">
+            <div class="small fw-bold text-uppercase mb-1">TITIK PRIORITAS</div>
+            <div class="fw-bold fs-6" id="damkarTargetLocation">Simpang Wonokromo & Pintu Air Jagir</div>
+            <div class="small mt-1" id="damkarTargetReason">Tinggi air di kawasan padat.</div>
+          </div>
+
+          <form id="damkarDispatchForm" onsubmit="confirmDamkarDispatch(event)">
+            <div class="row g-2.5 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label small fw-bold">Nama *</label>
+                <input type="text" id="damkarReporterNameInput" class="form-control" placeholder="Nama pelapor"
+                  required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label small fw-bold">No. HP *</label>
+                <input type="tel" id="damkarReporterPhoneInput" class="form-control" placeholder="0812-xxxx-xxxx"
+                  required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Pos Rayon DPKP</label>
+              <select id="damkarRayonSelect" class="form-select">
+                <option value="Rayon IV Wonokromo (±5 mnt)">Rayon IV Wonokromo (±5 mnt)</option>
+                <option value="Rayon I Pasar Turi (±7 mnt)">Rayon I Pasar Turi (±7 mnt)</option>
+                <option value="Rayon III Rungkut (±6 mnt)">Rayon III Rungkut (±6 mnt)</option>
+                <option value="Rayon V Wiyung (±8 mnt)">Rayon V Wiyung (±8 mnt)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Unit Armada</label>
+              <select id="damkarUnitType" class="form-select">
+                <option value="Rescue + Perahu Karet">Rescue + Perahu Karet</option>
+                <option value="Pompa Portable + Lalin">Pompa Portable + Lalin</option>
+                <option value="Evakuasi + Ambulans 112">Evakuasi + Ambulans 112</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label small fw-bold">Catatan *</label>
+              <textarea id="damkarNotesInput" class="form-control" rows="2"
+                placeholder="Tinggi genangan & akses jalan..." required></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-alv-ghost flex-grow-1 justify-content-center"
+                data-bs-dismiss="modal">Batal</button>
+              <button type="submit" class="btn-alv-damkar flex-grow-1 justify-content-center">
+                <i data-lucide="clipboard-check" style="width:16px;height:16px;"></i> Kirim 112
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>

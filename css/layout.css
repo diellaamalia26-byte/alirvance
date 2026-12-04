@@ -1,0 +1,129 @@
+/* Outer SaaS frame, teal sidebar rail, white canvas, and topbar */
+.saas-outer-stage {
+  min-height: 100vh;
+  background: var(--ice-backdrop);
+  padding: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+@media (max-width: 767.98px) {
+  .saas-outer-stage { padding: 0; }
+}
+
+.saas-framed-window {
+  width: 100%;
+  max-width: 1420px;
+  background: var(--teal-primary);
+  border: 5px solid var(--teal-primary);
+  border-radius: var(--radius-frame);
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(31, 150, 152, 0.14);
+  position: relative;
+}
+@media (max-width: 767.98px) {
+  .saas-framed-window {
+    border: none;
+    border-radius: 0;
+  }
+}
+
+/* Left Emerald-Teal Rail (#249EA0) */
+.saas-teal-rail {
+  width: 240px;
+  background: var(--teal-primary);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 1.35rem 0 1.15rem 1rem;
+  z-index: 1045;
+  transition: transform 0.25s ease;
+}
+@media (max-width: 991.98px) {
+  .saas-teal-rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    padding-right: 0.75rem;
+  }
+  .saas-teal-rail.open {
+    transform: translateX(0);
+  }
+}
+
+/* Reference Notch Active Tab Styling */
+.rail-nav-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0.65rem 0.95rem;
+  border-radius: 14px 0 0 14px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+@media (max-width: 991.98px) {
+  .rail-nav-btn { border-radius: 14px; }
+}
+.rail-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: var(--white);
+}
+.rail-nav-btn.active {
+  background: var(--white);
+  color: var(--teal-deep);
+  font-weight: 700;
+}
+
+/* Main White Rounded Canvas inside the Teal Frame */
+.saas-white-canvas {
+  flex: 1;
+  min-width: 0;
+  background: var(--white);
+  border-radius: 23px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+@media (max-width: 991.98px) {
+  .saas-white-canvas { border-radius: 0; }
+}
+
+/* Top Minimalist Search + User Bar inside White Canvas */
+.saas-canvas-topbar {
+  padding: 0.95rem 1.75rem;
+  border-bottom: 1px solid var(--line-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--white);
+}
+.saas-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--bg-canvas);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  width: 100%;
+  max-width: 350px;
+}
+.saas-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  width: 100%;
+}

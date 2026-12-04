@@ -1,0 +1,250 @@
+/* Reusable UI surfaces, buttons, badges, rows, gauges, tables, forms, and toasts */
+.surface-flat {
+  background: var(--white);
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-md);
+}
+
+.ice-promo-card {
+  background: var(--ice-card);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Buttons (Teal Pill, Sun Yellow Pill & Emergency Damkar Pill) */
+.btn-alv-primary {
+  background: var(--teal-primary);
+  color: var(--white);
+  border: 1px solid var(--teal-primary);
+  border-radius: 999px;
+  padding: 0.58rem 1.3rem;
+  font-weight: 600;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.btn-alv-primary:hover {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: var(--white);
+}
+
+.btn-alv-yellow {
+  background: var(--sun-yellow);
+  color: var(--text-primary);
+  border: 1px solid var(--sun-yellow);
+  border-radius: 999px;
+  padding: 0.52rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: filter 0.16s ease;
+}
+.btn-alv-yellow:hover {
+  filter: brightness(0.96);
+  color: var(--text-primary);
+}
+
+.btn-alv-damkar {
+  background: #D94343;
+  color: #FFFFFF;
+  border: 1px solid #D94343;
+  border-radius: 999px;
+  padding: 0.54rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  box-shadow: 0 6px 16px rgba(217, 67, 67, 0.24);
+  transition: transform 0.14s ease, background 0.15s ease;
+}
+.btn-alv-damkar:hover {
+  background: #C13232;
+  color: #FFFFFF;
+}
+
+.btn-alv-ghost {
+  background: var(--white);
+  color: var(--text-primary);
+  border: 1px solid var(--line-hairline);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  font-size: 0.83rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  transition: all 0.16s ease;
+}
+.btn-alv-ghost:hover {
+  background: var(--ice-card);
+  border-color: var(--teal-primary);
+  color: var(--teal-deep);
+}
+.btn-alv-ghost.active {
+  background: var(--teal-primary);
+  border-color: var(--teal-primary);
+  color: var(--white);
+}
+
+/* Pastel Status Pills */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.st-normal { background: #E3F6EE; color: #16A36A; }
+.st-normal .badge-dot { background: var(--status-normal); }
+.st-waspada { background: #FEF5D8; color: #C9921A; }
+.st-waspada .badge-dot { background: var(--status-waspada); }
+.st-siaga { background: #FDECE3; color: #D96B27; }
+.st-siaga .badge-dot { background: var(--status-siaga); }
+.st-bahaya { background: #FDE5E5; color: #D94343; }
+.st-bahaya .badge-dot { background: var(--status-bahaya); }
+.st-offline { background: #EFF3F4; color: #677577; }
+.st-offline .badge-dot { background: var(--status-offline); }
+
+/* Clean Row List */
+.clean-activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.82rem 0.65rem;
+  border-bottom: 1px solid var(--line-hairline);
+  border-radius: 12px;
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+.clean-activity-row:last-child { border-bottom: none; }
+.clean-activity-row:hover { background: var(--bg-canvas); }
+
+.row-circle-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ice-card);
+  color: var(--teal-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Vertical Water Column Indicator */
+.water-column-gauge {
+  width: 60px;
+  height: 210px;
+  border-radius: 14px;
+  border: 2px solid var(--teal-primary);
+  background: var(--bg-canvas);
+  position: relative;
+  overflow: hidden;
+}
+.water-column-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--water-blue);
+  transition: height 0.35s ease, background-color 0.35s ease;
+}
+
+/* Wizard Step Pills */
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.step-pill.active { color: var(--teal-deep); }
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-canvas);
+  border: 1px solid var(--line-hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+.step-pill.active .step-num {
+  background: var(--teal-primary);
+  color: var(--white);
+  border-color: var(--teal-primary);
+}
+
+/* Clean Tables & Forms */
+.table-clean th {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--line-hairline);
+  padding: 0.75rem 1rem;
+}
+.table-clean td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line-hairline);
+  font-size: 0.86rem;
+}
+
+.form-control, .form-select {
+  border-color: var(--line-hairline);
+  border-radius: 11px;
+  font-size: 0.86rem;
+  padding: 0.56rem 0.85rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--teal-primary);
+  box-shadow: 0 0 0 3px rgba(36, 158, 160, 0.14);
+}
+
+/* Toast Notifications */
+.toast-stack {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 350px;
+}
+.toast-item {
+  background: var(--white);
+  border: 1px solid var(--line-hairline);
+  border-left: 4px solid var(--teal-primary);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-float);
+}
+.toast-item.emergency {
+  border-left-color: #D94343;
+  background: #FFF9F9;
+}

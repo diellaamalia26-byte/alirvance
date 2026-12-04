@@ -1,0 +1,212 @@
+  <!-- ===================================================================== -->
+  <!-- PUBLIC AREA (LANDING PAGE + TENTANG ALIRVANCE)                        -->
+  <!-- ===================================================================== -->
+  <div id="publicShell" class="saas-outer-stage">
+    <div class="saas-framed-window flex-column bg-white">
+      <header class="public-nav px-3 px-md-4">
+        <div class="container-fluid py-2.5 d-flex align-items-center justify-content-between">
+          <a href="#" onclick="showPublicPage('landing'); return false;"
+            class="d-flex align-items-center gap-2.5 text-decoration-none">
+            <div class="d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+              <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="42" width="16" height="34" fill="#1E3A4C" />
+                <rect x="90" y="42" width="16" height="34" fill="#1E3A4C" />
+                <rect x="20" y="25" width="80" height="10" fill="#1E3A4C" />
+                <rect x="38" y="32" width="6" height="44" fill="#1E3A4C" />
+                <rect x="76" y="32" width="6" height="44" fill="#1E3A4C" />
+                <rect x="27" y="22" width="11" height="58" fill="#187D80" />
+                <rect x="82" y="22" width="11" height="58" fill="#187D80" />
+                <rect x="27" y="22" width="66" height="9" fill="#187D80" />
+                <rect x="57" y="31" width="6" height="22" fill="#187D80" />
+                <rect x="51" y="47" width="18" height="9" fill="#187D80" />
+                <rect x="38" y="55" width="44" height="9" fill="#187D80" />
+                <path d="M18 82C34 72 48 84 62 94C74 102 86 101 94 94C83 107 65 110 51 101C39 93 29 79 18 82Z"
+                  fill="#187D80" />
+                <path
+                  d="M12 83C31 61 52 74 68 85C82 94 97 86 93 74C91 69 85 69 82 72C88 61 104 62 108 75C112 89 96 105 74 101C58 98 46 82 32 78C23 76 16 79 12 83Z"
+                  fill="#29C5E6" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <span class="fw-bold d-block lh-1"
+                style="color: var(--teal-deep); font-size: 1.15rem; letter-spacing: -0.02em;">ALIRVANCE</span>
+              <span class="d-block" style="font-size: 0.68rem; color: var(--text-muted); font-weight: 600;">SURABAYA
+                FLOOD WARNING</span>
+            </div>
+          </a>
+
+          <nav class="d-flex align-items-center gap-1 gap-md-2">
+            <a href="#" id="navPubLanding" class="public-nav-link active"
+              onclick="showPublicPage('landing'); return false;">Beranda</a>
+            <a href="#" id="navPubAbout" class="public-nav-link"
+              onclick="showPublicPage('about'); return false;">Tentang</a>
+            <button class="btn-alv-damkar btn-sm d-none d-md-inline-flex"
+              onclick="openDamkarModal('Pos Sungai Surabaya', 'Eskalasi darurat 112.')">
+              <i data-lucide="siren" style="width:15px;height:15px;"></i> Eskalasi 112
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- PUBLIC VIEW A: EDITORIAL SPLIT LANDING PAGE -->
+      <main id="publicLandingView" class="flex-grow-1">
+        <section class="py-5 px-3 px-md-4 bg-white border-bottom"
+          style="border-color: var(--line-hairline) !important;">
+          <div class="container py-lg-3">
+            <div class="row align-items-center g-5">
+              <div class="col-lg-5">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-4"
+                  style="background: var(--ice-card); color: var(--teal-deep); font-size: 0.76rem; font-weight: 700;">
+                  <span class="badge-dot" style="background: var(--teal-primary);"></span>
+                  SUNGAI & BANJIR SURABAYA
+                </div>
+                <h1 class="fw-bold mb-3"
+                  style="font-size: clamp(2.1rem, 3.7vw, 2.9rem); line-height: 1.14; letter-spacing: -0.03em; color: var(--text-primary);">
+                  Monitor the Flow, Prevent the Flood.
+                </h1>
+                <p class="mb-4" style="font-size: 0.98rem; line-height: 1.7; color: var(--text-muted);">
+                  Pantau TMA sungai Surabaya, prediksi 1–6 jam, laporan genangan, dan eskalasi 112.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2.5 mb-5">
+                  <button class="btn-alv-primary px-4 py-2.5" onclick="openLoginPage()">
+                    Masuk <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                  </button>
+                  <button class="btn-alv-yellow px-4 py-2.5" onclick="showPublicPage('about')">
+                    Cara Kerja
+                  </button>
+                </div>
+
+                <div class="pt-4 border-top d-flex align-items-center justify-content-between gap-3"
+                  style="border-color: var(--line-hairline) !important;">
+                  <div>
+                    <div class="mono fw-bold" style="color: var(--teal-deep); font-size: 1.15rem;">15 Sungai</div>
+                    <div class="small" style="color: var(--text-muted);">Pos Pantau</div>
+                  </div>
+                  <div>
+                    <div class="mono fw-bold" style="color: var(--status-waspada); font-size: 1.15rem;">1–6 Jam</div>
+                    <div class="small" style="color: var(--text-muted);">Prediksi TMA</div>
+                  </div>
+                  <div>
+                    <div class="mono fw-bold" style="color: #D94343; font-size: 1.15rem;">112</div>
+                    <div class="small" style="color: var(--text-muted);">Darurat</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="hero-canvas-stage" id="heroCanvasContainer">
+                  <div class="map-hud-bar px-3 py-2 d-flex align-items-center gap-2" style="top: 14px; left: 14px;">
+                    <span class="badge-dot" style="background: var(--status-normal);"></span>
+                    <span class="small fw-bold" style="color: var(--teal-deep);">3D PINTU AIR SURABAYA</span>
+                  </div>
+                  <div class="map-hud-bar px-3 py-2 d-flex align-items-center justify-content-between"
+                    style="bottom: 14px; left: 14px; right: 14px;">
+                    <span class="small" style="color: var(--text-muted);">Gunungsari • Kali Surabaya</span>
+                    <span class="mono small fw-bold" style="color: var(--teal-primary);">145 cm • NORMAL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-5 px-3 px-md-4">
+          <div class="container py-lg-2">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="surface-flat p-4 h-100"
+                  style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px;">
+                  <div class="small fw-bold text-uppercase mb-2" style="color: var(--teal-primary);">01 • TMA & RAWAN
+                  </div>
+                  <h5 class="fw-bold mb-2">15 Sungai Surabaya</h5>
+                  <p class="small mb-0" style="color: var(--text-muted);">
+                    Pantau TMA dan titik rawan banjir Surabaya.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="surface-flat p-4 h-100"
+                  style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px;">
+                  <div class="small fw-bold text-uppercase mb-2" style="color: var(--water-blue);">02 • PREDIKSI 1–6 JAM
+                  </div>
+                  <h5 class="fw-bold mb-2">Proyeksi & Uji TMA</h5>
+                  <p class="small mb-0" style="color: var(--text-muted);">
+                    Proyeksi kenaikan air 1–6 jam dan uji elevasi.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="surface-flat p-4 h-100"
+                  style="background: #F4FAFB; border: 1px solid #D8ECEF; border-radius: 18px;">
+                  <div class="small fw-bold text-uppercase mb-2" style="color: #D94343;">03 • LAPOR & 112</div>
+                  <h5 class="fw-bold mb-2">Laporan & Eskalasi 112</h5>
+                  <p class="small mb-0" style="color: var(--text-muted);">
+                    Lapor genangan dan eskalasi darurat 112.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- PUBLIC VIEW B: TENTANG ALIRVANCE & CARA KERJA -->
+      <main id="publicAboutView" class="d-none-view py-5 px-3 px-md-4">
+        <div class="container py-lg-2" style="max-width: 980px;">
+          <div class="mb-4">
+            <h2 class="fw-bold mb-2">Tentang Alirvance Surabaya</h2>
+            <p class="small text-muted mb-0">Pemantauan TMA sungai, prediksi 1–6 jam, laporan genangan, dan eskalasi
+              112.</p>
+          </div>
+
+          <div class="row g-2.5 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-4 h-100 bg-white border">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="badge-status st-normal">Normal</span>
+                  <span class="mono small fw-bold">&lt; 180 cm</span>
+                </div>
+                <div class="small text-muted">Aman.</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-4 h-100 bg-white border">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="badge-status st-waspada">Waspada</span>
+                  <span class="mono small fw-bold">180–219 cm</span>
+                </div>
+                <div class="small text-muted">Air naik.</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-4 h-100 bg-white border">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="badge-status st-siaga">Siaga</span>
+                  <span class="mono small fw-bold">220–249 cm</span>
+                </div>
+                <div class="small text-muted">Rawan genangan.</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-4 h-100 bg-white border">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="badge-status st-bahaya">Bahaya</span>
+                  <span class="mono small fw-bold">≥ 250 cm</span>
+                </div>
+                <div class="small text-muted">Prioritas 112.</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-alv-ghost" onclick="showPublicPage('landing')">← Kembali</button>
+        </div>
+      </main>
+
+      <footer class="bg-white border-top py-3.5 px-4" style="border-color: var(--line-hairline) !important;">
+        <div class="container-fluid d-flex justify-content-center align-items-center text-center">
+          <div class="small" style="color: var(--text-muted);">© 2026 ALIRVANCE • Surabaya</div>
+        </div>
+      </footer>
+    </div>
+  </div>

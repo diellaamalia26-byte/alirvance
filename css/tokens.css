@@ -1,0 +1,52 @@
+/* Design tokens, global resets, and utility primitives */
+:root {
+  --teal-primary: #249EA0;
+  --teal-deep: #1F9698;
+  --forest-green: #123B35;
+  --emerald: #249EA0;
+  --ice-backdrop: #E2F3F7;
+  --ice-card: #E3F3F7;
+  --ice-bar: #DFF1F6;
+  --sun-yellow: #F7D969;
+  --sun-yellow-chart: #F6D465;
+  --coral-accent: #F3A6A1;
+  --soft-mint: #E3F6EE;
+  --water-blue: #37A9D6;
+  --white: #FFFFFF;
+  --bg-canvas: #F8FCFD;
+  --text-primary: #172B27;
+  --text-muted: #74817C;
+  --line-hairline: #EAF2F4;
+
+  --status-normal: #16A36A;
+  --status-waspada: #E5AD36;
+  --status-siaga: #EB843A;
+  --status-bahaya: #D94343;
+  --status-offline: #87918D;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-frame: 28px;
+  --shadow-subtle: 0 4px 18px rgba(36, 158, 160, 0.05);
+  --shadow-float: 0 12px 30px rgba(18, 59, 53, 0.09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--ice-backdrop);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-none-view { display: none !important; }
