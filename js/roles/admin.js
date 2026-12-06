@@ -145,16 +145,15 @@ export function renderActivityLinkedList() {
     acts.length === 0
       ? `<div class="small text-muted">Belum ada aktivitas.</div>`
       : acts
-          .slice(0, 6)
+          .slice(0, 3)
           .map(
             (a) => `
-      <div class="d-flex justify-content-between align-items-center p-2.5 rounded-3" style="background: var(--bg-canvas);">
-        <div class="small">
-          <span class="mono fw-bold" style="color: var(--teal-primary);">${a.id}</span>
-          <span class="badge bg-white text-dark border mx-1">${a.type}</span>
+      <div class="d-flex justify-content-between align-items-center px-3 py-2 rounded-3" style="background: var(--bg-canvas);">
+        <div class="small text-truncate">
+          <span class="badge bg-white text-dark border me-2">${a.type}</span>
           <span>${a.detail}</span>
         </div>
-        <span class="small text-muted text-nowrap ms-2">${a.time}</span>
+        <span class="small text-muted text-nowrap ms-2" style="font-size: 0.74rem;">${a.time}</span>
       </div>
     `
           )
@@ -193,40 +192,36 @@ export function syncAdminViews() {
     document.getElementById('ovForecastCardTitle').textContent = worstSt.key === 'normal' ? 'Aman' : `${gawatList.length} Gawat`;
   }
   if (document.getElementById('ovForecastCardDesc')) {
-    document.getElementById('ovForecastCardDesc').textContent = `${worst.river}: ${worst.waterLevel} cm - +3j: ${worstPred3} cm`;
+    document.getElementById('ovForecastCardDesc').textContent = `${worst.river} · ${worst.waterLevel} cm (+3j: ${worstPred3} cm)`;
   }
 
   if (document.getElementById('overviewMapQuickPills')) {
-    document.getElementById('overviewMapQuickPills').innerHTML = gawatList
-      .slice(0, 3)
-      .map((s) => {
-        const ist = getStatusInfo(s);
-        return `<button class="btn-alv-ghost btn-sm py-0.5 px-2 ${s.id === state.selectedSensorId ? 'active' : ''}" onclick="selectGlobalSensor('${s.id}')">
-        <span class="badge-dot" style="background:${ist.color};"></span> ${s.label}
-      </button>`;
-      })
-      .join('');
+    document.getElementById('overviewMapQuickPills').innerHTML = `<button type="button" class="btn-alv-ghost btn-sm py-1 px-2" style="font-size: 0.72rem;" onclick="switchAdminTab('map3d')">
+      <span class="badge-dot" style="background:${st.color};"></span> ${selected.river} · ${selected.waterLevel} cm
+    </button>`;
   }
 
   if (document.getElementById('ovSensorStatusList')) {
-    const sortedAdminSensors = [...state.sensors].sort((a, b) => b.waterLevel - a.waterLevel).slice(0, 5);
+    const sortedAdminSensors = [...state.sensors].sort((a, b) => b.waterLevel - a.waterLevel).slice(0, 3);
     document.getElementById('ovSensorStatusList').innerHTML = sortedAdminSensors
       .map((s) => {
         const ist = getStatusInfo(s);
         const p3 = getPredictedLevel(s, 3);
         const gawat = isRiverGawat(s);
-        return `<div class="clean-activity-row" style="${gawat ? 'border-left: 3px solid ' + ist.color + '; background: #FFFDF7;' : ''}" onclick="selectGlobalSensor('${s.id}')">
-        <div class="d-flex align-items-center gap-3">
-          <div class="row-circle-icon"><i data-lucide="waves" style="width:18px;height:18px;"></i></div>
-          <div>
-            <div class="fw-bold small">${s.river} <span class="text-muted fw-normal">- ${s.label}</span></div>
-            <div class="text-muted" style="font-size: 0.74rem;">+3j: <strong>${p3} cm</strong></div>
+        const shortPos = s.label.replace(/^Pos\s+/i, '').trim();
+        const title = s.river.toLowerCase().includes(shortPos.toLowerCase()) ? s.river : `${s.river} (${shortPos})`;
+        return `<div class="clean-activity-row py-2" style="${gawat ? 'border-left: 3px solid ' + ist.color + '; background: #FFFDF7;' : ''}" onclick="selectGlobalSensor('${s.id}')">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <div class="row-circle-icon" style="width: 36px; height: 36px;"><i data-lucide="waves" style="width:16px;height:16px;"></i></div>
+          <div class="min-w-0">
+            <div class="fw-bold small text-truncate">${title}</div>
+            <div class="text-muted" style="font-size: 0.73rem;">+3j: <strong>${p3} cm</strong></div>
           </div>
         </div>
-        <div class="d-flex align-items-center gap-2.5">
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
           ${renderBadge(ist.key, ist.label)}
           <span class="mono fw-bold small">${s.waterLevel} cm</span>
-          ${ist.key === 'siaga' || ist.key === 'bahaya' ? `<button class="btn-alv-damkar btn-sm py-0.5 px-2" style="font-size:0.7rem;" onclick="event.stopPropagation(); openDamkarModal('${s.river} - ${s.label}', 'TMA ${s.waterLevel} cm')">112</button>` : ''}
+          ${ist.key === 'siaga' || ist.key === 'bahaya' ? `<button class="btn-alv-damkar btn-sm py-1 px-2" style="font-size:0.7rem;" onclick="event.stopPropagation(); openDamkarModal('${s.river} - ${s.label}', 'TMA ${s.waterLevel} cm')">112</button>` : ''}
         </div>
       </div>`;
       })
@@ -241,12 +236,17 @@ export function syncAdminViews() {
     overviewTrendChart.update('none');
   }
 
+  const shortPos = selected.label.replace(/^Pos\s+/i, '').trim();
+  const drawerTitle = selected.river.toLowerCase().includes(shortPos.toLowerCase())
+    ? selected.river
+    : `${selected.river} (${shortPos})`;
+
   if (document.getElementById('fmDrawerCode')) document.getElementById('fmDrawerCode').textContent = selected.id;
-  if (document.getElementById('fmDrawerName')) document.getElementById('fmDrawerName').textContent = `${selected.river} - ${selected.label}`;
+  if (document.getElementById('fmDrawerName')) document.getElementById('fmDrawerName').textContent = drawerTitle;
   if (document.getElementById('fmDrawerLoc')) document.getElementById('fmDrawerLoc').textContent = selected.location;
   if (document.getElementById('fmDrawerDensity')) document.getElementById('fmDrawerDensity').textContent = selected.density;
   if (document.getElementById('fmDrawerLevel')) document.getElementById('fmDrawerLevel').textContent = `${selected.waterLevel} cm`;
-  if (document.getElementById('fmDrawerForecast')) document.getElementById('fmDrawerForecast').textContent = `+3j: ${pred3h} cm - +6j: ${pred6h} cm`;
+  if (document.getElementById('fmDrawerForecast')) document.getElementById('fmDrawerForecast').textContent = `+3j: ${pred3h} cm · +6j: ${pred6h} cm`;
   if (document.getElementById('fmDrawerStatus')) document.getElementById('fmDrawerStatus').innerHTML = renderBadge(st.key, st.label);
   if (document.getElementById('fmDrawerFloodHistory')) document.getElementById('fmDrawerFloodHistory').textContent = selected.floodZoneInfo;
 
@@ -314,6 +314,10 @@ export function setOverviewMapMode(mode) {
   if (!v) return;
   document.getElementById('ovBtn3D').classList.toggle('active', mode === '3d');
   document.getElementById('ovBtn2D').classList.toggle('active', mode === '2d');
+  if (typeof v.setViewMode === 'function') {
+    v.setViewMode(mode);
+    return;
+  }
   v.camera.position.set(0, mode === '2d' ? 24 : 16.5, mode === '2d' ? 0.01 : 17.5);
   v.controls.update();
 }
@@ -323,6 +327,10 @@ export function setFullMapMode(mode) {
   if (!v) return;
   document.getElementById('fullMapBtn3D').classList.toggle('active', mode === '3d');
   document.getElementById('fullMapBtn2D').classList.toggle('active', mode === '2d');
+  if (typeof v.setViewMode === 'function') {
+    v.setViewMode(mode);
+    return;
+  }
   v.camera.position.set(0, mode === '2d' ? 25 : 16.5, mode === '2d' ? 0.01 : 17.5);
   v.controls.update();
 }
@@ -441,13 +449,21 @@ export function renderAdminSensorTable() {
     .map((s) => {
       const st = getStatusInfo(s);
       const p3 = getPredictedLevel(s, 3);
+      const shortPos = s.label.replace(/^Pos\s+/i, '').trim();
+      const title = s.river.toLowerCase().includes(shortPos.toLowerCase()) ? s.river : `${s.river} (${shortPos})`;
       return `<tr>
-      <td><div class="fw-bold small">${s.river}</div><div class="small text-muted">${s.label}</div></td>
-      <td class="small text-muted">${s.location}</td>
-      <td><span class="mono fw-bold small">${s.waterLevel} cm</span><div class="small text-muted">+3j: ${p3} cm</div></td>
-      <td>${renderBadge(st.key, st.label)}</td>
-      <td>
-        <button class="btn-alv-damkar btn-sm py-1 px-2.5" onclick="openDamkarModal('${s.river} - ${s.label}', 'TMA ${s.waterLevel} cm')">
+      <td class="px-2 py-2">
+        <div class="fw-bold small">${title}</div>
+        <div class="text-muted" style="font-size: 0.74rem;">${s.location}</div>
+      </td>
+      <td class="px-2 py-2 text-nowrap">
+        <div class="fw-bold small">${s.waterLevel} cm</div>
+        <div class="text-muted" style="font-size: 0.72rem;">+3j: ${p3} cm</div>
+      </td>
+      <td class="px-2 py-2 text-nowrap">${renderBadge(st.key, st.label)}</td>
+      <td class="px-2 py-2 text-end text-nowrap">
+        <button class="btn-alv-damkar btn-sm py-1 px-3" style="font-size: 0.74rem;"
+          onclick="openDamkarModal('${s.river} - ${s.label}', 'TMA ${s.waterLevel} cm')">
           112
         </button>
       </td>
@@ -459,10 +475,10 @@ export function renderAdminSensorTable() {
   const treeCountEl = document.getElementById('regionTreeCount');
   if (treeCountEl) treeCountEl.textContent = `${state.sensors.length}`;
   if (treeEl) {
-    treeEl.innerHTML = `<div class="d-flex flex-wrap gap-1.5 mt-2">${state.sensors
+    treeEl.innerHTML = `<div class="d-flex flex-wrap gap-2 mt-2">${state.sensors
       .map((s) => {
         const st = getStatusInfo(s);
-        return `<button type="button" class="btn-alv-ghost btn-sm py-1 px-2.5" onclick="selectGlobalSensor('${s.id}'); switchAdminTab('map3d');">
+        return `<button type="button" class="btn-alv-ghost btn-sm py-1 px-2" style="font-size: 0.76rem;" onclick="selectGlobalSensor('${s.id}'); switchAdminTab('map3d');">
         <span class="badge-dot me-1" style="background:${st.color};"></span>${s.label}
       </button>`;
       })

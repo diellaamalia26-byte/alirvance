@@ -64,8 +64,13 @@
 
         <div class="pe-3 mt-2">
           <div class="p-3 text-center rounded-4" style="background: rgba(255,255,255,0.14);">
-            <div class="fw-bold small text-white mb-1">Prediksi 1–6j</div>
-            <button class="btn-alv-yellow w-100 py-1.5" onclick="switchAdminTab('flood')">Buka</button>
+            <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-3 p-1 mb-2 shadow-sm"
+              style="width: 56px; height: 56px;">
+              <img src="assets/logo-alirvance.jpg" alt="Logo ALIRVANCE"
+                style="width: 100%; height: 100%; object-fit: contain;" />
+            </div>
+            <div class="fw-bold small text-white tracking-tight">ALIRVANCE</div>
+            <div style="font-size: 0.68rem; color: rgba(255,255,255,0.82);">Surabaya Flood Warning</div>
           </div>
         </div>
       </aside>
@@ -102,82 +107,83 @@
 
           <!-- ADMIN TAB 1: OVERVIEW SUNGAI SURABAYA -->
           <section id="admin-tab-overview" class="admin-pane">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-2">
-              <h2 id="adminHeaderTitle" class="fw-bold mb-0" style="font-size: 1.75rem; letter-spacing: -0.02em;">
-                Monitoring Sungai</h2>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h2 id="adminHeaderTitle" class="fw-bold mb-0" style="font-size: 1.65rem; letter-spacing: -0.02em;">
+                  Monitoring Sungai</h2>
+                <span class="mono small fw-semibold" style="color: var(--teal-primary);" id="ovActiveSummary">15 Sungai</span>
+              </div>
               <button class="btn-alv-primary btn-sm" onclick="downloadTelemetrySummary()">
                 <i data-lucide="download" style="width:15px;height:15px;"></i> Rekap TMA
               </button>
             </div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-              <span class="small text-muted">15 Pos Sungai Surabaya</span>
-              <div class="d-flex align-items-center gap-3 small">
-                <span class="d-inline-flex align-items-center gap-1.5"><span class="badge-dot"
-                    style="background: var(--sun-yellow-chart);"></span> Puncak</span>
-                <span class="d-inline-flex align-items-center gap-1.5"><span class="badge-dot"
-                    style="background: var(--ice-bar);"></span> TMA</span>
-              </div>
-            </div>
-
-            <div class="row g-4 mb-4 align-items-center">
+            <div class="row g-3 mb-3 align-items-stretch">
               <div class="col-lg-7">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="small text-muted"><strong id="ovSelectedChartName"
-                      style="color: var(--teal-deep);">Jagir</strong></span>
-                  <span class="mono small fw-bold" style="color: var(--teal-primary);" id="ovActiveSummary">15
-                    Sungai</span>
-                </div>
-                <div style="height: 230px;">
-                  <canvas id="adminOverviewTrendChart"></canvas>
+                <div class="surface-flat p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <strong id="ovSelectedChartName" class="small" style="color: var(--teal-deep);">Jagir</strong>
+                    <div class="d-flex align-items-center gap-3" style="font-size: 0.74rem; color: var(--text-muted);">
+                      <span class="d-inline-flex align-items-center gap-1"><span class="badge-dot"
+                          style="background: var(--sun-yellow-chart);"></span> Puncak</span>
+                      <span class="d-inline-flex align-items-center gap-1"><span class="badge-dot"
+                          style="background: var(--ice-bar);"></span> TMA</span>
+                    </div>
+                  </div>
+                  <div style="height: 215px;">
+                    <canvas id="adminOverviewTrendChart"></canvas>
+                  </div>
                 </div>
               </div>
 
               <div class="col-lg-5">
-                <div class="admin-overview-map" id="adminOverviewMapViewport">
-                  <div class="map-hud-bar px-2.5 py-1 small fw-bold"
-                    style="top: 10px; left: 10px; font-size: 0.7rem; color: var(--teal-deep);">
-                    3D SUNGAI SURABAYA
+                <div class="admin-overview-map h-100" style="min-height: 255px;" id="adminOverviewMapViewport">
+                  <div class="map-hud-bar px-2 py-1 small fw-bold"
+                    style="top: 10px; left: 10px; font-size: 0.68rem; color: var(--teal-deep);">
+                    3D SURABAYA
                   </div>
-                  <div class="map-hud-bar p-1.5 d-flex gap-1" style="top: 10px; right: 10px;">
-                    <button class="btn-alv-ghost btn-sm py-0.5 px-2 active" id="ovBtn3D"
+                  <div class="map-hud-bar p-1 d-flex gap-1" style="top: 10px; right: 10px;">
+                    <button class="btn-alv-ghost btn-sm py-1 px-2 active" id="ovBtn3D" style="font-size: 0.74rem;"
                       onclick="setOverviewMapMode('3d')">3D</button>
-                    <button class="btn-alv-ghost btn-sm py-0.5 px-2" id="ovBtn2D"
+                    <button class="btn-alv-ghost btn-sm py-1 px-2" id="ovBtn2D" style="font-size: 0.74rem;"
                       onclick="setOverviewMapMode('2d')">2D</button>
-                    <button class="btn-alv-primary btn-sm py-0.5 px-2" onclick="switchAdminTab('map3d')">Full</button>
+                    <button class="btn-alv-primary btn-sm py-1 px-2" style="font-size: 0.74rem;"
+                      onclick="switchAdminTab('map3d')">Full</button>
                   </div>
-                  <div class="map-hud-bar p-1.5 d-flex flex-wrap gap-1" style="bottom: 10px; left: 10px;"
+                  <div class="map-hud-bar p-1 d-flex flex-wrap gap-1" style="bottom: 10px; left: 10px;"
                     id="overviewMapQuickPills"></div>
                 </div>
               </div>
             </div>
 
-            <div class="row g-4 align-items-stretch">
+            <div class="row g-3 align-items-stretch">
               <div class="col-lg-8">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h5 class="fw-bold mb-0">Pos & Prediksi +3j</h5>
-                  <a href="#" class="small fw-semibold text-decoration-none" style="color: var(--teal-primary);"
-                    onclick="switchAdminTab('sensor'); return false;">Semua ></a>
+                <div class="surface-flat p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0">Pos Teratas</h6>
+                    <a href="#" class="small fw-semibold text-decoration-none" style="color: var(--teal-primary);"
+                      onclick="switchAdminTab('sensor'); return false;">Lihat 15 ></a>
+                  </div>
+                  <div id="ovSensorStatusList"></div>
                 </div>
-                <div id="ovSensorStatusList"></div>
               </div>
 
               <div class="col-lg-4">
-                <div class="ice-promo-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div class="ice-promo-card p-3 h-100 d-flex flex-column justify-content-between">
                   <div>
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                      <h5 class="fw-bold mb-0" id="ovForecastCardTitle">Prediksi Aman</h5>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <h5 class="fw-bold mb-0" id="ovForecastCardTitle">Aman</h5>
                       <div id="ovWorstStatusBadge"><span class="badge-status st-normal">Normal</span></div>
                     </div>
                     <p class="small text-muted mb-3" id="ovForecastCardDesc">TMA terpantau.</p>
                     <div class="d-flex flex-wrap gap-2">
-                      <button class="btn-alv-yellow px-3" onclick="switchAdminTab('flood')">Prediksi</button>
-                      <button class="btn-alv-damkar btn-sm" onclick="triggerDamkarForSelectedStation()">112</button>
+                      <button class="btn-alv-yellow btn-sm px-3" onclick="switchAdminTab('flood')">Prediksi</button>
+                      <button class="btn-alv-damkar btn-sm px-3" onclick="triggerDamkarForSelectedStation()">112</button>
                     </div>
                   </div>
 
-                  <div class="text-end mt-3">
-                    <svg width="135" height="78" viewBox="0 0 140 80" fill="none">
+                  <div class="text-end mt-2">
+                    <svg width="110" height="62" viewBox="0 0 140 80" fill="none">
                       <circle cx="105" cy="24" r="15" fill="#F3A6A1" />
                       <path d="M24 78C24 54 10 42 0 44C10 56 16 66 20 78H24Z" fill="#249EA0" />
                       <path d="M28 78C30 50 48 36 62 40C48 52 38 64 32 78H28Z" fill="#123B35" />
@@ -188,9 +194,9 @@
               </div>
             </div>
 
-            <div class="surface-flat p-4 mt-4">
-              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h5 class="fw-bold mb-0">Aktivitas</h5>
+            <div class="surface-flat p-3 mt-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0">Aktivitas Terbaru</h6>
                 <span id="activityListCount" class="badge rounded-pill text-bg-light">0</span>
               </div>
               <div id="activityLinkedListView" class="d-flex flex-column gap-2"></div>
@@ -200,10 +206,10 @@
           <!-- ADMIN TAB 2: PETA 3D SUNGAI & DAERAH SERING BANJIR -->
           <section id="admin-tab-map3d" class="admin-pane d-none-view">
             <div class="immersive-map-stage" id="adminFullMapViewport">
-              <div class="map-hud-bar p-2 d-flex flex-wrap align-items-center gap-2" style="top: 14px; left: 14px;">
-                <button class="btn-alv-ghost btn-sm py-1 px-2.5 active" id="fullMapBtn3D"
+              <div class="map-hud-bar p-2 d-flex flex-wrap align-items-center gap-2" style="top: 14px; left: 14px; max-width: calc(100% - 28px);">
+                <button class="btn-alv-ghost btn-sm py-1 px-3 active" id="fullMapBtn3D"
                   onclick="setFullMapMode('3d')">3D</button>
-                <button class="btn-alv-ghost btn-sm py-1 px-2.5" id="fullMapBtn2D"
+                <button class="btn-alv-ghost btn-sm py-1 px-3" id="fullMapBtn2D"
                   onclick="setFullMapMode('2d')">2D</button>
                 <div class="vr"></div>
                 <select id="fullMapStatusFilter" class="form-select form-select-sm"
@@ -213,7 +219,7 @@
                   <option value="elevated">Gawat</option>
                   <option value="crowded">Padat</option>
                 </select>
-                <button class="btn-alv-ghost btn-sm py-1 px-2.5 active" id="btnToggleFloodZones"
+                <button class="btn-alv-ghost btn-sm py-1 px-3 active" id="btnToggleFloodZones"
                   onclick="toggleFloodProneLayer()">Zona Rawan</button>
                 <div class="vr"></div>
                 <button class="btn-alv-ghost btn-sm py-1 px-2" onclick="controlFullMap('zoomIn')" title="Zoom In"><i
@@ -222,53 +228,54 @@
                     data-lucide="zoom-out" style="width:15px;height:15px;"></i></button>
                 <button class="btn-alv-ghost btn-sm py-1 px-2" onclick="controlFullMap('rotate')" title="Rotate"><i
                     data-lucide="rotate-cw" style="width:15px;height:15px;"></i></button>
-                <button class="btn-alv-primary btn-sm py-1 px-2.5" onclick="controlFullMap('reset')">Reset</button>
+                <button class="btn-alv-primary btn-sm py-1 px-3" onclick="controlFullMap('reset')">Reset</button>
               </div>
 
-              <div id="fullMapDetailDrawer" class="map-hud-bar p-3.5"
-                style="top: 68px; right: 14px; width: 315px; max-width: calc(100% - 28px);">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                  <div>
-                    <span class="mono small fw-bold" style="color: var(--teal-primary);"
-                      id="fmDrawerCode">SBY-RIV-01</span>
-                    <h6 class="fw-bold mb-0" id="fmDrawerName">Gunungsari</h6>
+              <div id="fullMapDetailDrawer" class="map-hud-bar map-detail-card p-3"
+                style="top: 66px; right: 14px; width: 328px; max-width: calc(100% - 28px); z-index: 20;">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div class="min-w-0 flex-grow-1" style="min-width: 0; flex: 1;">
+                    <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+                      <span class="fw-semibold text-nowrap" style="color: var(--teal-primary); font-size: 0.72rem;"
+                        id="fmDrawerCode">SBY-RIV-01</span>
+                      <span class="text-muted" style="font-size: 0.72rem;">•</span>
+                      <span class="text-muted" style="font-size: 0.72rem; line-height: 1.3;"
+                        id="fmDrawerDensity">Padat</span>
+                    </div>
+                    <h6 class="fw-bold mb-1" style="font-size: 0.96rem; line-height: 1.25; letter-spacing: -0.01em; overflow-wrap: break-word;"
+                      id="fmDrawerName">Kali Surabaya (Gunungsari)</h6>
+                    <div class="text-muted" style="font-size: 0.75rem; line-height: 1.35; overflow-wrap: break-word;"
+                      id="fmDrawerLoc">Gunungsari</div>
                   </div>
-                  <button class="btn-close" style="font-size: 0.7rem;"
+                  <button class="btn-close flex-shrink-0" style="font-size: 0.68rem;"
                     onclick="document.getElementById('fullMapDetailDrawer').classList.add('d-none')"></button>
                 </div>
-                <div class="small text-muted mb-2" id="fmDrawerLoc">Kali Surabaya</div>
-                <div class="mb-3">
-                  <span class="badge rounded-pill"
-                    style="background: var(--ice-card); color: var(--teal-deep); font-size: 0.72rem;"
-                    id="fmDrawerDensity">Padat</span>
-                </div>
 
-                <div class="p-3 rounded-4 mb-3 d-flex justify-content-between align-items-center"
-                  style="background: var(--bg-canvas);">
-                  <div>
-                    <div class="small text-muted">TMA</div>
-                    <div class="mono fw-bold fs-4" style="color: var(--teal-deep);" id="fmDrawerLevel">145 cm</div>
-                    <div class="small text-muted" id="fmDrawerForecast">+3j: 152 cm • +6j: 158 cm</div>
+                <div class="p-2 px-3 rounded-3 mb-2 d-flex justify-content-between align-items-center gap-2"
+                  style="background: var(--bg-canvas); border: 1px solid var(--line-hairline);">
+                  <div class="min-w-0">
+                    <div class="text-muted" style="font-size: 0.7rem;">TMA Saat Ini</div>
+                    <div class="fw-bold lh-sm" style="color: var(--teal-deep); font-size: 1.32rem; font-variant-numeric: tabular-nums; letter-spacing: -0.02em;"
+                      id="fmDrawerLevel">145 cm</div>
+                    <div class="text-muted" style="font-size: 0.72rem; font-variant-numeric: tabular-nums;" id="fmDrawerForecast">+3j: 152 cm · +6j: 158 cm</div>
                   </div>
-                  <div id="fmDrawerStatus"><span class="badge-status st-normal">Normal</span></div>
+                  <div id="fmDrawerStatus" class="flex-shrink-0"><span class="badge-status st-normal">Normal</span></div>
                 </div>
 
-                <div class="small mb-3 p-2.5 rounded-3" style="background: #FEF5D8; color: #7C5806;"
+                <div class="mb-2 p-2 px-3 rounded-3" style="background: #FEF8E6; border: 1px solid #F7E8BC; color: #7C5806; font-size: 0.75rem; line-height: 1.38; overflow-wrap: break-word;"
                   id="fmDrawerFloodHistory">
                   Rawan: Bantaran Gunungsari.
                 </div>
 
-                <div class="d-flex flex-column gap-2">
-                  <button class="btn-alv-damkar btn-sm w-100 justify-content-center"
+                <div class="d-flex align-items-center gap-2">
+                  <button class="btn-alv-damkar btn-sm px-3 py-1 flex-shrink-0 text-nowrap" style="font-size: 0.75rem;"
                     onclick="triggerDamkarForSelectedStation()">
-                    <i data-lucide="siren" style="width:15px;height:15px;"></i> Eskalasi 112
+                    <i data-lucide="siren" style="width:13px;height:13px;"></i> 112
                   </button>
-                  <div class="d-flex gap-2">
-                    <button class="btn-alv-primary btn-sm flex-grow-1 justify-content-center"
-                      onclick="switchAdminTab('drainage')">Pintu Air</button>
-                    <button class="btn-alv-yellow btn-sm flex-grow-1 justify-content-center"
-                      onclick="switchAdminTab('flood')">Prediksi</button>
-                  </div>
+                  <button class="btn-alv-primary btn-sm flex-grow-1 justify-content-center py-1 px-2 text-nowrap" style="font-size: 0.75rem;"
+                    onclick="switchAdminTab('drainage')">Pintu Air</button>
+                  <button class="btn-alv-yellow btn-sm flex-grow-1 justify-content-center py-1 px-2 text-nowrap" style="font-size: 0.75rem;"
+                    onclick="switchAdminTab('flood')">Prediksi</button>
                 </div>
               </div>
             </div>
@@ -471,12 +478,12 @@
 
           <!-- ADMIN TAB 5: DATA SUNGAI, ZONA BANJIR & AMBANG BATAS -->
           <section id="admin-tab-sensor" class="admin-pane d-none-view">
-            <div class="row g-4">
-              <div class="col-lg-8">
-                <div class="surface-flat p-4">
+            <div class="row g-3 align-items-start">
+              <div class="col-lg-9">
+                <div class="surface-flat p-3">
                   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                    <h4 class="fw-bold mb-0">15 Sungai & Rawan</h4>
-                    <select id="sensorTableFilter" class="form-select form-select-sm" style="width: 170px;"
+                    <h5 class="fw-bold mb-0">15 Sungai & Rawan</h5>
+                    <select id="sensorTableFilter" class="form-select form-select-sm" style="width: 155px;"
                       onchange="renderAdminSensorTable()">
                       <option value="all">Semua (15)</option>
                       <option value="gawat">Gawat</option>
@@ -485,21 +492,20 @@
                   </div>
 
                   <div class="table-responsive">
-                    <table class="table table-clean mb-0">
+                    <table class="table table-clean align-middle mb-0">
                       <thead>
                         <tr>
-                          <th>Sungai</th>
-                          <th>Zona</th>
-                          <th>TMA / +3j</th>
-                          <th>Status</th>
-                          <th>Aksi</th>
+                          <th class="px-2 py-2">Sungai</th>
+                          <th class="px-2 py-2 text-nowrap">TMA</th>
+                          <th class="px-2 py-2">Status</th>
+                          <th class="px-2 py-2 text-end">Aksi</th>
                         </tr>
                       </thead>
                       <tbody id="adminSensorTableBody"></tbody>
                     </table>
                   </div>
                 </div>
-                <div class="surface-flat p-4 mt-3">
+                <div class="surface-flat p-3 mt-3">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <h6 class="fw-bold mb-0">Pos Sungai</h6>
                     <span id="regionTreeCount" class="badge rounded-pill text-bg-light">15</span>
@@ -508,22 +514,22 @@
                 </div>
               </div>
 
-              <div class="col-lg-4">
-                <div class="ice-promo-card p-4">
-                  <h5 class="fw-bold mb-3">Ambang TMA</h5>
-                  <div class="mb-3">
-                    <label class="form-label small fw-bold">Waspada (cm)</label>
-                    <input type="number" id="cfgWaspada" class="form-control mono" value="180" />
+              <div class="col-lg-3">
+                <div class="ice-promo-card p-3">
+                  <h6 class="fw-bold mb-3">Ambang TMA</h6>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">Waspada (cm)</label>
+                    <input type="number" id="cfgWaspada" class="form-control form-control-sm" value="180" />
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">Siaga (cm)</label>
+                    <input type="number" id="cfgSiaga" class="form-control form-control-sm" value="220" />
                   </div>
                   <div class="mb-3">
-                    <label class="form-label small fw-bold">Siaga (cm)</label>
-                    <input type="number" id="cfgSiaga" class="form-control mono" value="220" />
+                    <label class="form-label small fw-semibold mb-1">Bahaya (cm)</label>
+                    <input type="number" id="cfgBahaya" class="form-control form-control-sm" value="250" />
                   </div>
-                  <div class="mb-3">
-                    <label class="form-label small fw-bold">Bahaya (cm)</label>
-                    <input type="number" id="cfgBahaya" class="form-control mono" value="250" />
-                  </div>
-                  <button class="btn-alv-primary w-100 justify-content-center" onclick="applyThresholdSettings()">
+                  <button class="btn-alv-primary btn-sm w-100 justify-content-center py-2" onclick="applyThresholdSettings()">
                     Simpan
                   </button>
                 </div>

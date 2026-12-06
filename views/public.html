@@ -151,23 +151,75 @@
         </section>
       </main>
 
-      <!-- PUBLIC VIEW B: TENTANG ALIRVANCE & CARA KERJA -->
+      <!-- PUBLIC VIEW B: TENTANG ALIRVANCE & LATAR BELAKANG -->
       <main id="publicAboutView" class="d-none-view py-5 px-3 px-md-4">
         <div class="container py-lg-2" style="max-width: 980px;">
           <div class="mb-4">
-            <h2 class="fw-bold mb-2">Tentang Alirvance Surabaya</h2>
-            <p class="small text-muted mb-0">Pemantauan TMA sungai, prediksi 1–6 jam, laporan genangan, dan eskalasi
-              112.</p>
+            <h2 class="fw-bold mb-2">Tentang ALIRVANCE</h2>
+            <p class="text-muted mb-0" style="font-size: 0.95rem; max-width: 760px;">
+              <strong>ALIRVANCE</strong> adalah platform pemantauan aliran sungai dan peringatan dini genangan untuk wilayah
+              Kota Surabaya yang menghubungkan pemantauan sensor TMA, laporan warga, petugas lapangan, dan eskalasi darurat 112.
+            </p>
           </div>
 
-          <div class="row g-2.5 mb-4">
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="surface-flat p-4 h-100">
+                <h6 class="fw-bold mb-2" style="color: var(--teal-deep);">Latar Belakang</h6>
+                <p class="small text-muted mb-2" style="line-height: 1.65;">
+                  Surabaya berada di wilayah hilir dataran rendah yang menerima aliran dari Daerah Aliran Sungai (DAS) besar
+                  seperti Kali Surabaya, Kali Wonokromo, Kalimas, dan Kali Lamong, sekaligus dipengaruhi pasang surut Selat Madura.
+                </p>
+                <p class="small text-muted mb-0" style="line-height: 1.65;">
+                  Saat curah hujan tinggi di kota maupun kiriman air dari hulu, kenaikan Tinggi Muka Air (TMA) perlu dipantau
+                  secara cepat agar pintu air, rumah pompa, dan regu lapangan bisa bertindak sebelum air meluap ke pemukiman dan jalan protokol.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="surface-flat p-4 h-100" style="background: #F4FAFB; border-color: #D8ECEF;">
+                <h6 class="fw-bold mb-2" style="color: var(--teal-deep);">Apa yang Dilakukan ALIRVANCE?</h6>
+                <ul class="small text-muted mb-0 ps-3 d-flex flex-column gap-2" style="line-height: 1.55;">
+                  <li><strong>Pemantauan 15 Sungai (3D &amp; 2D):</strong> Menampilkan kondisi TMA tiap pos sungai beserta arah aliran dan titik rawan banjir.</li>
+                  <li><strong>Prediksi 1–6 Jam:</strong> Memperkirakan kecenderungan naik/turun permukaan air berdasarkan laju debit dan kondisi cuaca Surabaya.</li>
+                  <li><strong>Lapor Warga &amp; Tugas Petugas:</strong> Mempercepat penerusan laporan genangan dari masyarakat langsung ke Command Center dan tim lapangan.</li>
+                  <li><strong>Eskalasi 112:</strong> Jalur cepat koordinasi unit DPKP/112 saat terjadi kondisi Siaga, Bahaya, atau genangan di kawasan padat.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 h-100 bg-white border">
+                <div class="fw-bold small mb-1" style="color: var(--teal-deep);">Warga</div>
+                <div class="small text-muted">Memantau kondisi sungai sekitar, mengirim laporan genangan lewat GPS, dan meminta bantuan 112.</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 h-100 bg-white border">
+                <div class="fw-bold small mb-1" style="color: var(--teal-deep);">Admin (Command Center)</div>
+                <div class="small text-muted">Mengawasi 15 pos sungai, memantau prediksi TMA, mengatur ambang batas &amp; pintu air, serta mengarahkan unit 112.</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 rounded-4 h-100 bg-white border">
+                <div class="fw-bold small mb-1" style="color: var(--teal-deep);">Petugas Lapangan</div>
+                <div class="small text-muted">Menjalankan tugas penanganan di titik sungai/genangan, mencatat dokumentasi lapangan, dan berkoordinasi dengan 112.</div>
+              </div>
+            </div>
+          </div>
+
+          <h6 class="fw-bold mb-2">Klasifikasi Status Tinggi Muka Air (TMA)</h6>
+          <div class="row g-2 mb-4">
             <div class="col-6 col-md-3">
               <div class="p-3 rounded-4 h-100 bg-white border">
                 <div class="d-flex align-items-center justify-content-between mb-1">
                   <span class="badge-status st-normal">Normal</span>
                   <span class="mono small fw-bold">&lt; 180 cm</span>
                 </div>
-                <div class="small text-muted">Aman.</div>
+                <div class="small text-muted">Aliran aman.</div>
               </div>
             </div>
             <div class="col-6 col-md-3">
@@ -176,7 +228,7 @@
                   <span class="badge-status st-waspada">Waspada</span>
                   <span class="mono small fw-bold">180–219 cm</span>
                 </div>
-                <div class="small text-muted">Air naik.</div>
+                <div class="small text-muted">Air mulai naik.</div>
               </div>
             </div>
             <div class="col-6 col-md-3">

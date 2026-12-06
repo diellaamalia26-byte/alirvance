@@ -133,3 +133,24 @@
   border-radius: 12px;
   box-shadow: var(--shadow-float);
 }
+
+.map-detail-card {
+  top: 66px;
+  right: 14px;
+  width: 328px;
+  max-width: calc(100% - 28px);
+  overflow: visible;
+  z-index: 20;
+  box-shadow: 0 10px 24px rgba(18, 59, 53, 0.12);
+}
+
+@media (max-width: 575.98px) {
+  .map-detail-card {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+}

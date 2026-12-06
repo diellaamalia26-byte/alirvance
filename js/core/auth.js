@@ -26,8 +26,10 @@ export function showPublicPage(subpage = 'landing') {
   document.getElementById('navPubAbout').classList.toggle('active', subpage === 'about');
   if (subpage === 'landing') {
     initHero3D();
-    setTimeout(() => resizeViewer('hero'), 50);
+    resizeViewer('hero');
+    requestAnimationFrame(() => resizeViewer('hero'));
   }
+  window.scrollTo(0, 0);
   refreshIcons();
 }
 
@@ -36,7 +38,9 @@ export function openLoginPage() {
   document.getElementById('loginShell').classList.remove('d-none-view');
   document.getElementById('loginErrorBox').classList.add('d-none');
   initLogin3D();
-  setTimeout(() => resizeViewer('login'), 50);
+  resizeViewer('login');
+  requestAnimationFrame(() => resizeViewer('login'));
+  window.scrollTo(0, 0);
   refreshIcons();
 }
 
@@ -113,8 +117,25 @@ export function routeToRoleWorkspace(session) {
 
 export function logoutSession() {
   stopFloodSimulation();
+  ['wargaSidebar', 'adminSidebar', 'petugasSidebar'].forEach((id) => {
+    const sb = document.getElementById(id);
+    if (sb) sb.classList.remove('open');
+  });
+  document.querySelectorAll('.modal.show').forEach((modalEl) => {
+    const inst = typeof window.bootstrap !== 'undefined' ? window.bootstrap.Modal.getInstance(modalEl) : null;
+    if (inst) inst.hide();
+    modalEl.classList.remove('show');
+    modalEl.style.display = 'none';
+    modalEl.setAttribute('aria-hidden', 'true');
+  });
   document.body.classList.remove('modal-open');
+  document.body.style.overflow = '';
+  document.body.style.paddingRight = '';
   document.querySelectorAll('.modal-backdrop').forEach((el) => el.remove());
+
+  const toastStack = document.getElementById('toastStack');
+  if (toastStack) toastStack.innerHTML = '';
+
   clearActiveSession();
   showPublicPage('landing');
 }

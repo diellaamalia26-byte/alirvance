@@ -45,9 +45,13 @@
 
         <div class="pe-3 mt-3">
           <div class="p-3 text-center rounded-4" style="background: rgba(255,255,255,0.14);">
-            <div class="fw-bold small text-white mb-2">Butuh 112?</div>
-            <button class="btn-alv-yellow w-100 py-1.5"
-              onclick="openDamkarModal('Pos Petugas Surabaya', 'Bantuan 112.')">112</button>
+            <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-3 p-1 mb-2 shadow-sm"
+              style="width: 56px; height: 56px;">
+              <img src="assets/logo-alirvance.jpg" alt="Logo ALIRVANCE"
+                style="width: 100%; height: 100%; object-fit: contain;" />
+            </div>
+            <div class="fw-bold small text-white tracking-tight">ALIRVANCE</div>
+            <div style="font-size: 0.68rem; color: rgba(255,255,255,0.82);">Surabaya Flood Warning</div>
           </div>
         </div>
       </aside>
@@ -83,10 +87,26 @@
           <!-- PETUGAS TAB 2: PETA LOKASI -->
           <section id="petugas-tab-peta" class="petugas-pane d-none-view">
             <div class="surface-flat p-3">
-              <h4 class="fw-bold mb-2.5">Peta Sungai</h4>
-              <div class="warga-mini-map" style="height: 410px;" id="petugasMapViewport">
-                <div class="map-hud-bar px-2.5 py-1 small fw-semibold" style="top: 10px; left: 10px;">
+              <h4 class="fw-bold mb-2">Peta Sungai</h4>
+              <div class="warga-mini-map mb-3" style="height: 390px;" id="petugasMapViewport">
+                <div class="map-hud-bar px-2 py-1 small fw-semibold" style="top: 10px; left: 10px;">
                   PETA SURABAYA
+                </div>
+              </div>
+
+              <div class="p-3 rounded-4 d-flex flex-wrap justify-content-between align-items-center gap-3"
+                style="background: var(--bg-canvas); border: 1px solid var(--line-hairline);">
+                <div class="min-w-0 flex-grow-1">
+                  <div class="fw-bold" style="color: var(--text-primary); font-size: 0.96rem;" id="petugasMapRiverName">Kali Wonokromo (Jagir)</div>
+                  <div class="small text-muted" id="petugasMapRiverLoc">Wonokromo / Jagir • Ramai / Protokol</div>
+                  <div class="text-muted mt-1" style="font-size: 0.76rem;" id="petugasMapRiverZone">Rawan: Simpang Wonokromo, Ngagel & Bratang.</div>
+                </div>
+                <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                  <div class="text-end">
+                    <div class="text-muted" style="font-size: 0.7rem;">TMA Saat Ini</div>
+                    <div class="mono fw-bold lh-sm" style="color: var(--teal-deep); font-size: 1.3rem;" id="petugasMapRiverTma">186 cm</div>
+                  </div>
+                  <div id="petugasMapRiverStatus"><span class="badge-status st-waspada">Waspada</span></div>
                 </div>
               </div>
             </div>

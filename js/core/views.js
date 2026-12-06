@@ -7,7 +7,7 @@ export async function loadViewPartials() {
   await Promise.all(
     placeholders.map(async (placeholder) => {
       const path = placeholder.getAttribute('data-view');
-      const response = await fetch(path);
+      const response = await fetch(path, { cache: 'no-store' });
       if (!response.ok) {
         throw new Error(`Gagal memuat tampilan: ${path} (${response.status})`);
       }

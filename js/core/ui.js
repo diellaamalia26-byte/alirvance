@@ -22,7 +22,7 @@ export function toggleRoleSidebar(sidebarId, open) {
 }
 
 export function refreshIcons() {
-  if (typeof window.lucide !== 'undefined') {
+  if (typeof window.lucide !== 'undefined' && document.querySelector('i[data-lucide]')) {
     window.lucide.createIcons();
   }
 }

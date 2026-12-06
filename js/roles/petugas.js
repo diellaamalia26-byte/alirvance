@@ -3,7 +3,7 @@
  */
 
 import { on } from '../core/events.js';
-import { logActivity, persistState, state } from '../core/state.js';
+import { getStatusInfo, logActivity, persistState, state } from '../core/state.js';
 import { notifyToast, refreshIcons, renderBadge, toggleRoleSidebar } from '../core/ui.js';
 import { createSurabayaThreeScene, resizeViewer, viewers } from '../features/three-scenes.js';
 
@@ -23,6 +23,7 @@ export function switchPetugasTab(tab) {
       viewers.petugasMap = createSurabayaThreeScene('petugasMapViewport', { mode: 'riverMap' });
     }
     setTimeout(() => resizeViewer('petugasMap'), 50);
+    renderPetugasMapInfo();
   } else if (tab === 'riwayat') {
     renderPetugasCompleted();
   }
@@ -148,6 +149,30 @@ export function renderPetugasCompleted() {
   refreshIcons();
 }
 
+export function renderPetugasMapInfo() {
+  const s = state.sensors.find((x) => x.id === state.selectedSensorId) || state.sensors[0];
+  if (!s) return;
+  const st = getStatusInfo(s);
+  const shortPos = s.label.replace(/^Pos\s+/i, '').trim();
+  const title = s.river.toLowerCase().includes(shortPos.toLowerCase()) ? s.river : `${s.river} (${shortPos})`;
+
+  const nameEl = document.getElementById('petugasMapRiverName');
+  const locEl = document.getElementById('petugasMapRiverLoc');
+  const zoneEl = document.getElementById('petugasMapRiverZone');
+  const tmaEl = document.getElementById('petugasMapRiverTma');
+  const statusEl = document.getElementById('petugasMapRiverStatus');
+
+  if (nameEl) nameEl.textContent = title;
+  if (locEl) locEl.textContent = `${s.location} • ${s.density}`;
+  if (zoneEl) zoneEl.textContent = s.floodZoneInfo;
+  if (tmaEl) tmaEl.textContent = `${s.waterLevel} cm`;
+  if (statusEl) statusEl.innerHTML = renderBadge(st.key, st.label);
+}
+
+on('sensor:selected', () => {
+  renderPetugasMapInfo();
+});
+
 on('reports:changed', () => {
   renderPetugasTasks();
   renderPetugasCompleted();
@@ -157,4 +182,5 @@ on('storage:synced', (session) => {
   if (session?.role !== 'petugas') return;
   renderPetugasTasks();
   renderPetugasCompleted();
+  renderPetugasMapInfo();
 });

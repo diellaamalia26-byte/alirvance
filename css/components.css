@@ -220,6 +220,9 @@
   font-size: 0.86rem;
   padding: 0.56rem 0.85rem;
 }
+.form-select {
+  padding-right: 2.25rem;
+}
 .form-control:focus, .form-select:focus {
   border-color: var(--teal-primary);
   box-shadow: 0 0 0 3px rgba(36, 158, 160, 0.14);

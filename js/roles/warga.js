@@ -20,6 +20,7 @@ import {
   updateAll3DViewers,
   viewers
 } from '../features/three-scenes.js';
+import { detectReportLocationByGps, resetReportGpsStatus } from '../features/report-gps.js';
 
 let wargaShowAllRivers = false;
 let wargaTempPhoto = '';
@@ -75,6 +76,11 @@ export function switchWargaTab(tab) {
       resizeViewer('wargaFull');
       renderWargaMapDetails();
     }, 50);
+  } else if (tab === 'lapor') {
+    const locInput = document.getElementById('wRepLocation');
+    if (locInput && !locInput.value.trim()) {
+      detectReportLocationByGps(true);
+    }
   } else if (tab === 'riwayat') {
     renderWargaHistory();
   }
@@ -145,7 +151,12 @@ export function renderWargaHome() {
 
 export function focusWargaMapToSensor(sensor) {
   const v = viewers.wargaFull;
-  if (!v || !sensor || !sensor.coords) return;
+  if (!v || !sensor) return;
+  if (typeof v.focusSensor === 'function') {
+    v.focusSensor(sensor);
+    return;
+  }
+  if (!sensor.coords) return;
   const [x, z] = sensor.coords;
   v.controls.target.set(x, 0.5, z);
   v.camera.position.set(x, 12.5, z + 12.5);
@@ -170,7 +181,13 @@ export function renderWargaMapDetails() {
   const sel = document.getElementById('wargaMapRiverSelect');
   if (sel) {
     sel.innerHTML = state.sensors
-      .map((item) => `<option value="${item.id}" ${item.id === s.id ? 'selected' : ''}>${item.river} - ${item.label}</option>`)
+      .map((item) => {
+        const shortPos = item.label.replace(/^Pos\s+/i, '').trim();
+        const optionLabel = item.river.toLowerCase().includes(shortPos.toLowerCase())
+          ? item.river
+          : `${item.river} (${shortPos})`;
+        return `<option value="${item.id}" ${item.id === s.id ? 'selected' : ''}>${optionLabel}</option>`;
+      })
       .join('');
   }
 
@@ -192,6 +209,15 @@ export function renderWargaMapDetails() {
 export function toggleWargaMapViewMode(mode) {
   const v = viewers.wargaFull;
   if (!v) return;
+  if (typeof v.focusSensor === 'function') {
+    const s = state.sensors.find((x) => x.id === state.selectedSensorId) || state.sensors[0];
+    v.focusSensor(s, mode);
+    return;
+  }
+  if (typeof v.setViewMode === 'function') {
+    v.setViewMode(mode);
+    return;
+  }
   v.controls.target.set(0, 0, 0);
   v.camera.position.set(0, mode === '2d' ? 24 : 16.5, mode === '2d' ? 0.01 : 17.5);
   v.controls.update();
@@ -270,7 +296,9 @@ export function resetWargaReportWizard() {
   document.getElementById('wargaGuidedReportForm').reset();
   document.getElementById('wRepPhotoBox').classList.add('d-none');
   wargaTempPhoto = '';
+  resetReportGpsStatus();
   goToWargaStep(1);
+  detectReportLocationByGps(true);
 }
 
 export function renderWargaHistory() {
