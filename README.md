@@ -1,24 +1,23 @@
-Penerapan struktur data pada sistem **ALIRVANCE** dirancang agar setiap mekanisme pengolahan data terintegrasi langsung pada alur kerja operasional masing-masing peran pengguna—yakni Warga, Petugas, dan Admin—bukan sekadar menjadi halaman simulasi terpisah. Pemetaan prinsip kerja beserta implementasi fungsional keenam struktur data tersebut dirangkum pada **Tabel 3**.
+# ALIRVANCE — Surabaya River & Flood Early Warning System
 
-**Tabel 3. Penerapan Struktur Data pada ALIRVANCE**
+**ALIRVANCE** adalah prototipe sistem pemantauan tinggi muka air sungai, pelaporan banjir warga, dan koordinasi penanganan petugas di Kota Surabaya.
 
-| Struktur Data | Prinsip Kerja | Penerapan pada ALIRVANCE |
-| :--- | :--- | :--- |
-| **Stack** | *Last In, First Out* (LIFO) | Menyimpan riwayat perubahan status laporan untuk fitur pembatalan (*undo*) aksi terakhir oleh admin |
-| **Queue** | *First In, First Out* (FIFO) | Mengatur antrean verifikasi dan penanganan laporan banjir warga berdasarkan urutan waktu masuk |
-| **Linked List** | Data saling terhubung secara berurutan melalui simpul (*node*) dinamis | Mengelola daftar dinamis laporan genangan masuk, catatan aktivitas terbaru, serta daftar tugas inspeksi petugas |
-| **Tree** | Informasi tersusun secara hierarkis (*parent-child*) | Menyusun struktur hierarki wilayah pantauan dari tingkat Kota Surabaya, Rayon/DAS, Kecamatan, hingga Pos Pantau Sungai |
-| **Rekursi** | Fungsi memanggil dirinya sendiri secara berulang hingga mencapai *base case* | Menelusuri struktur wilayah bertingkat dari induk hingga cabang pos pantau untuk menampilkan serta menghitung rekap data wilayah |
-| **Graph** | Simpul (*vertex*) dihubungkan oleh sisi (*edge*) berbobot | Merepresentasikan jaringan antarlokasi warga, pos pantau, dan posko evakuasi beserta jalur penghubungnya untuk mencari rute tercepat menuju posko terdekat |
+> **Catatan:** Data sensor, bobot rute evakuasi, proyeksi banjir, serta mekanisme eskalasi darurat 112 pada prototipe ini bersifat simulasi dan tidak ditujukan sebagai informasi darurat atau rujukan lalu lintas langsung.
 
-Pada modul pemrosesan laporan warga, aplikasi memanfaatkan struktur data **Queue** yang bekerja berdasarkan prinsip *First In, First Out* (FIFO) melalui operasi *enqueue* saat laporan banjir atau eskalasi darurat 112 masuk dan *dequeue* ketika admin maupun petugas memverifikasi laporan paling awal. Pemilihan *Queue* menjamin keadilan urutan penanganan sehingga laporan yang masuk lebih dahulu diproses terlebih dahulu tanpa tertumpuk oleh laporan baru, sekaligus menyediakan opsi prioritas untuk laporan dengan kategori risiko tinggi.
+---
 
-Untuk mencatat riwayat perubahan status penanganan laporan oleh admin, sistem menerapkan struktur data **Stack** dengan prinsip *Last In, First Out* (LIFO). Setiap kali status laporan diperbarui pada halaman manajemen laporan, data kondisi sebelumnya disimpan ke dalam tumpukan menggunakan operasi *push*, sementara operasi *peek* dan *pop* dijalankan ketika admin menekan fitur pembatalan (*undo*) untuk mengembalikan status laporan pada aksi terakhir. Struktur *Stack* dipilih karena proses pembatalan secara alami membutuhkan akses instan terhadap perubahan paling mutakhir.
+## Fitur Utama
 
-Pengelolaan daftar laporan genangan warga, catatan aktivitas terbaru pada ringkasan admin, serta daftar tugas inspeksi lapangan petugas diimplementasikan menggunakan **Linked List**. Melalui operasi penambahan simpul di awal atau akhir daftar (*insertFirst* dan *insertLast*), pencarian berdasarkan identitas atau lokasi (*search*), penghapusan simpul yang telah selesai ditangani (*deleteById*), serta penelusuran seluruh isi daftar (*traverse*), pengelolaan data tetap fleksibel meskipun jumlah laporan terus bertambah dan berubah secara dinamis tanpa alokasi ukuran tetap.
+* **Portal Warga:** Pemantauan status sungai interaktif (2D/3D), pengiriman laporan genangan dengan lampiran foto, pencarian rute menuju posko terdekat, serta pemantauan riwayat laporan dan eskalasi 112.
+* **Portal Petugas:** Penerimaan tugas inspeksi lapangan, pembaruan progres penanganan, dan unggah dokumentasi kondisi lapangan.
+* **Portal Admin:** Pemantauan menyeluruh pos sungai dan ambang batas siaga, simulasi kenaikan muka air, pengelolaan antrean laporan warga, serta penugasan petugas.
 
-Pada pengelompokan wilayah pantauan sungai di Kota Surabaya, sistem menerapkan struktur data **Tree** yang menyusun hubungan induk dan cabang (*parent-child*) secara hierarkis, mulai dari tingkat kota, pembagian rayon atau daerah aliran sungai (DAS), kecamatan, hingga titik pos pantau sungai melalui operasi *addChild* dan *searchNode*. Proses penelusuran pohon wilayah tersebut dijalankan menggunakan metode **Rekursi** melalui fungsi *traverseDFS* yang memanggil dirinya sendiri secara berulang dari simpul induk hingga mencapai *base case* pada simpul pos pantau. Kombinasi *Tree* dan *Rekursi* membuat penelusuran wilayah bertingkat serta penghitungan rekap laporan per wilayah menjadi lebih ringkas dan sistematis.
+---
 
-Sementara itu, pada fitur pencarian rute menuju posko evakuasi terdekat di halaman warga maupun tindakan rute posko pada laporan admin, hubungan antarlokasi dimodelkan menggunakan struktur data **Graph** berbobot. Titik lokasi awal warga, pos pantau sungai, dan posko evakuasi direpresentasikan sebagai simpul (*vertex* melalui *addVertex*), sedangkan ruas jalan penghubung antartitik direpresentasikan sebagai sisi (*edge* melalui *addEdge*) yang memuat bobot jarak dan estimasi waktu tempuh untuk menentukan jalur tercepat dan aman menuju posko tujuan (*shortestPath*).
+## Menjalankan Aplikasi
 
-Seluruh struktur data tersebut terhubung dengan basis data **SQLite** melalui layanan *backend* Python—serta mendukung sinkronisasi ke Cloud Firestore—sehingga mampu melayani akses **multiple user** secara bersamaan. Data yang dimasukkan atau diperbarui oleh satu peran pengguna, baik Warga yang mengirim laporan, Petugas yang memperbarui status inspeksi lapangan, maupun Admin yang memverifikasi antrean, langsung tersimpan secara persisten dengan mekanisme revisi *state* dan tersinkronisasi untuk diakses oleh peran pengguna lainnya dalam satu ekosistem aplikasi.
+1. **Prasyarat:** Pasang **Python 3.10+** (jika memakai Firebase Firestore) atau **Python 3.9+** (jika hanya memakai SQLite lokal).
+2. Buka terminal di dalam folder proyek (`alirvance/`).
+3. Jalankan server lokal:
+   ```bash
+   python server.py
