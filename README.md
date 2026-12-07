@@ -1,82 +1,24 @@
-# ALIRVANCE — Surabaya River & Flood Early Warning System
+Penerapan struktur data pada sistem **ALIRVANCE** dirancang agar setiap mekanisme pengolahan data terintegrasi langsung pada alur kerja operasional masing-masing peran pengguna—yakni Warga, Petugas, dan Admin—bukan sekadar menjadi halaman simulasi terpisah. Pemetaan prinsip kerja beserta implementasi fungsional keenam struktur data tersebut dirangkum pada **Tabel 3**.
 
-ALIRVANCE adalah prototipe pemantauan sungai, pelaporan banjir, dan koordinasi petugas Surabaya. Data sensor, bobot rute, serta prediksi pada prototipe ini adalah simulasi, bukan informasi darurat atau lalu lintas langsung.
+**Tabel 3. Penerapan Struktur Data pada ALIRVANCE**
 
-## Menjalankan aplikasi
+| Struktur Data | Prinsip Kerja | Penerapan pada ALIRVANCE |
+| :--- | :--- | :--- |
+| **Stack** | *Last In, First Out* (LIFO) | Menyimpan riwayat perubahan status laporan untuk fitur pembatalan (*undo*) aksi terakhir oleh admin |
+| **Queue** | *First In, First Out* (FIFO) | Mengatur antrean verifikasi dan penanganan laporan banjir warga berdasarkan urutan waktu masuk |
+| **Linked List** | Data saling terhubung secara berurutan melalui simpul (*node*) dinamis | Mengelola daftar dinamis laporan genangan masuk, catatan aktivitas terbaru, serta daftar tugas inspeksi petugas |
+| **Tree** | Informasi tersusun secara hierarkis (*parent-child*) | Menyusun struktur hierarki wilayah pantauan dari tingkat Kota Surabaya, Rayon/DAS, Kecamatan, hingga Pos Pantau Sungai |
+| **Rekursi** | Fungsi memanggil dirinya sendiri secara berulang hingga mencapai *base case* | Menelusuri struktur wilayah bertingkat dari induk hingga cabang pos pantau untuk menampilkan serta menghitung rekap data wilayah |
+| **Graph** | Simpul (*vertex*) dihubungkan oleh sisi (*edge*) berbobot | Merepresentasikan jaringan antarlokasi warga, pos pantau, dan posko evakuasi beserta jalur penghubungnya untuk mencari rute tercepat menuju posko terdekat |
 
-1. Pasang Python 3.10 atau lebih baru jika memakai Firebase; SQLite saja dapat dijalankan dengan Python 3.9.
-2. Buka terminal di folder proyek ini.
-3. Jalankan `python server.py`.
-4. Buka `http://127.0.0.1:8000` di browser. Jangan membuka `index.html` langsung atau memakai Live Server karena login dan database dilayani oleh API lokal.
-5. Database SQLite dibuat otomatis di `data/alirvance.sqlite3` saat server pertama kali dijalankan.
+Pada modul pemrosesan laporan warga, aplikasi memanfaatkan struktur data **Queue** yang bekerja berdasarkan prinsip *First In, First Out* (FIFO) melalui operasi *enqueue* saat laporan banjir atau eskalasi darurat 112 masuk dan *dequeue* ketika admin maupun petugas memverifikasi laporan paling awal. Pemilihan *Queue* menjamin keadilan urutan penanganan sehingga laporan yang masuk lebih dahulu diproses terlebih dahulu tanpa tertumpuk oleh laporan baru, sekaligus menyediakan opsi prioritas untuk laporan dengan kategori risiko tinggi.
 
-## Mengaktifkan Firebase Firestore
+Untuk mencatat riwayat perubahan status penanganan laporan oleh admin, sistem menerapkan struktur data **Stack** dengan prinsip *Last In, First Out* (LIFO). Setiap kali status laporan diperbarui pada halaman manajemen laporan, data kondisi sebelumnya disimpan ke dalam tumpukan menggunakan operasi *push*, sementara operasi *peek* dan *pop* dijalankan ketika admin menekan fitur pembatalan (*undo*) untuk mengembalikan status laporan pada aksi terakhir. Struktur *Stack* dipilih karena proses pembatalan secara alami membutuhkan akses instan terhadap perubahan paling mutakhir.
 
-State bersama aplikasi dapat disimpan di Cloud Firestore, sementara akun demo dan sesi login tetap disimpan lokal di SQLite.
+Pengelolaan daftar laporan genangan warga, catatan aktivitas terbaru pada ringkasan admin, serta daftar tugas inspeksi lapangan petugas diimplementasikan menggunakan **Linked List**. Melalui operasi penambahan simpul di awal atau akhir daftar (*insertFirst* dan *insertLast*), pencarian berdasarkan identitas atau lokasi (*search*), penghapusan simpul yang telah selesai ditangani (*deleteById*), serta penelusuran seluruh isi daftar (*traverse*), pengelolaan data tetap fleksibel meskipun jumlah laporan terus bertambah dan berubah secara dinamis tanpa alokasi ukuran tetap.
 
-1. Buat database lewat Firebase Console → **Build → Firestore Database → Create database**.
-2. Unduh private key service account dari **Project settings → Service accounts → Generate new private key**. Simpan file JSON di luar folder proyek dan jangan unggah atau kirim file ini.
-3. Pasang dependensi dari terminal proyek: `pip install -r requirements.txt`.
-4. Di PowerShell, atur lokasi file key sebelum menjalankan server:
+Pada pengelompokan wilayah pantauan sungai di Kota Surabaya, sistem menerapkan struktur data **Tree** yang menyusun hubungan induk dan cabang (*parent-child*) secara hierarkis, mulai dari tingkat kota, pembagian rayon atau daerah aliran sungai (DAS), kecamatan, hingga titik pos pantau sungai melalui operasi *addChild* dan *searchNode*. Proses penelusuran pohon wilayah tersebut dijalankan menggunakan metode **Rekursi** melalui fungsi *traverseDFS* yang memanggil dirinya sendiri secara berulang dari simpul induk hingga mencapai *base case* pada simpul pos pantau. Kombinasi *Tree* dan *Rekursi* membuat penelusuran wilayah bertingkat serta penghitungan rekap laporan per wilayah menjadi lebih ringkas dan sistematis.
 
-   ```powershell
-   $env:ALIRVANCE_FIREBASE_CREDENTIALS = 'C:\Users\ASUS\Downloads\nama-file-service-account.json'
-   python server.py
-   ```
+Sementara itu, pada fitur pencarian rute menuju posko evakuasi terdekat di halaman warga maupun tindakan rute posko pada laporan admin, hubungan antarlokasi dimodelkan menggunakan struktur data **Graph** berbobot. Titik lokasi awal warga, pos pantau sungai, dan posko evakuasi direpresentasikan sebagai simpul (*vertex* melalui *addVertex*), sedangkan ruas jalan penghubung antartitik direpresentasikan sebagai sisi (*edge* melalui *addEdge*) yang memuat bobot jarak dan estimasi waktu tempuh untuk menentukan jalur tercepat dan aman menuju posko tujuan (*shortestPath*).
 
-   Ganti path contoh dengan lokasi JSON milikmu. Jalankan perintah ini di terminal yang sama setiap kali memulai server.
-
-Jika Firestore kosong dan SQLite sudah memiliki state, server menyalin snapshot SQLite ke Firestore satu kali saat mulai. Jika variabel kredensial tidak diatur, aplikasi tetap memakai SQLite. Private key hanya dipakai oleh server Python; jangan letakkan di `js/firebase.js` atau `index.html`.
-
-### Lampiran foto
-
-Foto dikompresi maksimal 600 KB lalu disimpan sebagai dokumen terpisah di koleksi Firestore `alirvanceMedia`; state utama hanya menyimpan ID/path foto. Unggah dan baca foto lewat API server dengan sesi login. Ini menghindari menyimpan gambar di dalam dokumen state utama dan tidak memerlukan aktivasi Firebase Storage. Firestore membatasi tiap dokumen hingga 1 MiB, sehingga ukuran foto dibatasi sebelum penyimpanan. [Batas Firestore](https://firebase.google.com/docs/firestore/quotas)
-
-Server lokal dibatasi ke komputer ini secara default. Untuk demonstrasi dengan perangkat lain dalam satu jaringan, jalankan `python server.py --host 0.0.0.0` dan buka alamat IP komputer server pada perangkat lain. Gunakan hanya jaringan tepercaya; konfigurasi demonstrasi ini memakai HTTP dan belum ditujukan untuk data pribadi atau penggunaan produksi.
-
-## Akun demo
-
-| Peran | Email | Kata sandi |
-|---|---|---|
-| Warga | `warga@alirvance.demo` | `Warga123!` |
-| Admin | `admin@alirvance.demo` | `Admin123!` |
-| Petugas | `petugas@alirvance.demo` | `Petugas123!` |
-
-Akun disimpan di tabel `users`; kata sandi disimpan sebagai hash PBKDF2, dan setiap login memperoleh token sesi tersendiri. Warga dapat mendaftar dari halaman masuk; peran admin dan petugas masih akun demo yang dibuat server. Semua peran memakai state bersama agar laporan, tindakan admin, dan tindak lanjut petugas terlihat pada sesi lain. State tersimpan di Firestore jika server dijalankan dengan kredensial Firebase; selain itu state berada di SQLite. Pendaftaran ini belum memakai verifikasi email atau pemulihan kata sandi.
-
-## Struktur data di dalam alur aplikasi
-
-Struktur data dipakai langsung pada halaman kerja, bukan dikumpulkan pada satu menu demonstrasi:
-
-- **Stack:** perubahan status laporan disimpan sebagai aksi undo. Admin dapat membatalkan perubahan terakhir di halaman **Laporan**.
-- **Queue:** laporan baru otomatis masuk antrean di halaman **Laporan**. Admin dapat mengambil laporan tertua (FIFO) atau mendahulukan kategori risiko tinggi.
-- **Linked list:** aktivitas laporan dan penanganan otomatis ditambahkan pada daftar **Aktivitas Terbaru** di halaman ringkasan Admin. Daftar dapat dicari dan node aktivitas dapat dihapus.
-- **Rekursi dan tree:** hierarki wilayah sampai pos pantau ditampilkan pada halaman **Pos Sungai & Ambang**. Memilih pos pada hierarki membuka pemantauan pos tersebut.
-- **Graph berbobot:** setiap baris laporan Admin menyediakan tindakan **Rute Posko** untuk menghitung rute simulasi dari wilayah laporan menuju Posko Rescue 112.
-- **Database multi-user:** SQLite menyimpan akun dan sesi. State bersama memakai Firestore (jika dikonfigurasi) atau SQLite, dengan revisi untuk mendeteksi perubahan bersamaan.
-- **Foto laporan:** foto yang dipilih dikompresi dan disimpan pada dokumen media Firestore terpisah; state bersama menyimpan path tanpa memuat data gambar.
-
-Rincian operasi, kompleksitas, alasan, keterbatasan, dan skenario demonstrasi ada di [`docs/struktur-data.md`](docs/struktur-data.md).
-
-## Berkas utama
-
-- `index.html` — antarmuka publik, warga, admin, dan petugas.
-- `css/style.css` — tampilan aplikasi.
-- `js/main.js` — alur fitur, sinkronisasi state, dan integrasi struktur data.
-- `js/data-structures.js` — implementasi Stack, Queue, PriorityQueue, LinkedList, RegionTree, dan WeightedGraph.
-- `server.py` — server web lokal, API autentikasi SQLite, dan penyimpanan state SQLite/Firestore.
-- `requirements.txt` — dependensi Firebase Admin SDK untuk koneksi Firestore.
-
-## Atribusi pustaka
-
-- [Bootstrap](https://getbootstrap.com/) — MIT License.
-- [Three.js](https://threejs.org/) — MIT License.
-- [Chart.js](https://www.chartjs.org/) — MIT License.
-- [Lucide](https://lucide.dev/) — ISC License.
-- [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) dan [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) — SIL Open Font License.
-
-## Batas prototipe
-
-Server secara default hanya bisa diakses dari komputer yang menjalankannya. Firebase menyimpan state aplikasi bersama, bukan autentikasi. Data sensor, peta, proyeksi, prioritas antrean, dan eskalasi 112 merupakan simulasi. Menyediakan akses internet untuk banyak pengguna memerlukan server API yang di-host, HTTPS, verifikasi email, pemulihan akun, pembatasan permintaan pendaftaran, serta penguatan keamanan.
-
-Database lokal berisi data demonstrasi pengguna dan proyek. Jangan unggah `data/alirvance.sqlite3` ke repositori.
+Seluruh struktur data tersebut terhubung dengan basis data **SQLite** melalui layanan *backend* Python—serta mendukung sinkronisasi ke Cloud Firestore—sehingga mampu melayani akses **multiple user** secara bersamaan. Data yang dimasukkan atau diperbarui oleh satu peran pengguna, baik Warga yang mengirim laporan, Petugas yang memperbarui status inspeksi lapangan, maupun Admin yang memverifikasi antrean, langsung tersimpan secara persisten dengan mekanisme revisi *state* dan tersinkronisasi untuk diakses oleh peran pengguna lainnya dalam satu ekosistem aplikasi.
