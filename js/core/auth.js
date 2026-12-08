@@ -3,7 +3,6 @@
  */
 
 import { DEMO_ACCOUNTS } from '../config/constants.js';
-import { signInWithGooglePopup } from '../config/firebase.js';
 import { clearActiveSession, getActiveSession, saveActiveSession } from './session.js';
 import { notifyToast, refreshIcons } from './ui.js';
 import { initHero3D, initLogin3D, resizeViewer } from '../features/three-scenes.js';
@@ -233,25 +232,6 @@ export async function handleRegisterSubmit(event) {
   }
 }
 
-export async function handleGoogleRegister() {
-  const errBox = document.getElementById('loginErrorBox');
-  const errTitle = document.getElementById('loginErrorTitle');
-  const errText = document.getElementById('loginErrorText');
-
-  if (errBox && errTitle && errText) {
-    errBox.classList.remove('d-none', 'alert-danger');
-    errBox.classList.add('alert-warning');
-    errTitle.textContent = 'Gunakan Pendaftaran Manual';
-    errText.textContent =
-      'Silakan isi Nama Lengkap, Email, dan Kata Sandi pada formulir di bawah ini untuk membuat akun warga.';
-  } else {
-    notifyToast(
-      'Gunakan Pendaftaran Manual',
-      'Silakan isi formulir manual di bawah untuk membuat akun warga.'
-    );
-  }
-}
-
 export async function handleLoginSubmit(event) {
   event.preventDefault();
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
@@ -372,5 +352,3 @@ export async function logoutSession() {
   clearActiveSession();
   showPublicPage('landing');
 }
-
-window.handleGoogleRegister = handleGoogleRegister;

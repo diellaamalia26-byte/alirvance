@@ -74,25 +74,6 @@ import {
   toggleWargaMapViewMode
 } from './roles/warga.js';
 
-function handleGoogleRegisterFallback() {
-  const errBox = document.getElementById('loginErrorBox');
-  const errTitle = document.getElementById('loginErrorTitle');
-  const errText = document.getElementById('loginErrorText');
-
-  if (errBox && errTitle && errText) {
-    errBox.classList.remove('d-none', 'alert-danger');
-    errBox.classList.add('alert-warning');
-    errTitle.textContent = 'Gunakan Pendaftaran Manual';
-    errText.textContent =
-      'Silakan isi Nama Lengkap, Email, dan Kata Sandi pada formulir di bawah ini untuk membuat akun warga.';
-  } else {
-    notifyToast(
-      'Gunakan Pendaftaran Manual',
-      'Silakan isi formulir manual di bawah untuk membuat akun warga.'
-    );
-  }
-}
-
 function registerGlobalHandlers() {
   Object.assign(window, {
     // Shared UI & State
@@ -109,7 +90,6 @@ function registerGlobalHandlers() {
     togglePasswordVisibility,
     handleLoginSubmit,
     handleRegisterSubmit,
-    handleGoogleRegister: handleGoogleRegisterFallback,
     logoutSession,
 
     // Damkar 112
