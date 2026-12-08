@@ -74,6 +74,25 @@ import {
   toggleWargaMapViewMode
 } from './roles/warga.js';
 
+function handleGoogleRegisterFallback() {
+  const errBox = document.getElementById('loginErrorBox');
+  const errTitle = document.getElementById('loginErrorTitle');
+  const errText = document.getElementById('loginErrorText');
+
+  if (errBox && errTitle && errText) {
+    errBox.classList.remove('d-none', 'alert-danger');
+    errBox.classList.add('alert-warning');
+    errTitle.textContent = 'Gunakan Pendaftaran Manual';
+    errText.textContent =
+      'Silakan isi Nama Lengkap, Email, dan Kata Sandi pada formulir di bawah ini untuk membuat akun warga.';
+  } else {
+    notifyToast(
+      'Gunakan Pendaftaran Manual',
+      'Silakan isi formulir manual di bawah untuk membuat akun warga.'
+    );
+  }
+}
+
 function registerGlobalHandlers() {
   Object.assign(window, {
     // Shared UI & State
@@ -90,6 +109,7 @@ function registerGlobalHandlers() {
     togglePasswordVisibility,
     handleLoginSubmit,
     handleRegisterSubmit,
+    handleGoogleRegister: handleGoogleRegisterFallback,
     logoutSession,
 
     // Damkar 112
@@ -182,7 +202,9 @@ function initWargaPoskoRouteWidget() {
     const targetBtn = Array.from(wargaRoot.querySelectorAll('button')).find((b) =>
       b.textContent.includes('Eskalasi 112')
     );
-    const anchorBlock = targetBtn ? targetBtn.closest('.row, .card, .section-card, div.mt-3, div.d-flex') : null;
+    const anchorBlock = targetBtn
+      ? targetBtn.closest('.row, .card, .section-card, div.mt-3, div.d-flex')
+      : null;
     if (!anchorBlock || !anchorBlock.parentElement) return;
 
     const card = document.createElement('div');
@@ -191,7 +213,7 @@ function initWargaPoskoRouteWidget() {
     card.innerHTML = `
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
         <div>
-          <span class="badge bg-info-subtle text-dark fw-semibold mb-1">Evakuasi &amp; Posko</span>
+          <span class="badge bg-info-subtle text-dark fw-semibold mb-1">Evakuasi & Posko</span>
           <h6 class="fw-bold mb-0">Pencarian Rute Menuju Posko Terdekat</h6>
         </div>
         <span class="small fw-semibold text-secondary" id="warga-posko-eta">Estimasi: ±5 mnt (1,8 km)</span>
