@@ -26,7 +26,7 @@
       <span class="badge rounded-pill mb-2 px-3 py-1.5"
         style="background: rgba(255,255,255,0.2); color: #FFFFFF;">SURABAYA 3D</span>
       <h2 class="fw-bold mb-2" style="letter-spacing: -0.02em;">Monitor the Flow, Prevent the Flood.</h2>
-      <p class="small mb-0" style="color: rgba(255,255,255,0.9);">Peta 3D sungai &amp; genangan Surabaya.</p>
+      <p class="small mb-0" style="color: rgba(255,255,255,0.9);">Peta 3D sungai & genangan Surabaya.</p>
     </div>
   </div>
 
@@ -151,39 +151,26 @@
         </button>
       </form>
 
-      <div id="demoAccountsSection" class="mt-4 pt-3 border-top" style="border-color: var(--line-hairline) !important;">
-        <div class="small fw-bold mb-2" style="color: var(--text-muted); font-size: 0.74rem;">AKUN DEMO:</div>
-        <div class="d-flex flex-column gap-2">
-          <button type="button" class="demo-account-chip d-flex justify-content-between align-items-center"
-            onclick="fillDemoCredentials('warga')">
-            <div>
-              <div class="fw-bold small" style="color: var(--teal-deep);">Warga</div>
-              <div class="mono text-muted" style="font-size: 0.75rem;">warga@alirvance.demo</div>
-            </div>
-            <span class="badge rounded-pill"
-              style="background: var(--sun-yellow); color: var(--text-primary);">Isi</span>
-          </button>
-
-          <button type="button" class="demo-account-chip d-flex justify-content-between align-items-center"
-            onclick="fillDemoCredentials('admin')">
-            <div>
-              <div class="fw-bold small" style="color: var(--teal-deep);">Admin</div>
-              <div class="mono text-muted" style="font-size: 0.75rem;">admin@alirvance.demo</div>
-            </div>
-            <span class="badge rounded-pill"
-              style="background: var(--sun-yellow); color: var(--text-primary);">Isi</span>
-          </button>
-
-          <button type="button" class="demo-account-chip d-flex justify-content-between align-items-center"
-            onclick="fillDemoCredentials('petugas')">
-            <div>
-              <div class="fw-bold small" style="color: var(--teal-deep);">Petugas</div>
-              <div class="mono text-muted" style="font-size: 0.75rem;">petugas@alirvance.demo</div>
-            </div>
-            <span class="badge rounded-pill"
-              style="background: var(--sun-yellow); color: var(--text-primary);">Isi</span>
-          </button>
-        </div>
+      <!-- PINTASAN TERSEMBUNYI PENGISI AKUN DEMO (Warga | Admin | Petugas) -->
+      <div id="demoAccountsSection" class="d-flex justify-content-center align-items-center gap-4 mt-4 pt-2"
+        style="opacity: 0.12; transition: opacity 0.2s;"
+        onmouseover="this.style.opacity=0.65"
+        onmouseout="this.style.opacity=0.12">
+        <button type="button" class="btn btn-sm border-0 bg-transparent p-1 text-muted"
+          title="Isi Akun Warga"
+          onclick="fillDemoCredentials('warga')">
+          •
+        </button>
+        <button type="button" class="btn btn-sm border-0 bg-transparent p-1 text-muted"
+          title="Isi Akun Admin"
+          onclick="fillDemoCredentials('admin')">
+          •
+        </button>
+        <button type="button" class="btn btn-sm border-0 bg-transparent p-1 text-muted"
+          title="Isi Akun Petugas"
+          onclick="fillDemoCredentials('petugas')">
+          •
+        </button>
       </div>
     </div>
   </div>

@@ -122,6 +122,7 @@ export function demoInsertLinkedListNode() {
 export function demoPropagateGraphFlood() {
   const hulu = state.sensors[0];
   hulu.waterLevel = Math.min(280, hulu.waterLevel + 15);
+  
   const neighbors = RIVER_FLOW_GRAPH[hulu.id] || [];
   neighbors.forEach((nid) => {
     const hilir = state.sensors.find((s) => s.id === nid);
