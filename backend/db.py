@@ -117,7 +117,10 @@ def register_warga_user(name: str, email: str, password: str) -> None:
                 created_at=created_at,
             )
         except Exception as exc:
-            print(f"Peringatan: akun tersimpan lokal tetapi gagal kirim ke Firebase: {exc}")
+            # Batalkan insert SQLite bila gagal masuk ke Firestore agar tidak sukses palsu
+            with connect_db() as db:
+                db.execute("DELETE FROM users WHERE email = ?", (clean_email,))
+            raise RuntimeError(f"Gagal menyimpan akun ke Firebase Firestore: {exc}") from exc
 
 
 def update_user_password(email: str, new_password: str) -> None:
@@ -148,7 +151,7 @@ def update_user_password(email: str, new_password: str) -> None:
                 created_at=row["created_at"],
             )
         except Exception as exc:
-            print(f"Peringatan: sandi tersimpan lokal tetapi gagal sinkron ke Firebase: {exc}")
+            raise RuntimeError(f"Gagal menyinkronkan kata sandi ke Firebase Firestore: {exc}") from exc
 
 
 def authenticate_user(email: str, password: str) -> dict | None:

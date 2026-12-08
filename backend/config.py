@@ -16,7 +16,32 @@ SESSION_TTL = 12 * 60 * 60
 MAX_BODY_BYTES = 10 * 1024 * 1024
 MAX_UPLOAD_BYTES = 600 * 1024
 
-FIREBASE_CREDENTIALS_PATH = os.environ.get("ALIRVANCE_FIREBASE_CREDENTIALS", "").strip()
+
+def _resolve_firebase_credentials() -> str:
+    for env_name in (
+        "ALIRVANCE_FIREBASE_CREDENTIALS",
+        "FIREBASE_CREDENTIALS",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+    ):
+        val = os.environ.get(env_name, "").strip()
+        if val:
+            return val
+
+    # Fallback otomatis jika ada file JSON service account di folder proyek atau data
+    candidates: list[Path] = []
+    for folder in (ROOT, DATA_DIR, ROOT / "backend"):
+        if folder.exists():
+            candidates.extend(folder.glob("*firebase*.json"))
+            candidates.extend(folder.glob("*alirvance*.json"))
+            candidates.extend(folder.glob("*service-account*.json"))
+
+    for path in candidates:
+        if path.is_file():
+            return str(path.resolve())
+    return ""
+
+
+FIREBASE_CREDENTIALS_PATH = _resolve_firebase_credentials()
 FIRESTORE_STATE_DOC = ("alirvance", "appState", "shared")
 
 DEMO_USERS = [

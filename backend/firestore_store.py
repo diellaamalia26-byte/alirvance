@@ -79,7 +79,7 @@ def sync_user_to_firestore(
 ) -> None:
     """Upsert a user record into Firestore collection 'alirvanceUsers'."""
     if _firestore_client is None:
-        return
+        raise RuntimeError("Klien Firestore belum terinisialisasi.")
     clean_email = email.strip().lower()
     _firestore_client.collection("alirvanceUsers").document(clean_email).set({
         "email": clean_email,

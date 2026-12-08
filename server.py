@@ -28,7 +28,7 @@ def main() -> None:
 
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"ALIRVANCE berjalan di http://{args.host}:{args.port}")
-    print(f"Database state dan media: {'Firebase Firestore' if is_firestore_enabled() else 'SQLite (lokal)'}; akun dan sesi: SQLite")
+    print(f"Database state, media, dan akun: {'Firebase Firestore + SQLite' if is_firestore_enabled() else 'SQLite (lokal)'}")
     print("Akun demo: warga@alirvance.demo / Warga123! | admin@alirvance.demo / Admin123! | petugas@alirvance.demo / Petugas123!")
     print("Tekan Ctrl+C untuk berhenti.")
     try:
