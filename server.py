@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from http.server import ThreadingHTTPServer
 
 from backend.db import initialize_db
@@ -11,9 +12,12 @@ from backend.handler import Handler
 
 def main() -> None:
     """Parse CLI flags, initialize storage, and run the HTTP server."""
+    env_port = int(os.environ.get("PORT", "8000"))
+    default_host = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+
     parser = argparse.ArgumentParser(description="Jalankan ALIRVANCE dengan SQLite atau Firebase Firestore untuk state aplikasi.")
-    parser.add_argument("--host", default="127.0.0.1", help="Default hanya komputer ini; gunakan 0.0.0.0 untuk akses LAN.")
-    parser.add_argument("--port", default=8000, type=int)
+    parser.add_argument("--host", default=default_host, help="Default 127.0.0.1 di lokal, otomatis 0.0.0.0 saat PORT diatur cloud.")
+    parser.add_argument("--port", default=env_port, type=int)
     args = parser.parse_args()
 
     initialize_db()

@@ -82,13 +82,14 @@
           <span id="liveWibClockWarga" class="mono small text-muted d-none d-xl-inline text-nowrap">--:--:--
             WIB</span>
           <span class="fw-semibold small d-none d-xxl-inline text-nowrap" id="wargaHeaderUser">Ibu Ratna Sari</span>
-          <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold flex-shrink-0"
+          <div id="wargaHeaderInitials"
+            class="rounded-circle d-flex align-items-center justify-content-center fw-bold flex-shrink-0"
             style="width: 34px; height: 34px; background: var(--ice-card); color: var(--teal-deep); font-size: 0.8rem;">
             RS</div>
-          <button class="btn btn-sm position-relative p-1.5 flex-shrink-0"
-            onclick="notifyToast('Info Sungai', '15 sungai Surabaya aktif.')">
+          <button type="button" id="btnWargaNotifPermission" class="btn btn-sm position-relative p-1.5 flex-shrink-0"
+            title="Aktifkan Izin Notifikasi Peringatan Banjir" onclick="requestWargaNotificationPermission()">
             <i data-lucide="bell" style="width:18px;height:18px;"></i>
-            <span class="position-absolute top-0 end-0 translate-middle p-1 rounded-circle"
+            <span id="wargaNotifStatusDot" class="position-absolute top-0 end-0 translate-middle p-1 rounded-circle"
               style="background: var(--coral-accent);"></span>
           </button>
         </div>
@@ -273,19 +274,24 @@
                   </div>
 
                   <div class="mb-4">
-                    <label class="form-label small fw-bold">Foto (Opsional)</label>
-                    <input type="file" id="wRepPhoto" class="form-control firebase-photo-input"
-                      accept="image/jpeg,image/png,image/webp" onchange="handleWargaPhotoPreview(event)" disabled />
-                    <div id="wargaPhotoStorageNotice" class="form-text">Cek penyimpanan foto…</div>
+                    <label class="form-label small fw-bold">Foto Bukti Banjir (Opsional)</label>
+                    <input type="file" id="wRepPhoto" class="form-control" accept="image/*"
+                      onchange="handleWargaPhotoPreview(event)" />
+                    <div id="wargaPhotoStorageNotice" class="form-text text-muted">Izinkan akses penyimpanan/galeri
+                      untuk memilih foto (JPG, PNG, WEBP).</div>
                     <div id="wRepPhotoBox" class="mt-2 d-none">
                       <img id="wRepPhotoImg" src="" alt="Preview Foto" class="img-fluid rounded-3 border"
                         style="max-height: 170px; object-fit: cover;" />
+                      <div class="mt-1.5">
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0.5 px-2"
+                          style="font-size:0.74rem;" onclick="clearWargaPhotoPreview()">Hapus Foto</button>
+                      </div>
                     </div>
                   </div>
 
                   <div class="d-flex justify-content-between">
                     <button type="button" class="btn-alv-ghost" onclick="goToWargaStep(1)">← Kembali</button>
-                    <button type="submit" class="btn-alv-primary">Kirim</button>
+                    <button type="submit" id="btnWargaSubmitReport" class="btn-alv-primary">Kirim</button>
                   </div>
                 </div>
 
@@ -331,6 +337,28 @@
               <div class="mb-3 pb-3 border-bottom" style="border-color: var(--line-hairline) !important;">
                 <div class="small text-muted">Email</div>
                 <div class="mono small" id="wargaProfileEmail">warga@alirvance.demo</div>
+              </div>
+              <div class="mb-3 pb-3 border-bottom" style="border-color: var(--line-hairline) !important;">
+                <div class="small text-muted">Izin Notifikasi Browser</div>
+                <div class="d-flex align-items-center justify-content-between mt-1">
+                  <span class="small fw-semibold" id="wargaNotifPermText">Belum diizinkan</span>
+                  <button type="button" class="btn-alv-primary btn-sm py-1 px-2.5" style="font-size: 0.75rem;"
+                    onclick="requestWargaNotificationPermission()">
+                    Izinkan Notifikasi
+                  </button>
+                </div>
+              </div>
+              <div class="mb-3 pb-3 border-bottom" style="border-color: var(--line-hairline) !important;">
+                <div class="small text-muted mb-1">Kata Sandi Login Manual</div>
+                <div class="small text-muted mb-2">Jika daftar lewat Google, atur kata sandi di sini agar tetap bisa
+                  login manual memakai email & kata sandi.</div>
+                <form id="wargaSetPasswordForm" onsubmit="saveWargaManualPassword(event)" class="d-flex gap-2">
+                  <input type="password" id="wargaNewManualPassword" class="form-control form-control-sm" minlength="8"
+                    maxlength="128" placeholder="Minimal 8 karakter..." required />
+                  <button type="submit" id="btnSaveManualPass" class="btn-alv-primary btn-sm text-nowrap px-3">
+                    Simpan Sandi
+                  </button>
+                </form>
               </div>
               <div class="mb-4">
                 <div class="small text-muted">Zona</div>

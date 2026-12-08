@@ -1,16 +1,18 @@
 /**
-- ALIRVANCE application entry point: mounts HTML partials, binds global handlers,
-- initializes telemetry/weather sync, and routes to the active workspace.
+ * ALIRVANCE application entry point: mounts HTML partials, binds global handlers,
+ * initializes telemetry/weather sync, and routes to the active workspace.
  */
 
 import {
   exitLoginToPublic,
   fillDemoCredentials,
   handleLoginSubmit,
+  handleRegisterSubmit,
   logoutSession,
   openLoginPage,
   routeToRoleWorkspace,
   showPublicPage,
+  switchAuthMode,
   togglePasswordVisibility
 } from './core/auth.js';
 import { getActiveSession } from './core/session.js';
@@ -83,9 +85,11 @@ function registerGlobalHandlers() {
     showPublicPage,
     openLoginPage,
     exitLoginToPublic,
+    switchAuthMode,
     fillDemoCredentials,
     togglePasswordVisibility,
     handleLoginSubmit,
+    handleRegisterSubmit,
     logoutSession,
 
     // Damkar 112
@@ -175,7 +179,6 @@ function initWargaPoskoRouteWidget() {
     const wargaRoot = document.getElementById('role-warga');
     if (!wargaRoot || document.getElementById('warga-posko-route-card')) return;
 
-    // Cari tombol Eskalasi 112 di halaman peta warga sebagai patokan lokasi
     const targetBtn = Array.from(wargaRoot.querySelectorAll('button')).find((b) =>
       b.textContent.includes('Eskalasi 112')
     );

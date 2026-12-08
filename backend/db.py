@@ -87,19 +87,81 @@ def delete_session(token: str) -> None:
 
 
 def register_warga_user(name: str, email: str, password: str) -> None:
-    """Insert a new warga account into SQLite."""
+    """Insert a new warga account into SQLite and sync to Firebase Firestore if enabled."""
+    from backend.firestore_store import fetch_user_from_firestore, is_firestore_enabled, sync_user_to_firestore
+
+    clean_email = email.strip().lower()
+    if is_firestore_enabled():
+        existing_remote = fetch_user_from_firestore(clean_email)
+        if existing_remote is not None:
+            raise sqlite3.IntegrityError("Email sudah terdaftar di Firebase.")
+
     salt = secrets.token_bytes(16)
+    digest = password_digest(password, salt)
+    created_at = int(time.time())
+
     with connect_db() as db:
         db.execute(
             "INSERT INTO users(email,name,role,salt,password_hash,created_at) VALUES(?,?,?,?,?,?)",
-            (email, name, "warga", salt, password_digest(password, salt), int(time.time())),
+            (clean_email, name, "warga", salt, digest, created_at),
         )
+
+    if is_firestore_enabled():
+        try:
+            sync_user_to_firestore(
+                email=clean_email,
+                name=name,
+                role="warga",
+                salt=salt,
+                password_hash=digest,
+                created_at=created_at,
+            )
+        except Exception as exc:
+            print(f"Peringatan: akun tersimpan lokal tetapi gagal kirim ke Firebase: {exc}")
+
+
+def update_user_password(email: str, new_password: str) -> None:
+    """Update user password in SQLite and sync to Firebase Firestore so Google users can also log in manually."""
+    from backend.firestore_store import is_firestore_enabled, sync_user_to_firestore
+
+    clean_email = email.strip().lower()
+    salt = secrets.token_bytes(16)
+    digest = password_digest(new_password, salt)
+
+    with connect_db() as db:
+        row = db.execute("SELECT email, name, role, created_at FROM users WHERE email = ?", (clean_email,)).fetchone()
+        if not row:
+            raise ValueError("Akun tidak ditemukan.")
+        db.execute(
+            "UPDATE users SET salt = ?, password_hash = ? WHERE email = ?",
+            (salt, digest, clean_email),
+        )
+
+    if is_firestore_enabled():
+        try:
+            sync_user_to_firestore(
+                email=clean_email,
+                name=row["name"],
+                role=row["role"],
+                salt=salt,
+                password_hash=digest,
+                created_at=row["created_at"],
+            )
+        except Exception as exc:
+            print(f"Peringatan: sandi tersimpan lokal tetapi gagal sinkron ke Firebase: {exc}")
 
 
 def authenticate_user(email: str, password: str) -> dict | None:
-    """Verify credentials and issue a new session token on success."""
+    """Verify credentials (checking Firestore fallback if enabled) and issue a new session token."""
+    from backend.firestore_store import fetch_user_from_firestore, is_firestore_enabled
+
+    clean_email = email.strip().lower()
     with connect_db() as db:
-        row = db.execute("SELECT * FROM users WHERE email=?", (email,)).fetchone()
+        row = db.execute("SELECT * FROM users WHERE email=?", (clean_email,)).fetchone()
+        if not row and is_firestore_enabled():
+            fetch_user_from_firestore(clean_email)
+            row = db.execute("SELECT * FROM users WHERE email=?", (clean_email,)).fetchone()
+
         if not row or not hmac.compare_digest(password_digest(password, row["salt"]), row["password_hash"]):
             return None
         token = secrets.token_urlsafe(32)

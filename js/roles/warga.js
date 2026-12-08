@@ -1,5 +1,5 @@
 /**
- * Warga role workspace: home dashboard, river map, guided flood reporting wizard, and history.
+- Warga role workspace: home dashboard, river map, guided flood reporting wizard, and history.
  */
 
 import { emit, on } from '../core/events.js';
@@ -13,7 +13,15 @@ import {
   state,
   uiFlags
 } from '../core/state.js';
-import { notifyToast, refreshIcons, renderBadge, toggleRoleSidebar } from '../core/ui.js';
+import {
+  notifyToast,
+  refreshIcons,
+  renderBadge,
+  requestBrowserNotificationPermission,
+  syncFcmRegistrationIfPermitted,
+  toggleRoleSidebar,
+  updateNotificationPermissionUI
+} from '../core/ui.js';
 import {
   createSurabayaThreeScene,
   resizeViewer,
@@ -25,9 +33,101 @@ import { detectReportLocationByGps, resetReportGpsStatus } from '../features/rep
 let wargaShowAllRivers = false;
 let wargaTempPhoto = '';
 
+const ALERTED_SESSION_KEY = 'alirvance_alerted_gawat_ids';
+let lastAlertedGawatIds = new Set(
+  JSON.parse(sessionStorage.getItem(ALERTED_SESSION_KEY) || '[]')
+);
+
+function saveAlertedGawatIds() {
+  sessionStorage.setItem(ALERTED_SESSION_KEY, JSON.stringify([...lastAlertedGawatIds]));
+}
+
+function getAuthHeaders(extra = {}) {
+  const session = getActiveSession();
+  const token = session && session.token ? session.token : localStorage.getItem('alirvance_token') || '';
+  const headers = { 'Content-Type': 'application/json', ...extra };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+export async function syncWargaFcmTokenToServer(explicitToken = null) {
+  try {
+    const token =
+      explicitToken ||
+      (await syncFcmRegistrationIfPermitted()) ||
+      localStorage.getItem('alirvance_fcm_token');
+    if (!token) return;
+    await fetch('/api/fcm-token', {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ token, role: 'warga' })
+    });
+  } catch (err) {
+    console.warn('Sinkronisasi token FCM gagal:', err);
+  }
+}
+
 export function setWargaShowAllRivers(showAll) {
   wargaShowAllRivers = !!showAll;
   renderWargaHome();
+}
+
+export async function requestWargaNotificationPermission() {
+  const perm = await requestBrowserNotificationPermission();
+  if (perm === 'granted') {
+    await syncWargaFcmTokenToServer();
+  }
+  return perm;
+}
+
+export async function saveWargaManualPassword(e) {
+  e.preventDefault();
+  const input = document.getElementById('wargaNewManualPassword');
+  const btn = document.getElementById('btnSaveManualPass');
+  if (!input) return;
+
+  const password = input.value;
+  if (password.length < 8) {
+    notifyToast('Kata Sandi Pendek', 'Kata sandi harus berisi minimal 8 karakter.');
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch('/api/set-password', {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      notifyToast('Gagal Menyimpan', data.error || 'Tidak dapat menyimpan kata sandi.');
+      return;
+    }
+    input.value = '';
+    notifyToast('Kata Sandi Tersimpan', 'Sekarang Anda juga bisa login manual memakai email & kata sandi.');
+  } catch (err) {
+    notifyToast('Koneksi Bermasalah', 'Gagal menghubungi server untuk menyimpan kata sandi.');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+export function clearWargaPhotoPreview() {
+  wargaTempPhoto = '';
+  const input = document.getElementById('wRepPhoto');
+  const box = document.getElementById('wRepPhotoBox');
+  const img = document.getElementById('wRepPhotoImg');
+  const notice = document.getElementById('wargaPhotoStorageNotice');
+  if (input) input.value = '';
+  if (img) img.src = '';
+  if (box) box.classList.add('d-none');
+  if (notice) {
+    notice.textContent = 'Izinkan akses penyimpanan/galeri untuk memilih foto (JPG, PNG, WEBP).';
+    notice.className = 'form-text text-muted';
+  }
 }
 
 export function updateWargaTopbarHeader() {
@@ -58,6 +158,8 @@ export function switchWargaTab(tab) {
   toggleRoleSidebar('wargaSidebar', false);
 
   updateWargaTopbarHeader();
+  updateNotificationPermissionUI();
+  syncWargaFcmTokenToServer();
 
   if (tab === 'beranda') {
     if (!viewers.wargaMini) {
@@ -77,6 +179,8 @@ export function switchWargaTab(tab) {
       renderWargaMapDetails();
     }, 50);
   } else if (tab === 'lapor') {
+    const photoInput = document.getElementById('wRepPhoto');
+    if (photoInput) photoInput.disabled = false;
     const locInput = document.getElementById('wRepLocation');
     if (locInput && !locInput.value.trim()) {
       detectReportLocationByGps(true);
@@ -89,6 +193,33 @@ export function switchWargaTab(tab) {
 
 export function renderWargaHome() {
   const gawatSensors = state.sensors.filter(isRiverGawat).sort((a, b) => b.waterLevel - a.waterLevel);
+
+  const wargaShell = document.getElementById('wargaShell');
+  const isWargaVisible = wargaShell && !wargaShell.classList.contains('d-none-view');
+
+  if (isWargaVisible && gawatSensors.length > 0) {
+    const newGawat = gawatSensors.filter((s) => !lastAlertedGawatIds.has(s.id));
+    if (newGawat.length > 0) {
+      newGawat.forEach((s) => lastAlertedGawatIds.add(s.id));
+      saveAlertedGawatIds();
+
+      if (newGawat.length === 1) {
+        const s = newGawat[0];
+        notifyToast(
+          `Peringatan Dini: ${s.river}`,
+          `TMA mencapai ${s.waterLevel} cm di ${s.location}. Waspada genangan!`,
+          true
+        );
+      } else {
+        const names = newGawat.map((s) => `${s.river} (${s.waterLevel} cm)`).join(', ');
+        notifyToast(
+          `Peringatan Dini: ${newGawat.length} Sungai Status Gawat`,
+          `${names}. Cek daftar sungai di Beranda.`,
+          true
+        );
+      }
+    }
+  }
 
   const listEl = document.getElementById('wargaNearbyRowsList');
   if (listEl) {
@@ -235,6 +366,8 @@ export function goToWargaStep(step) {
       notifyToast('Pilih Lokasi', 'Pilih lokasi banjir.');
       return;
     }
+    const photoInput = document.getElementById('wRepPhoto');
+    if (photoInput) photoInput.disabled = false;
   }
   [1, 2, 3].forEach((n) => {
     document.getElementById(`wargaReportStep${n}`).classList.toggle('d-none-view', n !== step);
@@ -243,59 +376,144 @@ export function goToWargaStep(step) {
   refreshIcons();
 }
 
-export function handleWargaPhotoPreview(e) {
-  const f = e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = (ev) => {
-    wargaTempPhoto = ev.target.result;
-    document.getElementById('wRepPhotoImg').src = wargaTempPhoto;
-    document.getElementById('wRepPhotoBox').classList.remove('d-none');
-  };
-  r.readAsDataURL(f);
+function compressImageFileToDataUrl(file, maxSide = 960, quality = 0.8) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('File gambar tidak valid.'));
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxSide || height > maxSide) {
+          if (width > height) {
+            height = Math.round((height * maxSide) / width);
+            width = maxSide;
+          } else {
+            width = Math.round((width * maxSide) / height);
+            height = maxSide;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
-export function submitWargaReport(e) {
+export async function handleWargaPhotoPreview(e) {
+  const f = e.target.files && e.target.files[0];
+  const notice = document.getElementById('wargaPhotoStorageNotice');
+  if (!f) {
+    if (notice) {
+      notice.textContent = 'Izinkan akses penyimpanan/galeri untuk memilih foto (JPG, PNG, WEBP).';
+      notice.className = 'form-text text-muted';
+    }
+    return;
+  }
+  if (!f.type.startsWith('image/')) {
+    notifyToast('Format Tidak Didukung', 'Pilih file gambar (JPG, PNG, atau WEBP).');
+    e.target.value = '';
+    return;
+  }
+  if (f.size > 8 * 1024 * 1024) {
+    notifyToast('Ukuran Terlalu Besar', 'Maksimal ukuran foto adalah 8 MB.');
+    e.target.value = '';
+    return;
+  }
+
+  try {
+    wargaTempPhoto = await compressImageFileToDataUrl(f);
+    document.getElementById('wRepPhotoImg').src = wargaTempPhoto;
+    document.getElementById('wRepPhotoBox').classList.remove('d-none');
+    if (notice) {
+      notice.textContent = `Foto siap dikirim: ${f.name}`;
+      notice.className = 'form-text text-success';
+    }
+  } catch (err) {
+    notifyToast('Gagal Memproses Foto', err.message || 'File gambar rusak atau tidak dapat dibaca.');
+  }
+}
+
+export async function submitWargaReport(e) {
   e.preventDefault();
   const desc = document.getElementById('wRepDesc').value.trim();
   if (!desc) {
     notifyToast('Kosong', 'Isi keterangan banjir.');
     return;
   }
-  const session = getActiveSession();
-  const loc = document.getElementById('wRepLocation').value;
-  const density = document.getElementById('wRepDensity').value;
-  const isCrowded = density.includes('Ramai') || density.includes('Padat');
-  uiFlags.lastSubmittedReportLocation = loc;
 
-  const repId = 'BJR-' + Math.floor(305 + Math.random() * 600);
-  state.reports.unshift({
-    id: repId,
-    reporter: session ? session.name : 'Warga',
-    location: loc,
-    density,
-    isCrowded,
-    category: document.getElementById('wRepCategory').value,
-    desc,
-    status: 'Baru',
-    time: 'Baru saja',
-    photo: wargaTempPhoto
-  });
-  logActivity('Lapor', `${repId} - ${loc}`);
-  persistState();
-  emit('reports:changed');
+  const submitBtn = document.getElementById('btnWargaSubmitReport');
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Mengirim...';
+  }
 
-  document.getElementById('btnStep3CallDamkar').classList.toggle('d-none', !isCrowded);
-  document.getElementById('wargaStep3Subtext').textContent = `${loc} - ${density}`;
+  try {
+    let savedPhotoRef = wargaTempPhoto;
+    if (wargaTempPhoto && wargaTempPhoto.startsWith('data:image/')) {
+      try {
+        const uploadRes = await fetch('/api/uploads', {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ dataUrl: wargaTempPhoto })
+        });
+        if (uploadRes.ok) {
+          const uploadData = await uploadRes.json();
+          if (uploadData && uploadData.path) {
+            savedPhotoRef = uploadData.path;
+          }
+        }
+      } catch (uploadErr) {
+        console.warn('Upload foto ke Firestore dilewati, memakai data lokal:', uploadErr);
+      }
+    }
 
-  goToWargaStep(3);
-  notifyToast('Terkirim', `Laporan ${repId} tersimpan.`);
+    const session = getActiveSession();
+    const loc = document.getElementById('wRepLocation').value;
+    const density = document.getElementById('wRepDensity').value;
+    const isCrowded = density.includes('Ramai') || density.includes('Padat');
+    uiFlags.lastSubmittedReportLocation = loc;
+
+    const repId = 'BJR-' + Math.floor(305 + Math.random() * 600);
+    state.reports.unshift({
+      id: repId,
+      reporter: session ? session.name : 'Warga',
+      location: loc,
+      density,
+      isCrowded,
+      category: document.getElementById('wRepCategory').value,
+      desc,
+      status: 'Baru',
+      time: 'Baru saja',
+      photo: savedPhotoRef
+    });
+    logActivity('Lapor', `${repId} - ${loc}`);
+    persistState();
+    emit('reports:changed');
+
+    document.getElementById('btnStep3CallDamkar').classList.toggle('d-none', !isCrowded);
+    document.getElementById('wargaStep3Subtext').textContent = `${loc} - ${density}`;
+
+    goToWargaStep(3);
+    notifyToast('Terkirim', `Laporan ${repId} tersimpan.`);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim';
+    }
+  }
 }
 
 export function resetWargaReportWizard() {
   document.getElementById('wargaGuidedReportForm').reset();
-  document.getElementById('wRepPhotoBox').classList.add('d-none');
-  wargaTempPhoto = '';
+  clearWargaPhotoPreview();
   resetReportGpsStatus();
   goToWargaStep(1);
   detectReportLocationByGps(true);
@@ -326,6 +544,10 @@ export function renderWargaHistory() {
   refreshIcons();
 }
 
+window.requestWargaNotificationPermission = requestWargaNotificationPermission;
+window.saveWargaManualPassword = saveWargaManualPassword;
+window.clearWargaPhotoPreview = clearWargaPhotoPreview;
+
 on('sensor:selected', () => renderWargaMapDetails());
 on('reports:changed', () => renderWargaHistory());
 on('weather:updated', () => {
@@ -334,6 +556,7 @@ on('weather:updated', () => {
 });
 on('storage:synced', (session) => {
   if (session?.role !== 'warga') return;
+  syncWargaFcmTokenToServer();
   if (uiFlags.currentWargaTab === 'beranda') renderWargaHome();
   else if (uiFlags.currentWargaTab === 'peta') renderWargaMapDetails();
   else if (uiFlags.currentWargaTab === 'riwayat') renderWargaHistory();
