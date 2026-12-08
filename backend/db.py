@@ -121,7 +121,7 @@ def register_warga_user(name: str, email: str, password: str) -> None:
 
 
 def update_user_password(email: str, new_password: str) -> None:
-    """Update user password in SQLite and sync to Firebase Firestore so Google users can also log in manually."""
+    """Update user password in SQLite and sync to Firebase Firestore."""
     from backend.firestore_store import is_firestore_enabled, sync_user_to_firestore
 
     clean_email = email.strip().lower()

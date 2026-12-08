@@ -82,6 +82,24 @@ export async function requestWargaNotificationPermission() {
   return perm;
 }
 
+function syncLocalRegisteredPassword(password) {
+  const session = getActiveSession();
+  const email = session && session.email ? String(session.email).trim().toLowerCase() : '';
+  if (!email) return false;
+  try {
+    const raw = localStorage.getItem('alirvance_registered_users_v1');
+    const users = raw ? JSON.parse(raw) : {};
+    users[email] = {
+      ...(users[email] || { name: session.name || email.split('@')[0], role: session.role || 'warga' }),
+      pass: password
+    };
+    localStorage.setItem('alirvance_registered_users_v1', JSON.stringify(users));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function saveWargaManualPassword(e) {
   e.preventDefault();
   const input = document.getElementById('wargaNewManualPassword');
@@ -89,11 +107,12 @@ export async function saveWargaManualPassword(e) {
   if (!input) return;
 
   const password = input.value;
-  if (password.length < 8) {
-    notifyToast('Kata Sandi Pendek', 'Kata sandi harus berisi minimal 8 karakter.');
+  if (password.length < 8 || password.length > 128) {
+    notifyToast('Kata Sandi Pendek', 'Kata sandi harus berisi 8–128 karakter.');
     return;
   }
 
+  const session = getActiveSession();
   if (btn) btn.disabled = true;
   try {
     const res = await fetch('/api/set-password', {
@@ -101,15 +120,32 @@ export async function saveWargaManualPassword(e) {
       headers: getAuthHeaders(),
       body: JSON.stringify({ password })
     });
-    const data = await res.json().catch(() => ({}));
+    if (res.status === 404 || res.status === 405) {
+      throw new Error('STATIC_HOSTING');
+    }
+    const data = await res.json().catch(() => null);
+    if (!data) {
+      throw new Error('STATIC_HOSTING');
+    }
     if (!res.ok) {
+      if (res.status === 401 && (!session || !session.token) && syncLocalRegisteredPassword(password)) {
+        input.value = '';
+        notifyToast('Kata Sandi Tersimpan', 'Kata sandi baru siap dipakai untuk login manual.');
+        return;
+      }
       notifyToast('Gagal Menyimpan', data.error || 'Tidak dapat menyimpan kata sandi.');
       return;
     }
+    syncLocalRegisteredPassword(password);
     input.value = '';
     notifyToast('Kata Sandi Tersimpan', 'Sekarang Anda juga bisa login manual memakai email & kata sandi.');
   } catch (err) {
-    notifyToast('Koneksi Bermasalah', 'Gagal menghubungi server untuk menyimpan kata sandi.');
+    if (syncLocalRegisteredPassword(password)) {
+      input.value = '';
+      notifyToast('Kata Sandi Tersimpan', 'Kata sandi baru siap dipakai untuk login manual.');
+    } else {
+      notifyToast('Koneksi Bermasalah', 'Gagal menghubungi server untuk menyimpan kata sandi.');
+    }
   } finally {
     if (btn) btn.disabled = false;
   }

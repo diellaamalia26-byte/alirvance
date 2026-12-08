@@ -348,6 +348,17 @@
                   </button>
                 </div>
               </div>
+              <div class="mb-3 pb-3 border-bottom" style="border-color: var(--line-hairline) !important;">
+                <div class="small text-muted mb-1">Kata Sandi Login Manual</div>
+                <div class="small text-muted mb-2">Atur atau perbarui kata sandi akun Anda di sini untuk login manual memakai email &amp; kata sandi.</div>
+                <form id="wargaSetPasswordForm" onsubmit="saveWargaManualPassword(event)" class="d-flex gap-2">
+                  <input type="password" id="wargaNewManualPassword" class="form-control form-control-sm" minlength="8"
+                    maxlength="128" placeholder="Minimal 8 karakter..." required />
+                  <button type="submit" id="btnSaveManualPass" class="btn-alv-primary btn-sm text-nowrap px-3">
+                    Simpan Sandi
+                  </button>
+                </form>
+              </div>
               <div class="mb-4">
                 <div class="small text-muted">Zona</div>
                 <div class="fw-semibold">Surabaya</div>

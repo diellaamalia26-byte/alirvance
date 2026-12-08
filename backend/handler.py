@@ -1,20 +1,16 @@
 """HTTP request handler serving static assets and local API endpoints."""
 from __future__ import annotations
 
-import hashlib
 import json
 import re
-import secrets
 import sqlite3
 import time
 from http.server import SimpleHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
 try:
-    from firebase_admin import auth as firebase_auth
     from firebase_admin import messaging as firebase_messaging
 except ImportError:
-    firebase_auth = None
     firebase_messaging = None
 
 import backend.db as db_mod
@@ -39,14 +35,6 @@ def _get_db_context():
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     return conn
-
-
-def _hash_session_token(token: str) -> str:
-    for attr in ("hash_token", "_hash_token"):
-        fn = getattr(db_mod, attr, None)
-        if callable(fn):
-            return fn(token)
-    return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
 def _ensure_fcm_table(db: sqlite3.Connection) -> None:
@@ -312,64 +300,6 @@ class Handler(SimpleHTTPRequestHandler):
             return
         self._json(200, auth)
 
-    def _handle_post_google_auth(self, payload: dict) -> None:
-        id_token = str(payload.get("idToken", "")).strip()
-        if not id_token:
-            self._json(400, {"error": "Token Google tidak ditemukan."})
-            return
-        if not is_firestore_enabled() or firebase_auth is None:
-            self._json(503, {"error": "Firebase server belum aktif. Jalankan server dengan kredensial Firebase."})
-            return
-        try:
-            decoded = firebase_auth.verify_id_token(id_token)
-        except Exception as exc:
-            print(f"Verifikasi token Google gagal: {exc}")
-            self._json(401, {"error": "Token Google tidak valid atau sudah kedaluwarsa."})
-            return
-
-        email = str(decoded.get("email", "")).strip().lower()
-        name = str(decoded.get("name") or email.split("@")[0] or "Warga ALIRVANCE").strip()[:80]
-        if not email:
-            self._json(400, {"error": "Akun Google tidak memiliki alamat email."})
-            return
-
-        internal_pass = secrets.token_urlsafe(24)
-        try:
-            register_warga_user(name, email, internal_pass)
-        except sqlite3.IntegrityError:
-            pass
-
-        with _get_db_context() as db:
-            row = db.execute("SELECT id, email, name, role FROM users WHERE email = ?", (email,)).fetchone()
-            if not row:
-                self._json(500, {"error": "Gagal menyiapkan profil akun warga."})
-                return
-            token = secrets.token_urlsafe(32)
-            now = int(time.time())
-            expires = now + 86400 * 7
-            session_cols = [r[1] for r in db.execute("PRAGMA table_info(sessions)").fetchall()]
-            db.execute("DELETE FROM sessions WHERE expires_at <= ?", (now,))
-            col_names = ["token_hash", "user_id", "expires_at"]
-            col_vals = [_hash_session_token(token), row["id"], expires]
-            if "created_at" in session_cols:
-                col_names.append("created_at")
-                col_vals.append(now)
-            placeholders = ", ".join("?" for _ in col_names)
-            db.execute(
-                f"INSERT INTO sessions({', '.join(col_names)}) VALUES ({placeholders})",
-                tuple(col_vals),
-            )
-            auth = {
-                "token": token,
-                "user": {
-                    "id": row["id"],
-                    "email": row["email"],
-                    "name": row["name"],
-                    "role": row["role"],
-                },
-            }
-        self._json(200, auth)
-
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/api/health":
@@ -419,9 +349,6 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if path == "/api/login":
             self._handle_post_login(payload)
-            return
-        if path == "/api/google-auth":
-            self._handle_post_google_auth(payload)
             return
         self._json(404, {"error": "Endpoint tidak ditemukan."})
 
