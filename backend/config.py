@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 DB_PATH = DATA_DIR / "alirvance.sqlite3"
 
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", 8000))
+
 PBKDF2_ROUNDS = 240_000
 SESSION_TTL = 12 * 60 * 60
 MAX_BODY_BYTES = 10 * 1024 * 1024
