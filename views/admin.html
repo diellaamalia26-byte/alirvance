@@ -1,4 +1,4 @@
-  <!-- ===================================================================== -->
+<!-- ===================================================================== -->
   <!-- ROLE 2: ADMIN COMMAND CENTER                                          -->
   <!-- ===================================================================== -->
   <div id="adminShell" class="saas-outer-stage d-none-view">
@@ -38,6 +38,14 @@
           <button class="rail-nav-btn" data-atab="sensor" onclick="switchAdminTab('sensor')">
             <span class="d-flex align-items-center gap-2.5"><i data-lucide="cpu" style="width:17px;height:17px;"></i>
               Pos & Ambang</span>
+          </button>
+          <button class="rail-nav-btn" data-atab="iot" onclick="switchAdminTab('iot')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="radio"
+                style="width:17px;height:17px;"></i> Node IoT & Alat</span>
+          </button>
+          <button class="rail-nav-btn" data-atab="strukturdata" onclick="switchAdminTab('strukturdata')">
+            <span class="d-flex align-items-center gap-2.5"><i data-lucide="git-fork"
+                style="width:17px;height:17px;"></i> Struktur Data</span>
           </button>
           <button class="rail-nav-btn" data-atab="laporan" onclick="switchAdminTab('laporan')">
             <span class="d-flex align-items-center gap-2.5"><i data-lucide="siren" style="width:17px;height:17px;"></i>
@@ -296,7 +304,6 @@
               </div>
             </div>
 
-            <!-- Banner Prediksi Singkat -->
             <div id="floodStatusBanner"
               class="px-3 py-2 rounded-4 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2"
               style="background: var(--bg-canvas); border-left: 4px solid var(--status-siaga);">
@@ -308,13 +315,11 @@
               </div>
             </div>
 
-            <!-- Prediksi TMA 1-6 Jam di Atas -->
             <div class="surface-flat p-3 mb-3">
               <div class="small fw-bold mb-2" style="color: var(--teal-deep);">PREDIKSI (+1j – +6j)</div>
               <div class="row g-2" id="floodHourlyPredictionGrid"></div>
             </div>
 
-            <!-- Pantauan Beberapa Jam Terakhir (-6j s.d. Kini) -->
             <div class="surface-flat p-3 mb-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="small fw-bold" style="color: var(--teal-deep);">PANTAUAN JAM TERAKHIR (-6j – Kini)</span>
@@ -537,56 +542,288 @@
             </div>
           </section>
 
-          <!-- ADMIN TAB 6: LAPORAN BANJIR & LOG PANGGILAN DAMKAR 112 -->
-          <section id="admin-tab-laporan" class="admin-pane d-none-view">
-            <div class="row g-3 mb-3">
+          <!-- ADMIN TAB 6: NODE IOT & VISUALISASI 3D ALAT SENSOR SUNGAI -->
+          <section id="admin-tab-iot" class="admin-pane d-none-view">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+              <div>
+                <h3 class="fw-bold mb-1">Visualisasi 3D Alat IoT & Node Sensor Sungai</h3>
+                <div class="small text-muted">
+                  Inspeksi perangkat keras lapangan (ESP32, Sensor Ultrasonik JSN-SR04T, Panel Surya & Peilschaal) di atas aliran sungai Surabaya.
+                </div>
+              </div>
+              <button class="btn-alv-primary btn-sm" onclick="pingAllIotDevices()">
+                <i data-lucide="radio" style="width:15px;height:15px;"></i> Ping Semua Node IoT
+              </button>
+            </div>
+
+            <div class="row g-4 mb-4">
               <div class="col-lg-7">
-                <div class="surface-flat p-4 h-100">
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="fw-bold mb-0">Antrean Laporan</h6>
-                    <span id="reportQueueCount" class="badge rounded-pill text-bg-light">0</span>
+                <div class="surface-flat p-3">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="mono small fw-bold" style="color: var(--teal-deep);" id="iotHardwareLabel">IOT-SBY-01 • Bendung Gunungsari</span>
+                    <button class="btn-alv-ghost btn-sm py-1 px-2.5" id="btnToggleIotCasing" onclick="toggleIotHardwareCasing()">
+                      Buka Boks Panel ESP32
+                    </button>
                   </div>
-                  <div id="reportQueueList" class="small mb-3"></div>
-                  <div class="d-flex flex-wrap gap-2">
-                    <button id="reportQueueFifoButton" class="btn-alv-ghost btn-sm"
-                      onclick="processNextFloodReport()">FIFO</button>
-                    <button id="reportQueuePriorityButton" class="btn-alv-primary btn-sm"
-                      onclick="processPriorityFloodReport()">Prioritas</button>
+                  <div class="position-relative">
+                    <div id="iotHardware3dViewport" class="cutaway-stage" style="background: #0f2233;"></div>
+                    <div class="map-hud-bar bottom-0 start-0 m-3 px-3 py-1.5 small text-muted" style="font-size: 0.74rem;">
+                      Seret untuk memutar 3D alat • Gelombang biru = pantulan ultrasonik ke air
+                    </div>
                   </div>
                 </div>
               </div>
+
               <div class="col-lg-5">
-                <div class="surface-flat p-4 h-100">
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="fw-bold mb-0">Undo</h6>
-                    <button id="undoStatusButton" class="btn-alv-primary btn-sm"
-                      onclick="undoLastReportStatus()">Undo</button>
+                <div class="surface-flat p-4 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h5 class="fw-bold mb-2">Spesifikasi & Telemetri Node</h5>
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold">Pilih Pos Sungai / Node IoT</label>
+                      <select class="form-select" id="iotDeviceSelector" onchange="selectGlobalSensor(this.value)"></select>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                      <div class="col-6">
+                        <div class="p-2.5 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--line-hairline);">
+                          <div class="small text-muted" style="font-size: 0.74rem;">Tinggi Muka Air</div>
+                          <div class="mono fw-bold" style="font-size: 1.05rem;" id="iotReadoutTma">145 cm</div>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2.5 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--line-hairline);">
+                          <div class="small text-muted" style="font-size: 0.74rem;">Jarak Sensor ke Air</div>
+                          <div class="mono fw-bold" style="font-size: 1.05rem; color: var(--teal-deep);" id="iotReadoutDist">155 cm</div>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2.5 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--line-hairline);">
+                          <div class="small text-muted" style="font-size: 0.74rem;">Mikrokontroler</div>
+                          <div class="fw-bold small">ESP32 + JSN-SR04T</div>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2.5 rounded-3" style="background: var(--bg-canvas); border: 1px solid var(--line-hairline);">
+                          <div class="small text-muted" style="font-size: 0.74rem;">Daya & Koneksi</div>
+                          <div class="fw-bold small">Solar 12V • LoRa / 4G</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="p-2.5 rounded-3 mono" style="background: var(--bg-canvas); font-size: 0.72rem; color: var(--teal-deep); word-break: break-all;" id="iotJsonPayloadBox">
+                      {"device_id":"IOT-SBY-01","tma_cm":145,"status":"Normal"}
+                    </div>
                   </div>
-                  <div id="undoStackList" class="small"></div>
+
+                  <div class="d-flex gap-2 mt-3">
+                    <button class="btn-alv-yellow flex-grow-1" onclick="stepCutawayWater(15)">+15 cm Air</button>
+                    <button class="btn-alv-ghost flex-grow-1 justify-content-center" onclick="stepCutawayWater(-15)">-15 cm Air</button>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="surface-flat p-4 mb-4">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-                <h4 class="fw-bold mb-0">Laporan & 112</h4>
-                <select id="adminReportFilter" class="form-select form-select-sm" style="width: auto;"
-                  onchange="renderAdminReportsTable()">
-                  <option value="all">Semua</option>
-                  <option value="Baru">Baru</option>
-                  <option value="Dalam Penanganan">Proses</option>
-                  <option value="Damkar Meluncur">112</option>
-                  <option value="Selesai">Selesai</option>
-                </select>
-              </div>
-
+            <div class="surface-flat overflow-hidden">
               <div class="table-responsive">
                 <table class="table table-clean mb-0">
                   <thead>
                     <tr>
+                      <th>Node ID</th>
+                      <th>Pos Sungai & Lokasi</th>
+                      <th>TMA Aktual</th>
+                      <th>Jarak Ultrasonik</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminIotNodesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ADMIN TAB 7: IMPLEMENTASI 6 STRUKTUR DATA -->
+          <section id="admin-tab-strukturdata" class="admin-pane d-none-view">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+              <div>
+                <h3 class="fw-bold mb-1">Implementasi Struktur Data dalam Sistem ALIRVANCE</h3>
+                <div class="small text-muted">
+                  Dokumentasi & simulasi langsung 6 konsep struktur data (Stack, Queue, Linked List, Rekursif, Tree, Graph) yang berjalan pada Command Center.
+                </div>
+              </div>
+              <button class="btn-alv-primary btn-sm" onclick="renderDataStructuresTab()">
+                <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i> Segarkan State Live
+              </button>
+            </div>
+
+            <div class="row g-3">
+              <!-- 1. STACK -->
+              <div class="col-lg-6">
+                <div class="surface-flat p-3.5 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="badge rounded-pill" style="background:var(--ice-card);color:var(--teal-deep);">1. STACK (LIFO)</span>
+                      <span class="mono small text-muted">reportUndoStack[]</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Riwayat Pembatalan Status Laporan (Undo)</h6>
+                    <p class="small text-muted mb-2">
+                      Setiap perubahan status laporan di-<code>push()</code> ke tumpukan. Saat admin menekan Undo, elemen paling atas (<em>Last-In, First-Out</em>) di-<code>pop()</code> untuk mengembalikan status sebelumnya.
+                    </p>
+                    <div class="p-2.5 rounded-3 mono small mb-2" style="background:var(--bg-canvas);border:1px solid var(--line-hairline);" id="dsStackVisual"></div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn-alv-yellow btn-sm" onclick="demoPushStack()">Push Contoh</button>
+                    <button class="btn-alv-ghost btn-sm" onclick="undoLastReportStatus(); renderDataStructuresTab();">Pop (Undo Terakhir)</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. QUEUE -->
+              <div class="col-lg-6">
+                <div class="surface-flat p-3.5 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="badge rounded-pill" style="background:var(--ice-card);color:var(--teal-deep);">2. QUEUE (FIFO & PRIORITY)</span>
+                      <span class="mono small text-muted">state.reports</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Antrean Penanganan Laporan Banjir Warga</h6>
+                    <p class="small text-muted mb-2">
+                      Laporan warga masuk ke ekor antrean (<em>Enqueue</em>) dan diproses berurutan dari depan (<em>FIFO Dequeue</em>) atau didahulukan berdasarkan kepadatan penduduk (<em>Priority Queue</em>).
+                    </p>
+                    <div class="p-2.5 rounded-3 mono small mb-2" style="background:var(--bg-canvas);border:1px solid var(--line-hairline);" id="dsQueueVisual"></div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn-alv-primary btn-sm" onclick="processNextFloodReport(); renderDataStructuresTab();">Dequeue FIFO</button>
+                    <button class="btn-alv-yellow btn-sm" onclick="processPriorityFloodReport(); renderDataStructuresTab();">Dequeue Prioritas</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. LINKED LIST -->
+              <div class="col-lg-6">
+                <div class="surface-flat p-3.5 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="badge rounded-pill" style="background:var(--ice-card);color:var(--teal-deep);">3. LINKED LIST</span>
+                      <span class="mono small text-muted">state.activities</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Rantai Log Aktivitas Command Center</h6>
+                    <p class="small text-muted mb-2">
+                      Setiap kejadian baru disisipkan sebagai <code>Head Node</code> yang menyimpan data aktivitas sekaligus pointer referensi (<code>next</code>) menuju riwayat kejadian sebelumnya.
+                    </p>
+                    <div class="p-2.5 rounded-3 mono small mb-2" style="background:var(--bg-canvas);border:1px solid var(--line-hairline);overflow-x:auto;" id="dsLinkedListVisual"></div>
+                  </div>
+                  <div>
+                    <button class="btn-alv-primary btn-sm" onclick="demoInsertLinkedListNode()">Insert Head Node Baru</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. REKURSIF -->
+              <div class="col-lg-6">
+                <div class="surface-flat p-3.5 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="badge rounded-pill" style="background:var(--ice-card);color:var(--teal-deep);">4. REKURSIF</span>
+                      <span class="mono small text-muted">prediksiTmaRekursif(jam)</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Perhitungan Prediksi TMA Bertingkat (+1j s.d. +6j)</h6>
+                    <p class="small text-muted mb-2">
+                      Fungsi memanggil dirinya sendiri untuk menghitung elevasi jam ke-<code>n</code> berdasarkan hasil jam ke-<code>(n - 1)</code> ditambah laju kenaikan air hingga mencapai <em>base case</em> <code>n = 0</code>.
+                    </p>
+                    <div class="p-2.5 rounded-3 mono small mb-2" style="background:var(--bg-canvas);border:1px solid var(--line-hairline);" id="dsRecursiveVisual"></div>
+                  </div>
+                  <div>
+                    <button class="btn-alv-yellow btn-sm" onclick="renderDataStructuresTab()">Hitung Ulang Rekursi Pos Aktif</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. TREE -->
+              <div class="col-lg-6">
+                <div class="surface-flat p-3.5 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge rounded-pill" style="background:var(--ice-card);color:var(--teal-deep);">5. TREE (HIERARKI WILAYAH)</span>
+                    <span class="mono small text-muted">Root → Branch → Leaf</span>
+                  </div>
+                  <h6 class="fw-bold mb-1">Pohon Hierarki Pos Pemantauan Surabaya</h6>
+                  <p class="small text-muted mb-2">
+                    Mengorganisasi 15 sensor dari <strong>Root</strong> (Kota Surabaya) → <strong>Branch</strong> (Kepadatan/Zona DAS) → <strong>Leaf Node</strong> (Pos Sungai).
+                  </p>
+                  <div class="p-2.5 rounded-3 small" style="background:var(--bg-canvas);border:1px solid var(--line-hairline);max-height:210px;overflow:auto;" id="dsTreeVisual"></div>
+                </div>
+              </div>
+
+              <!-- 6. GRAPH -->
+              <div class="col-lg-6">
+                <div class="surface-flat p-3.5 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="badge rounded-pill" style="background:var(--ice-card);color:var(--teal-deep);">6. DIRECTED GRAPH</span>
+                      <span class="mono small text-muted">Adjacency List Hulu → Hilir</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Graf Aliran Sungai & Rambatan Debit Air</h6>
+                    <p class="small text-muted mb-2">
+                      Setiap pos sungai menjadi <em>Vertex</em> dan saluran penghubung menjadi <em>Directed Edge</em> dari hulu ke hilir. Kenaikan di hulu merambat ke node tetangga di hilir.
+                    </p>
+                    <div class="p-2.5 rounded-3 mono small mb-2" style="background:var(--bg-canvas);border:1px solid var(--line-hairline);max-height:175px;overflow:auto;" id="dsGraphVisual"></div>
+                  </div>
+                  <div>
+                    <button class="btn-alv-damkar btn-sm" onclick="demoPropagateGraphFlood()">Simulasi Rambatan Hulu → Hilir (+15 cm)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ADMIN TAB 8: LAPORAN BANJIR & LOG PANGGILAN DAMKAR 112 -->
+          <section id="admin-tab-laporan" class="admin-pane d-none-view">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <div class="surface-flat p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0">Antrean Laporan Baru</h6>
+                    <span id="reportQueueCount" class="badge rounded-pill text-bg-warning">0</span>
+                  </div>
+                  <div id="reportQueueList" class="small mb-2.5"></div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="btn-alv-primary btn-sm" onclick="processNextFloodReport()">Proses FIFO</button>
+                    <button class="btn-alv-yellow btn-sm" onclick="processPriorityFloodReport()">Prioritas Padat</button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="surface-flat p-3 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h6 class="fw-bold mb-2">Riwayat Perubahan Status</h6>
+                    <div id="undoStackList" class="small"></div>
+                  </div>
+                  <div class="mt-2">
+                    <button class="btn-alv-ghost btn-sm" onclick="undoLastReportStatus()">Undo Status Terakhir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-flat p-3 mb-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h5 class="fw-bold mb-0">Laporan Banjir Warga</h5>
+                <select id="adminReportFilter" class="form-select form-select-sm" style="width: auto;"
+                  onchange="renderAdminReportsTable()">
+                  <option value="all">Semua Status</option>
+                  <option value="Baru">Baru</option>
+                  <option value="Dalam Penanganan">Dalam Penanganan</option>
+                  <option value="Damkar Meluncur">Damkar Meluncur</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-clean align-middle mb-0">
+                  <thead>
+                    <tr>
                       <th>ID</th>
                       <th>Lokasi</th>
-                      <th>Genangan</th>
+                      <th>Kategori & Detail</th>
                       <th>Status</th>
                       <th>Aksi</th>
                     </tr>
@@ -596,82 +833,72 @@
               </div>
             </div>
 
-            <div class="surface-flat p-4">
-              <h6 class="fw-bold mb-3">Log 112</h6>
+            <div class="surface-flat p-3">
+              <h5 class="fw-bold mb-3">Log Eskalasi Command Center 112</h5>
               <div id="adminDamkarDispatchLogList" class="d-flex flex-column gap-2"></div>
             </div>
           </section>
 
-          <!-- ADMIN TAB 7: TIM PETUGAS LAPANGAN -->
+          <!-- ADMIN TAB 9: TUGAS PETUGAS LAPANGAN -->
           <section id="admin-tab-petugas" class="admin-pane d-none-view">
             <div class="row g-4">
-              <div class="col-lg-7">
-                <div class="surface-flat p-4">
-                  <h4 class="fw-bold mb-3">Petugas</h4>
-                  <div class="table-responsive">
-                    <table class="table table-clean mb-0">
-                      <thead>
-                        <tr>
-                          <th>Nama</th>
-                          <th>Pos</th>
-                          <th>Tugas</th>
-                          <th>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td class="fw-bold">Pak Hendro Prasetyo</td>
-                          <td>Gunungsari & Jagir</td>
-                          <td class="mono" id="officerTaskCountDisplay">3</td>
-                          <td><span class="badge-status st-normal">Siaga</span></td>
-                        </tr>
-                        <tr>
-                          <td class="fw-bold">Regu 112</td>
-                          <td>Surabaya</td>
-                          <td class="mono">Siap</td>
-                          <td><span class="badge-status st-normal">Aktif</span></td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-
               <div class="col-lg-5">
-                <div class="ice-promo-card p-4">
-                  <h5 class="fw-bold mb-3">Tugas Baru</h5>
+                <div class="surface-flat p-4">
+                  <h5 class="fw-bold mb-3">Kirim Tugas Petugas</h5>
                   <form onsubmit="assignNewOfficerTask(event)">
                     <div class="mb-3">
-                      <label class="form-label small fw-bold">Judul</label>
-                      <input type="text" id="newTaskTitle" class="form-control" placeholder="Judul tugas" required />
+                      <label class="form-label small fw-bold">Judul Instruksi *</label>
+                      <input type="text" id="newTaskTitle" class="form-control"
+                        placeholder="Contoh: Buka Pintu Air Jagir 40%" required />
                     </div>
                     <div class="mb-3">
-                      <label class="form-label small fw-bold">Lokasi</label>
-                      <input type="text" id="newTaskLoc" class="form-control" placeholder="Lokasi" required />
+                      <label class="form-label small fw-bold">Lokasi Pos / Sungai *</label>
+                      <input type="text" id="newTaskLoc" class="form-control"
+                        placeholder="Contoh: Pos Pintu Air Jagir" required />
                     </div>
                     <div class="mb-3">
                       <label class="form-label small fw-bold">Prioritas</label>
                       <select id="newTaskPriority" class="form-select">
                         <option value="Tinggi">Tinggi</option>
                         <option value="Sedang" selected>Sedang</option>
+                        <option value="Normal">Normal</option>
                       </select>
                     </div>
-                    <button type="submit" class="btn-alv-primary w-100 justify-content-center">Kirim</button>
+                    <button type="submit" class="btn-alv-primary w-100 justify-content-center">
+                      Kirim Instruksi Lapangan
+                    </button>
                   </form>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="ice-promo-card p-4 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="small fw-bold text-uppercase mb-1" style="color: var(--teal-deep);">TIM LAPANGAN AKTIF</div>
+                    <h4 class="fw-bold mb-2">Petugas Pintu Air & Rescue Surabaya</h4>
+                    <p class="small text-muted mb-3">
+                      Seluruh instruksi baru langsung tersinkronisasi ke portal Petugas Lapangan secara real-time.
+                    </p>
+                  </div>
+                  <div class="p-3 rounded-4 bg-white d-flex justify-content-between align-items-center">
+                    <span class="small fw-bold">Total Tugas Aktif Tercatat</span>
+                    <span id="officerTaskCountDisplay" class="mono fw-bold fs-4" style="color: var(--teal-deep);">3</span>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- ADMIN TAB 8: PENGATURAN -->
+          <!-- ADMIN TAB 10: PENGATURAN & RESET DEMO -->
           <section id="admin-tab-pengaturan" class="admin-pane d-none-view">
-            <div class="surface-flat p-4" style="max-width: 560px;">
-              <h4 class="fw-bold mb-3">Reset Data</h4>
-              <div class="d-flex flex-wrap gap-2">
-                <button class="btn-alv-primary" onclick="resetSensorsNormal()">Normal</button>
-                <button class="btn btn-outline-danger rounded-pill px-3 fw-semibold"
-                  onclick="resetAllDemoStorage()">Reset Semua</button>
-              </div>
+            <div class="surface-flat p-4" style="max-width: 540px;">
+              <h5 class="fw-bold mb-2">Pengaturan Sistem & Reset Data</h5>
+              <p class="small text-muted mb-4">
+                Kembalikan seluruh ketinggian muka air 15 sungai Surabaya, antrean laporan warga, dan log eskalasi 112 ke kondisi awal simulasi.
+              </p>
+              <button class="btn-alv-damkar" onclick="resetAllDemoStorage()">
+                <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> Reset Data Simulasi ke Awal
+              </button>
             </div>
           </section>
 

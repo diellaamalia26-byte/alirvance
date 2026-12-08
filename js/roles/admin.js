@@ -1,6 +1,7 @@
 /**
  * Admin command center: overview, 3D maps, Chart.js hydrographs, flood simulation,
- * sluice gate cutaway, sensor thresholds, FIFO/priority report queue, undo stack, and tasks.
+ * sluice gate cutaway, IoT 3D hardware twin, 6 Data Structures showcase,
+ * sensor thresholds, FIFO/priority report queue, undo stack, and tasks.
  */
 
 import { ADMIN_TITLES } from '../config/constants.js';
@@ -18,6 +19,18 @@ import {
 } from '../core/state.js';
 import { notifyToast, refreshIcons, renderBadge, toggleRoleSidebar } from '../core/ui.js';
 import {
+  demoInsertLinkedListNode,
+  demoPropagateGraphFlood,
+  demoPushStack,
+  renderDataStructuresTab
+} from '../features/data-structures.js';
+import {
+  initIotHardwareViewer,
+  pingAllIotDevices,
+  syncIotHardwareView,
+  toggleIotHardwareCasing
+} from '../features/iot-hardware.js';
+import {
   createSurabayaThreeScene,
   resizeViewer,
   updateAll3DViewers,
@@ -29,6 +42,13 @@ let overviewTrendChart = null;
 let floodHydroChart = null;
 let floodSimTimer = null;
 
+window.toggleIotHardwareCasing = toggleIotHardwareCasing;
+window.pingAllIotDevices = pingAllIotDevices;
+window.renderDataStructuresTab = renderDataStructuresTab;
+window.demoPushStack = demoPushStack;
+window.demoInsertLinkedListNode = demoInsertLinkedListNode;
+window.demoPropagateGraphFlood = demoPropagateGraphFlood;
+
 export function switchAdminTab(tab) {
   document.querySelectorAll('.admin-pane').forEach((p) => p.classList.add('d-none-view'));
   document.getElementById(`admin-tab-${tab}`).classList.remove('d-none-view');
@@ -36,7 +56,12 @@ export function switchAdminTab(tab) {
     .querySelectorAll('#adminSidebar .rail-nav-btn')
     .forEach((b) => b.classList.toggle('active', b.dataset.atab === tab));
   if (document.getElementById('adminHeaderTitle')) {
-    document.getElementById('adminHeaderTitle').textContent = ADMIN_TITLES[tab] || 'Monitoring Sungai';
+    document.getElementById('adminHeaderTitle').textContent =
+      tab === 'iot'
+        ? 'Node IoT & Alat Sensor'
+        : tab === 'strukturdata'
+          ? 'Implementasi Struktur Data'
+          : ADMIN_TITLES[tab] || 'Monitoring Sungai';
   }
   toggleRoleSidebar('adminSidebar', false);
 
@@ -62,6 +87,11 @@ export function switchAdminTab(tab) {
     }
     setTimeout(() => resizeViewer('cutaway'), 50);
     syncAdminViews();
+  } else if (tab === 'iot') {
+    initIotHardwareViewer();
+    syncIotHardwareView();
+  } else if (tab === 'strukturdata') {
+    renderDataStructuresTab();
   } else if (tab === 'sensor') {
     renderAdminSensorTable();
   } else if (tab === 'laporan') {
@@ -305,6 +335,8 @@ export function syncAdminViews() {
     document.getElementById('adminReportCountBadge').textContent = state.reports.filter((r) => r.status !== 'Selesai').length;
   }
   renderActivityLinkedList();
+  syncIotHardwareView();
+  renderDataStructuresTab();
   updateAll3DViewers();
   refreshIcons();
 }
