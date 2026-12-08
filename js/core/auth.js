@@ -1,5 +1,5 @@
 /**
-- Authentication flows, shell switching, and role-based workspace routing.
+ * Authentication flows, shell switching, and role-based workspace routing.
  */
 
 import { DEMO_ACCOUNTS } from '../config/constants.js';
@@ -10,6 +10,22 @@ import { initHero3D, initLogin3D, resizeViewer } from '../features/three-scenes.
 import { stopFloodSimulation, switchAdminTab } from '../roles/admin.js';
 import { switchPetugasTab } from '../roles/petugas.js';
 import { switchWargaTab } from '../roles/warga.js';
+
+const LOCAL_USERS_KEY = 'alirvance_registered_users_v1';
+
+function getLocalRegisteredUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+function saveLocalRegisteredUser(email, userData) {
+  const users = getLocalRegisteredUsers();
+  users[email] = userData;
+  localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+}
 
 function getInitialsFromName(name = '') {
   const parts = String(name).trim().split(/\s+/).filter(Boolean);
@@ -100,8 +116,8 @@ export function switchAuthMode(mode = 'login') {
   if (titleEl) titleEl.textContent = isRegister ? 'Daftar Akun Warga' : 'Masuk';
   if (subtitleEl) {
     subtitleEl.textContent = isRegister
-      ? 'Buat akun warga baru atau pilih akun demo di bawah.'
-      : 'Pilih akun peran untuk masuk atau daftar akun baru.';
+      ? 'Buat akun warga baru melalui formulir di bawah ini.'
+      : 'Masuk ke akun Anda untuk mengakses dasbor pemantauan.';
   }
   refreshIcons();
 }
@@ -130,12 +146,28 @@ function showAuthError(title, message) {
   const okBox = document.getElementById('loginSuccessBox');
   if (okBox) okBox.classList.add('d-none');
   if (errBox) {
-    errBox.classList.remove('d-none');
+    errBox.classList.remove('d-none', 'alert-warning');
+    errBox.classList.add('alert-danger');
     const titleEl = document.getElementById('loginErrorTitle');
     const textEl = document.getElementById('loginErrorText');
     if (titleEl) titleEl.textContent = title;
     if (textEl) textEl.textContent = message;
   }
+}
+
+function completeRegistrationSuccess(email, message) {
+  document.getElementById('registerForm').reset();
+  switchAuthMode('login');
+  document.getElementById('loginEmail').value = email;
+  document.getElementById('loginPassword').value = '';
+
+  const okBox = document.getElementById('loginSuccessBox');
+  const okText = document.getElementById('loginSuccessText');
+  if (okBox && okText) {
+    okText.textContent = message || 'Akun warga berhasil dibuat. Silakan masukkan kata sandi untuk masuk.';
+    okBox.classList.remove('d-none');
+  }
+  notifyToast('Akun Berhasil Dibuat', 'Silakan masuk menggunakan email dan sandi Anda.');
 }
 
 export async function handleRegisterSubmit(event) {
@@ -171,71 +203,52 @@ export async function handleRegisterSubmit(event) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password })
     });
-    const data = await res.json().catch(() => ({}));
+
+    if (res.status === 404 || res.status === 405) {
+      throw new Error('STATIC_HOSTING');
+    }
+
+    const data = await res.json().catch(() => null);
+    if (!data) {
+      throw new Error('STATIC_HOSTING');
+    }
 
     if (!res.ok) {
       showAuthError('Gagal Mendaftar', data.error || 'Pendaftaran akun gagal.');
       return;
     }
 
-    document.getElementById('registerForm').reset();
-    switchAuthMode('login');
-    document.getElementById('loginEmail').value = email;
-    document.getElementById('loginPassword').value = '';
-
-    const okBox = document.getElementById('loginSuccessBox');
-    const okText = document.getElementById('loginSuccessText');
-    if (okBox && okText) {
-      okText.textContent = data.message || 'Akun warga berhasil dibuat. Silakan masuk.';
-      okBox.classList.remove('d-none');
-    }
-    notifyToast('Akun Berhasil Dibuat', 'Silakan masuk menggunakan email dan sandi Anda.');
+    saveLocalRegisteredUser(email, { name, pass: password, role: 'warga' });
+    completeRegistrationSuccess(email, data.message);
   } catch (err) {
-    showAuthError('Server Tidak Terjangkau', 'Pastikan server Python berjalan (python server.py).');
+    const existingLocal = getLocalRegisteredUsers();
+    if (DEMO_ACCOUNTS[email] || existingLocal[email]) {
+      showAuthError('Gagal Mendaftar', 'Email sudah terdaftar. Silakan langsung masuk pada tab Masuk.');
+      return;
+    }
+    saveLocalRegisteredUser(email, { name, pass: password, role: 'warga' });
+    completeRegistrationSuccess(email, 'Akun warga berhasil dibuat. Silakan masuk menggunakan kata sandi Anda.');
   } finally {
     if (submitBtn) submitBtn.disabled = false;
   }
 }
 
 export async function handleGoogleRegister() {
-  const googleBtn = document.getElementById('btnGoogleRegister');
-  if (googleBtn) googleBtn.disabled = true;
+  const errBox = document.getElementById('loginErrorBox');
+  const errTitle = document.getElementById('loginErrorTitle');
+  const errText = document.getElementById('loginErrorText');
 
-  try {
-    const googleUser = await signInWithGooglePopup();
-    const res = await fetch('/api/google-auth', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idToken: googleUser.idToken })
-    });
-    const data = await res.json().catch(() => ({}));
-
-    if (!res.ok) {
-      showAuthError('Gagal Daftar Google', data.error || 'Verifikasi akun Google gagal.');
-      return;
-    }
-
-    const user = data.user || {};
-    const sessionData = {
-      email: user.email || googleUser.email,
-      role: user.role || 'warga',
-      name: user.name || googleUser.name || 'Warga ALIRVANCE',
-      token: data.token || null,
-      loggedInAt: Date.now()
-    };
-    saveActiveSession(sessionData);
-    routeToRoleWorkspace(sessionData);
-    notifyToast(`Halo, ${sessionData.name}`, 'Akun Google berhasil terhubung (WARGA)');
-  } catch (err) {
-    if (err && err.code === 'auth/popup-closed-by-user') {
-      return;
-    }
-    showAuthError(
-      'Gagal Daftar Google',
-      (err && err.message) || 'Tidak dapat membuka pop-up Google. Pastikan akses internet aktif.'
+  if (errBox && errTitle && errText) {
+    errBox.classList.remove('d-none', 'alert-danger');
+    errBox.classList.add('alert-warning');
+    errTitle.textContent = 'Gunakan Pendaftaran Manual';
+    errText.textContent =
+      'Silakan isi Nama Lengkap, Email, dan Kata Sandi pada formulir di bawah ini untuk membuat akun warga.';
+  } else {
+    notifyToast(
+      'Gunakan Pendaftaran Manual',
+      'Silakan isi formulir manual di bawah untuk membuat akun warga.'
     );
-  } finally {
-    if (googleBtn) googleBtn.disabled = false;
   }
 }
 
@@ -258,7 +271,15 @@ export async function handleLoginSubmit(event) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
     });
-    const data = await res.json().catch(() => ({}));
+
+    if (res.status === 404 || res.status === 405) {
+      throw new Error('STATIC_HOSTING');
+    }
+
+    const data = await res.json().catch(() => null);
+    if (!data) {
+      throw new Error('STATIC_HOSTING');
+    }
 
     if (!res.ok) {
       showAuthError('Gagal Masuk', data.error || 'Email atau kata sandi salah.');
@@ -277,15 +298,16 @@ export async function handleLoginSubmit(event) {
     routeToRoleWorkspace(sessionData);
     notifyToast(`Halo, ${sessionData.name}`, `${sessionData.role.toUpperCase()}`);
   } catch (err) {
-    const account = DEMO_ACCOUNTS[email];
+    const localUsers = getLocalRegisteredUsers();
+    const account = DEMO_ACCOUNTS[email] || localUsers[email];
     if (!account || account.pass !== password) {
-      showAuthError('Gagal Masuk', 'Server tidak merespons dan akun tidak cocok dengan akun demo.');
+      showAuthError('Gagal Masuk', 'Email atau kata sandi tidak sesuai.');
       return;
     }
     const sessionData = { email, role: account.role, name: account.name, loggedInAt: Date.now() };
     saveActiveSession(sessionData);
     routeToRoleWorkspace(sessionData);
-    notifyToast(`Halo, ${account.name}`, `${account.role.toUpperCase()} (Mode Lokal)`);
+    notifyToast(`Halo, ${account.name}`, `${account.role.toUpperCase()}`);
   } finally {
     if (submitBtn) submitBtn.disabled = false;
   }
@@ -324,7 +346,7 @@ export async function logoutSession() {
     fetch('/api/logout', {
       method: 'POST',
       headers: { Authorization: `Bearer ${currentSession.token}` }
-    }).catch(() => { });
+    }).catch(() => {});
   }
 
   stopFloodSimulation();
